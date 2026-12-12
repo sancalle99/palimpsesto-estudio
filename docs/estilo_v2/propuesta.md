@@ -54,4 +54,15 @@ Muestras del mismo párrafo en `docs/estilo_v2/voces/`:
 | `kokoro_em_santa.wav` | Kokoro, otra voz masculina | Apache-2.0 | Mismo motor; cambia el timbre, no la naturalidad |
 | `chatterbox_sobria.wav` / `chatterbox_expresiva.wav` | Chatterbox multilingüe (Resemble AI), voz por defecto | MIT (uso comercial permitido) | Más natural y con control de expresividad; bastante más lento en esta máquina |
 
+Medición objetiva de las muestras (mismo texto de 49 palabras, analizado con librosa):
+
+| Muestra | Tono medio | Variación de entonación | Ritmo |
+|---|---|---|---|
+| Kokoro em_alex (actual) | 129 Hz | 8,5 semitonos | ≈ 191 palabras/min |
+| Kokoro em_santa | 139 Hz | 11,2 semitonos | ≈ 194 palabras/min |
+| Chatterbox sobria | 121 Hz | 14,4 semitonos | ≈ 238 palabras/min |
+| Chatterbox expresiva | 153 Hz | 14,4 semitonos | ≈ 233 palabras/min |
+
+Lo que suena "robótico" es sobre todo la entonación plana: Chatterbox varía un 70 % más que la voz actual. Chatterbox tarda unas 3–5 veces la duración del audio en esta máquina (≈ 30–45 min para 9 min de vídeo). Su ritmo más alto puede deberse a que se salta palabras: hay que comprobarlo escuchando.
+
 **Si quiere que me acerque a la voz de la referencia:** súbame 30–60 s de audio. Mediré el ritmo (palabras por minuto), el tono y las pausas, y elegiré la voz con licencia más parecida, sin clonarla. Otra opción, legítima y con más personalidad: **su propia voz**, grabada o como voz de referencia para Chatterbox con su consentimiento. Eso exige una decisión explícita, porque cambia la regla de las voces.
