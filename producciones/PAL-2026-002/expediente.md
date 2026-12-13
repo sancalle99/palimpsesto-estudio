@@ -111,7 +111,7 @@ Fuentes: **[P]** primaria · **[A]** académica revisada por pares · **[S]** se
 
 ## 8. Personajes
 
-Constantino I (306–337) · Silvestre I (papa, 314–335) · Eusebio de Nicomedia (obispo) · Esteban II y Pipino el Breve (754–756) · Luis el Piadoso (en la tesis de Fried) · Otón III (emperador, 983–1002) y el "Juan el Diácono, el de los dedos mutilados" de su diploma · León IX (1054) · Dante · Nicolás de Cusa · **Lorenzo Valla** (c. 1406–1457) · Alfonso V de Aragón (el Magnánimo) · Eugenio IV (papa, 1431–1447) · fray Antonio da Bitonto (1444) · Nicolás V y Calixto III · Reginald Pecock · Ulrich von Hutten · León X · Martín Lutero y Georg Spalatin · César Baronio · historiadores citados: C. B. Coleman, Johannes Fried, Germana Gandino, Luis Rojas Donat, José Miguel de Toro, David Whitford, Riccardo Fubini.
+Constantino I (306–337) · Silvestre I (papa, 314–335) · Eusebio de Nicomedia (obispo) · Esteban II y Pipino el Breve (754–756) · Luis el Piadoso (en la tesis de Fried) · Otón III (emperador, 983–1002) y el "Juan el Diácono, el de los dedos mutilados" de su diploma · León IX (1053–1054) · Dante · Nicolás de Cusa · **Lorenzo Valla** (c. 1406–1457) · Alfonso V de Aragón (el Magnánimo) · Eugenio IV (papa, 1431–1447) · fray Antonio da Bitonto (1444) · Nicolás V y Calixto III · Reginald Pecock · Ulrich von Hutten · León X · Martín Lutero y Georg Spalatin · César Baronio · historiadores citados: C. B. Coleman, Johannes Fried, Germana Gandino, Luis Rojas Donat, José Miguel de Toro, David Whitford, Riccardo Fubini.
 
 ## 9. Aportes del Director
 
@@ -121,31 +121,39 @@ Constantino I (306–337) · Silvestre I (papa, 314–335) · Eusebio de Nicomed
 
 ## 10. Pendientes ◌ antes del guion
 
-1. Diploma de Otón III: leerlo en dMGH (DD O III 389) y confirmar el mes (AF-026).
-2. Carta de Lutero: día exacto y texto latino (AF-053).
-3. Primera edición de Hutten: año e impresor (AF-050).
-4. Fecha del *Repressor* de Pecock (AF-031).
-5. Fried 2007: leer los capítulos V y VI para no depender de la síntesis de F8 (AF-015).
-6. Segunda fuente para la paz de 1443 (AF-044) y para el *Liber Censuum* (AF-024).
-7. Si se nombra el Índice, confirmar que el tratado figuraba en él (AF-049).
-8. Licencias: volver a comprobarlas en la página de cada archivo y registrar cada recurso con `recurso` en la etapa 12. El BnF lat. 2777 de Gallica exige comprobar el uso comercial.
-9. Las citas de Valla en pantalla se traducen de F2 y se rotulan como traducción propia, salvo que se consulte la traducción española de Sevillano (Akal, 2011).
+1. **Diploma de Otón III** (AF-026): cotejar el latín en dMGH (DD O III 389). Hasta entonces, solo paráfrasis. *(HAL-01)*
+2. **Cita de Cusa** (AF-029): cotejar en la ed. de Kallen o en Sigmund (F18). Hasta entonces, solo paráfrasis. *(HAL-01)*
+3. **Whitford** (AF-054): leer el artículo (*RQ* 61.1, 26–52) si se quiere citar textualmente. *(HAL-01)*
+4. **Carta de Lutero** (AF-053): texto latino en *WA Br* 2; la fecha queda en 24-feb-1520 (F32). *(HAL-08)*
+5. **León IX** (AF-021): 1053 (Fried) frente a 1054 (CE). Confirmar en Fuhrmann o en Krause 1983. *(HAL-03)*
+6. **Oratorio de San Silvestro** (AF-004): fecha precisa en una fuente académica (ficha ICCD o monografía). *(HAL-05)*
+7. **Sala de Constantino** (AF-055): ficha de los Museos Vaticanos. *(HAL-04)*
+8. **Edición de Hutten**: año e impresor, y la impresión de Estrasburgo de 1506 citada por Fried (AF-050).
+9. Fecha del *Repressor* de Pecock (AF-031); segunda fuente para la paz de 1443 (AF-044) y para el *Liber Censuum* (AF-024); si se nombra el Índice, confirmar que el tratado figuraba en él (AF-049).
+10. **Derechos (etapa 12)** *(HAL-10)*:
+    - (a) Henderson se muestra desde el escaneo de 1912 (F1b, dominio público), no desde Fordham; la introducción de Halsall solo se cita de forma breve y atribuida.
+    - (b) Los frescos de Santi Quattro Coronati están en Italia: comprobar las posibles restricciones a la reproducción comercial de bienes culturales (*Codice dei beni culturali*, arts. 107–108). La ficha de Commons revisada no lleva la plantilla de aviso, pero eso no exime. La Sala de Constantino está en el Estado de la Ciudad del Vaticano: comprobar el régimen de los Musei Vaticani.
+    - (c) Atribución obligatoria de las fotos de Sailko: "Foto: Sailko, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)", en pantalla y en la descripción.
+    - (d) F6 tiene licencia CC BY-NC-ND 4.0: se cita, pero no se reproducen páginas en el vídeo.
+11. **Tumba de Valla** (AF-047): no presentar el monumento actual como su tumba. *(HAL-11)*
+12. Las citas de Valla en pantalla se traducen de F2 y se rotulan como traducción propia, salvo que se consulte la traducción española de Sevillano (Akal, 2011).
 
 ## Bibliografía (consultada el 13-dic-2026)
 
-- **F1 [P]** *Constitutum Constantini*, trad. E. F. Henderson, *Select Historical Documents of the Middle Ages*, Londres, George Bell, 1910, pp. 319–329 (según la ed. de K. Zeumer, Berlín, 1888). Internet Medieval Sourcebook (Fordham), con introducción de P. Halsall: https://sourcebooks.fordham.edu/source/donatconst.asp
+- **F1 [P]** *Constitutum Constantini*, trad. E. F. Henderson, *Select Historical Documents of the Middle Ages*, Londres, George Bell, 1910, pp. 319–329 (según la ed. de K. Zeumer, Berlín, 1888). Internet Medieval Sourcebook (Fordham), con introducción de P. Halsall: https://sourcebooks.fordham.edu/source/donatconst.asp. **Aviso de Fordham:** la forma electrónica tiene copyright y no se permite el uso comercial; solo se usa para leer.
+- **F1b [P]** Henderson, *Select Historical Documents of the Middle Ages*, Londres, G. Bell and Sons, reimpr. 1912, escaneo de Internet Archive ("NOT_IN_COPYRIGHT", EE. UU.): https://archive.org/details/selecthistorical00hend. Contiene el *Constitutum* (comprobado en el texto: "before all my satraps"; ◌ página exacta). Es la fuente para mostrarlo en pantalla *(HAL-10)*
 - **F2 [P]** Lorenzo Valla, *The Treatise of Lorenzo Valla on the Donation of Constantine*, texto latino y trad. inglesa de C. B. Coleman, New Haven, Yale University Press, 1922 (dominio público en EE. UU.). Transcripción del Hanover Historical Texts Project, que conserva la paginación de 1922: https://history.hanover.edu/texts/vallapart1.html y https://history.hanover.edu/texts/vallapart2.html · Escaneo: https://archive.org/details/treatiselorenzo00vallgoog
 - **F3 [S]** C. B. Coleman, introducción a F2, pp. 1–8: https://history.hanover.edu/texts/vallaintro.html
 - **F4 [P]** Eusebio de Cesarea, *Vida de Constantino* IV.61–64, trad. E. C. Richardson, NPNF 2.ª serie, vol. 1, 1890: https://www.newadvent.org/fathers/25024.htm
 - **F5 [P]** Jerónimo, *Crónica*, año 337, trad. inglesa en tertullian.org (2005): https://www.tertullian.org/fathers/jerome_chronicle_03_part2.htm
-- **F6 [A]** J. Fried, *"Donation of Constantine" and "Constitutum Constantini": The Misinterpretation of a Fiction and its Original Meaning*, con una contribución de W. Brandes, "The Satraps of Constantine", Berlín y Nueva York, De Gruyter, 2007. doi:10.1515/9783110902235 (cap. III: doi:10.1515/9783110902235.11; cap. V: .53; cap. VI: .73). ◌ Solo se ha leído el resumen (OpenAlex)
+- **F6 [A]** J. Fried, *"Donation of Constantine" and "Constitutum Constantini": The Misinterpretation of a Fiction and its Original Meaning*, con una contribución de W. Brandes, "The Satraps of Constantine", Berlín y Nueva York, De Gruyter, 2007. doi:10.1515/9783110902235 (cap. III: doi:10.1515/9783110902235.11; cap. V: .53; cap. VI: .73). **Leído en la v2** en acceso abierto, CC BY-NC-ND 4.0: https://library.oapen.org/bitstream/20.500.12657/51703/1/9783110902235.pdf (caps. I, III, V–VII y el anexo de Brandes, por búsqueda dirigida)
 - **F7 [A]** L. Rojas Donat, "Para una historia del derecho canónico-político medieval: la donación de Constantino", *Revista de Estudios Histórico-Jurídicos* 26 (2004), 337–358. doi:10.4067/S0716-54552004002600010 · https://rehj.cl/index.php/rehj/article/view/402
 - **F8 [A]** L. Rojas Donat y J. M. de Toro, "La 'Donación de Constantino': un debate historiográfico multisecular", *Revista de Historia* (Concepción) 30 (2023), 1–29. doi:10.29393/RH30-8DCLJ20008
 - **F9 [S]** J. P. Kirsch, "Donation of Constantine", *The Catholic Encyclopedia*, vol. 5, Nueva York, 1909: https://www.newadvent.org/cathen/05118a.htm
 - **F10 [S]** U. Benigni, "Lorenzo Valla", *The Catholic Encyclopedia*, vol. 15, 1912: https://www.newadvent.org/cathen/15257a.htm
 - **F11 [A]** L. Nauta, "Lorenzo Valla", *Stanford Encyclopedia of Philosophy* (revisión sustancial del 6-mar-2026): https://plato.stanford.edu/entries/lorenzo-valla/
-- **F12 [A]** G. Cattaneo, "Valla, il simbolo apostolico e il codice di Isidoro: nota a *Antidotum in Pogium*, IV p. 359 Petrus", Brepols, 2014. doi:10.1484/J.GIF.5.107492 (◌ solo se ha leído el resumen)
-- **F13 [A]** D. M. Whitford, "The Papal Antichrist: Martin Luther and the Underappreciated Influence of Lorenzo Valla", *Renaissance Quarterly* 61 (2008). doi:10.1353/ren.2008.0027 (◌ solo se ha leído el resumen)
+- **F12 [A]** G. Cattaneo, "Valla, il simbolo apostolico e il codice di Isidoro: nota a *Antidotum in Pogium*, IV p. 359 Petrus", *Giornale Italiano di Filologia* 66 (2014), 267–280. doi:10.1484/J.GIF.5.107492 (◌ solo se ha leído el resumen) *(HAL-09)*
+- **F13 [A]** D. M. Whitford, "The Papal Antichrist: Martin Luther and the Underappreciated Influence of Lorenzo Valla", *Renaissance Quarterly* 61.1 (2008), 26–52. doi:10.1353/ren.2008.0027 (◌ solo se ha leído el resumen)
 - **F14 [A]** S. I. Camporeale, "Lorenzo Valla's *Oratio* on the Pseudo-Donation of Constantine: Dissent and Innovation in Early Renaissance Humanism", *Journal of the History of Ideas* 57.1 (1996). doi:10.1353/jhi.1996.0002 (◌ no consultado; para profundizar)
 - **F15 [A]** R. Fubini, "Humanism and Truth: Valla Writes Against the Donation of Constantine", *JHI* 57.1 (1996). doi:10.1353/jhi.1996.0004 (◌ no consultado; F8 lo cita)
 - **F16 [A]** R. K. Delph, "Valla Grammaticus, Agostino Steuco, and the Donation of Constantine", *JHI* 57.1 (1996). doi:10.1353/jhi.1996.0011 (◌ no consultado)
@@ -157,10 +165,12 @@ Constantino I (306–337) · Silvestre I (papa, 314–335) · Eusebio de Nicomed
 - **F22 [S]** F. Gregorovius, *Geschichte der Stadt Rom im Mittelalter*, cap. 158 (siglo XIX): https://projekt-gutenberg.org/authors/ferdinand-gregorovius/books/ferdinand-gregorovius-geschichte-der-stadt-rom-im-mittelalter/chapter/158
 - **F23 [P]** MGH, *Diplomata* II/2, Otón III, n.º 389, Hannover, 1893, p. 820 (◌ no consultado directamente; citado en F8, n. 61)
 - **F24 [S]** "Donation of Constantine", Wikipedia (inglés), solo como orientación: https://en.wikipedia.org/wiki/Donation_of_Constantine
-- **F25 [A]** Reseña de F6 en *Church History and Religious Culture* (2008), doi:10.1163/187124108x426781 (OpenAlex la atribuye a Bowersock; ◌ no consultada)
+- **F25 [A]** Reseña de F6 en *Church History and Religious Culture* 88.4 (2008), 623–625, doi:10.1163/187124108x426781. Autor: ◌ no consta en Crossref, y no se le atribuye a nadie *(HAL-09)*
 - **F26 [A]** C. Matzukis, "The Donation of Constantine: History and Forgery", *Acta Patristica et Byzantina* (2007). doi:10.1080/10226486.2007.11879085 (se ha leído el resumen)
 - **F27 [S]** G. W. Bowersock (ed. y trad.), Lorenzo Valla, *On the Donation of Constantine*, Cambridge (Mass.), Harvard UP (I Tatti Renaissance Library), 2007. Su existencia consta en la bibliografía de F11 (◌ no consultado)
 - **F28 [A]** H. Fuhrmann, "Constitutum Constantini", *Theologische Realenzyklopädie*. doi:10.1515/tre.08_196_29 (◌ no consultado)
 - **F29 [S]** F. Sevillano (introd. y trad.), *Lorenzo Valla. Refutación de la donación de Constantino*, Madrid, Akal, 2011 (◌ no consultado; citado en F8)
 - **F30 [S]** Wikimedia Commons, fichas de los archivos de la tabla de `investigacion.md` §4 (licencias leídas el 13-dic-2026)
 - **F31 [P]** Dante Alighieri, *Inferno* XIX, 115–117, Wikisource (italiano): https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_XIX
+- **F32 [P]** Landesarchiv Sachsen-Anhalt, Z 8, Nr. 75: "Luther an Spalatin betrifft vor allem: Fälschung der Donatio Constantini…", 24-feb-1520 (registro del archivo, con digitalización): https://recherche.landesarchiv.sachsen-anhalt.de/Query/detail.aspx?ID=478213 (◌ licencia de la imagen sin comprobar)
+- **F33 [S]** Fuentes de la fecha del oratorio de San Silvestro, consultadas en búsqueda y solo como orientación: Churches of Rome Wiki (https://romanchurches.fandom.com/wiki/Santi_Quattro_Coronati), Urbipedia, Blue Guides (https://www.blueguides.com/?p=933) y Cambridge Core (1244–1254). ◌ Sustituir por una fuente académica *(HAL-05)*
