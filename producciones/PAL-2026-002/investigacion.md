@@ -39,7 +39,7 @@
 - **Constantinopla, que aún no existía** (p. 95): se la nombra sede patriarcal "cuando no era aún patriarcado, ni sede, ni ciudad cristiana, ni se llamaba así, ni estaba fundada, ni planeada". El propio documento se delata, porque más adelante dice que la ciudad *se va a* construir.
 - **El *phrygium*** (p. 107): "Who ever heard 'tiara' [phrygium] used in Latin? You talk like a barbarian".
 - **Los "banna"** (p. 111): "what 'banners' [banna] may signify, I do not discover".
-- **Los *udones***: el falsificador los explica como "lino blanco", y Valla demuestra con Marcial que eran de pelo de cabra.
+- **Los *udones*** (p. 117): el falsificador los explica como "lino blanco", y Valla demuestra con Marcial que eran de pelo de cabra.
 - **Las monedas** (pp. 69–71): Valla tiene monedas de oro de Constantino con la leyenda "Concordia orbis", pero no aparece ninguna moneda acuñada por un papa.
 - **Ningún historiador recoge la cesión** (p. 67): "Of a thousand witnesses, one may suffice; Eutropius…".
 
