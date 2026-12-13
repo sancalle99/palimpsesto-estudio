@@ -103,27 +103,35 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .buzon .rap button{font-size:13px;padding:6px 11px}
 .buzon .est{font-size:13.5px;color:var(--muted);min-height:1.2em}
 .buzon .est.ok{color:var(--ok)} .buzon .est.err{color:var(--accent)}
+.conv{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto;padding:4px 2px}
+.conv:empty{display:none}
+.msg{border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;max-width:92%}
+.msg.yo{align-self:flex-end;background:var(--accent-soft);color:var(--ink)}
+.msg.ia{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.msg time{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:4px}
 </style>
 
 <div class="wrap">
   <header>
     <span class="eyebrow">Estudio de Documentales Históricos · Canal Palimpsesto</span>
     <h1>Organigrama del estudio</h1>
-    <p>Escriba al estudio desde aquí o pulse cualquier agente para ver qué hace, en qué etapas trabaja y qué no puede hacer.</p>
+    <p>Trabaje con el estudio desde la consola o pulse cualquier agente para ver qué hace, en qué etapas trabaja y qué no puede hacer.</p>
   </header>
 
   <section class="ahora" id="ahora" hidden></section>
 
   <section class="buzon" id="buzon" aria-labelledby="buzon-t">
-    <h2 id="buzon-t">Hablar con el estudio</h2>
-    <p>Escriba aquí, desde el móvil o el ordenador. El mensaje llega a la sesión del estudio y la respuesta aparece en los <b>comentarios</b> de esta página (icono de comentarios, arriba). Las decisiones 🔒 (APRUEBO, CORRECCIONES, RECHAZO) se siguen escribiendo en el chat.</p>
-    <div class="fila"><label for="buzon-para">Para</label><select id="buzon-para"></select>
-      <label for="buzon-prod">Producción</label><select id="buzon-prod"><option value="">General</option></select></div>
+    <h2 id="buzon-t">Consola del estudio</h2>
+    <p>Trabaje desde aquí, en el móvil o el ordenador: escriba una orden y una sesión del estudio (con el repositorio y todas las herramientas) la ejecuta; la respuesta aparece abajo. Las decisiones 🔒 (APRUEBO, CORRECCIONES, RECHAZO) no se envían desde aquí: escríbalas usted mismo en la conversación con «Abrir completa ↗», que también se abre en la web.</p>
+    <div class="fila"><label for="buzon-ses">Conversación</label><select id="buzon-ses"><option value="">Cargando…</option></select>
+      <button type="button" id="buzon-nueva">Nueva conversación</button><a id="buzon-abrir" href="#" target="_blank" rel="noopener" hidden style="color:var(--accent);font-size:14px">Abrir completa ↗</a></div>
+    <div class="est" id="buzon-sesest"></div>
+    <div class="conv" id="buzon-conv" aria-live="polite"></div>
     <div class="fila rap" id="buzon-rap"></div>
-    <textarea id="buzon-txt" maxlength="3500" placeholder="Por ejemplo: ¿en qué va la investigación de PAL-2026-002?"></textarea>
-    <div class="fila"><button type="button" class="prim" id="buzon-env" disabled>Enviar al estudio</button><button type="button" id="buzon-mic" hidden>🎙 Dictar</button></div>
+    <textarea id="buzon-txt" maxlength="8000" placeholder="Por ejemplo: continúa con PAL-2026-002 y dime qué me toca decidir"></textarea>
+    <div class="fila"><button type="button" class="prim" id="buzon-env" disabled>Enviar</button><button type="button" id="buzon-mic" hidden>🎙 Dictar</button></div>
     <div class="est" id="buzon-est" role="status">Conectando…</div>
-    <p>Panel en línea: <a href="https://claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u" style="color:var(--accent)">claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u</a> (con la misma cuenta de claude.ai de este chat).</p>
+    <p>Panel en línea: <a href="https://claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u" style="color:var(--accent)">claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u</a> (con la misma cuenta de claude.ai).</p>
   </section>
 
   <div class="grid">
@@ -139,7 +147,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </div>
 
 <script>
-const ESTADO = {"generado": "2026-12-13T01:06:49+00:00", "canal": "palimpsesto", "producciones": [{"id": "PAL-2026-001", "titulo": "El Palimpsesto de Arquímedes (piloto)", "etapa_actual": 13, "cerradas": 13, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "cerrado"}, {"n": 8, "estado": "cerrado"}, {"n": 9, "estado": "cerrado"}, {"n": 10, "estado": "cerrado"}, {"n": 11, "estado": "cerrado"}, {"n": 12, "estado": "cerrado"}, {"n": 13, "estado": "cerrado"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "0% del uso del mes", "api_eq": "17.15", "gasto": "0.00", "pendiente_director": ""}, {"id": "PAL-2026-002", "titulo": "Por definir (8 candidatos)", "etapa_actual": 7, "cerradas": 6, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "en_curso"}, {"n": 8, "estado": "pendiente"}, {"n": 9, "estado": "pendiente"}, {"n": 10, "estado": "pendiente"}, {"n": 11, "estado": "pendiente"}, {"n": 12, "estado": "pendiente"}, {"n": 13, "estado": "pendiente"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "100% del uso del mes", "api_eq": "1.46", "gasto": "0.00", "pendiente_director": ""}], "agentes": {"director": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en revisión → aprobado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): aprobado → cerrado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "DEC-0017: Aprobada etapa 6: Aprobación de la perspectiva"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): en revisión → aprobado"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): aprobado → cerrado"}]}, "ceo": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): en curso → entregado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): entregado → cerrado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en curso → entregado"}]}, "investigador": {"estado": "trabajando", "detalle": "etapa 7 · Investigación profunda (PAL-2026-002)", "historial": [{"t": "2026-12-13T00:49:44+00:00", "txt": "Etapa 7 (Investigación profunda): pendiente → en curso"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): en curso → entregado"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): entregado → cerrado"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Entregó perspectivas (PAL-2026-002-A003)"}, {"t": "2026-12-13T00:40:27+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): pendiente → en curso"}]}, "guionista": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): en curso → entregado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): entregado → cerrado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó guion (PAL-2026-001-A016)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó escaleta (PAL-2026-001-A017)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó solicitud investigacion (PAL-2026-001-A018)"}]}, "productor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): en curso → entregado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): entregado → cerrado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Entregó storyboard (PAL-2026-001-A022)"}, {"t": "2026-11-18T15:41:44+00:00", "txt": "Entregó storyboard (PAL-2026-001-A021)"}, {"t": "2026-11-18T15:36:22+00:00", "txt": "Etapa 12 (Producción audiovisual): pendiente → en curso"}]}, "editor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T19:43:17+00:00", "txt": "DEC-0012: Montaje con un motor propio (scripts/montaje.py, PIL + FFmpeg) en lugar de Remotion para el piloto: sin licenc"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): en curso → entregado"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): entregado → cerrado"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó master (PAL-2026-001-A023)"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó subtitulos (PAL-2026-001-A024)"}]}, "auditor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:24:45+00:00", "txt": "Entregó auditoria (PAL-2026-001-A010)"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → aprobado"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): aprobado → cerrado"}, {"t": "2026-11-18T01:23:17+00:00", "txt": "Entregó auditoria (PAL-2026-001-A008)"}, {"t": "2026-11-18T01:22:20+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → correcciones"}]}, "cfo": {"estado": "espera", "detalle": "", "historial": []}, "analista": {"estado": "espera", "detalle": "", "historial": []}}};
+const ESTADO = {"generado": "2026-12-13T01:12:51+00:00", "canal": "palimpsesto", "producciones": [{"id": "PAL-2026-001", "titulo": "El Palimpsesto de Arquímedes (piloto)", "etapa_actual": 13, "cerradas": 13, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "cerrado"}, {"n": 8, "estado": "cerrado"}, {"n": 9, "estado": "cerrado"}, {"n": 10, "estado": "cerrado"}, {"n": 11, "estado": "cerrado"}, {"n": 12, "estado": "cerrado"}, {"n": 13, "estado": "cerrado"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "0% del uso del mes", "api_eq": "17.15", "gasto": "0.00", "pendiente_director": ""}, {"id": "PAL-2026-002", "titulo": "Por definir (8 candidatos)", "etapa_actual": 8, "cerradas": 7, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "cerrado"}, {"n": 8, "estado": "en_revision"}, {"n": 9, "estado": "pendiente"}, {"n": 10, "estado": "pendiente"}, {"n": 11, "estado": "pendiente"}, {"n": 12, "estado": "pendiente"}, {"n": 13, "estado": "pendiente"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "100% del uso del mes", "api_eq": "1.46", "gasto": "0.00", "pendiente_director": ""}], "agentes": {"director": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en revisión → aprobado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): aprobado → cerrado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "DEC-0017: Aprobada etapa 6: Aprobación de la perspectiva"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): en revisión → aprobado"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): aprobado → cerrado"}]}, "ceo": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): en curso → entregado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): entregado → cerrado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en curso → entregado"}]}, "investigador": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T01:09:12+00:00", "txt": "Etapa 8 (Expediente de fuentes): en curso → entregado"}, {"t": "2026-12-13T01:09:12+00:00", "txt": "Etapa 8 (Expediente de fuentes): entregado → en revisión"}, {"t": "2026-12-13T01:09:08+00:00", "txt": "Etapa 7 (Investigación profunda): en curso → entregado"}, {"t": "2026-12-13T01:09:08+00:00", "txt": "Etapa 7 (Investigación profunda): entregado → cerrado"}, {"t": "2026-12-13T01:09:08+00:00", "txt": "Etapa 8 (Expediente de fuentes): pendiente → en curso"}]}, "guionista": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): en curso → entregado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): entregado → cerrado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó guion (PAL-2026-001-A016)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó escaleta (PAL-2026-001-A017)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó solicitud investigacion (PAL-2026-001-A018)"}]}, "productor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): en curso → entregado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): entregado → cerrado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Entregó storyboard (PAL-2026-001-A022)"}, {"t": "2026-11-18T15:41:44+00:00", "txt": "Entregó storyboard (PAL-2026-001-A021)"}, {"t": "2026-11-18T15:36:22+00:00", "txt": "Etapa 12 (Producción audiovisual): pendiente → en curso"}]}, "editor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T19:43:17+00:00", "txt": "DEC-0012: Montaje con un motor propio (scripts/montaje.py, PIL + FFmpeg) en lugar de Remotion para el piloto: sin licenc"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): en curso → entregado"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): entregado → cerrado"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó master (PAL-2026-001-A023)"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó subtitulos (PAL-2026-001-A024)"}]}, "auditor": {"estado": "revisando", "detalle": "etapa 8 · Expediente de fuentes (PAL-2026-002)", "historial": [{"t": "2026-11-18T01:24:45+00:00", "txt": "Entregó auditoria (PAL-2026-001-A010)"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → aprobado"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): aprobado → cerrado"}, {"t": "2026-11-18T01:23:17+00:00", "txt": "Entregó auditoria (PAL-2026-001-A008)"}, {"t": "2026-11-18T01:22:20+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → correcciones"}]}, "cfo": {"estado": "espera", "detalle": "", "historial": []}, "analista": {"estado": "espera", "detalle": "", "historial": []}}};
 const A = {
   director:{n:"Director",ini:"DIR",r:"Usted · propietario y decisión final",model:"Humano",estado:["acc","Decide"],
     hace:["Propone temas y aporta preguntas, ideas y objeciones","Aprueba tema, enfoque, vídeo terminado y publicación","Autoriza presupuestos extraordinarios"],
@@ -243,42 +251,87 @@ function sel(el){const r=document.createRange();r.selectNodeContents(el);const s
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||"ceo");
 
-/* Buzón */
+/* Consola: sesiones del estudio vía el conector Claude Code Remote */
 (function(){
+  const SRV="Claude Code Remote", REPO="https://github.com/sancalle99/palimpsesto-estudio",
+        RAMA="claude/pal-2026-001-skills-consumption-irgea2", ENV="env_01HstHUecTcnG1Aeb4bWdoNe";
   const $=id=>document.getElementById(id), est=$("buzon-est"), txt=$("buzon-txt"), env=$("buzon-env"), mic=$("buzon-mic");
-  const para=$("buzon-para"), prod=$("buzon-prod");
-  const nombres={ceo:"CEO (coordina todo)",investigador:"Investigador",guionista:"Guionista",productor:"Productor",editor:"Editor",auditor:"Auditor",cfo:"CFO",analista:"Analista"};
-  for(const [k,v] of Object.entries(nombres)){const o=document.createElement("option");o.value=k;o.textContent=v;para.append(o)}
-  ((ESTADO&&ESTADO.producciones)||[]).forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.id;prod.append(o)});
-  if(prod.options.length>1) prod.selectedIndex=prod.options.length-1;
-  [["¿Qué me toca decidir?","¿Qué está pendiente de mi decisión y qué recomiendas?"],["¿En qué va?","¿En qué etapa va y qué sigue?"],["Consumo del plan","¿Cuánto del plan Claude Pro llevamos este mes?"],["Continúa","Continúa con la siguiente etapa que no necesite mi decisión."]]
-    .forEach(([l,t])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{txt.value=t;txt.focus();upd()};$("buzon-rap").append(b)});
-  let com=null, puede=false;
-  const upd=()=>{env.disabled=!(puede&&txt.value.trim())};
-  txt.addEventListener("input",upd);
+  const sel=$("buzon-ses"), conv=$("buzon-conv"), abrir=$("buzon-abrir"), sesest=$("buzon-sesest"), nueva=$("buzon-nueva");
   const msg=(t,c)=>{est.textContent=t;est.className="est"+(c?" "+c:"")};
-  if(!(window.claude&&claude.use)){msg("Este es el archivo independiente: muestra el estado, pero para escribir al estudio abra el panel en claude.ai (enlace abajo).","err");return}
-  const timer=setTimeout(()=>{if(!com) msg("No se pudo conectar con el estudio desde esta vista. Use el chat.","err")},15000);
-  claude.use("comments").then(async c=>{
-    clearTimeout(timer); com=c;
-    if(!c){msg("Esta vista no permite enviar mensajes. Abra la página con su cuenta de claude.ai, o use el chat.","err");return}
-    const r=await c.canSendToClaude().catch(()=>"off");
-    puede=r==="available";
-    msg(puede?"Listo para enviar.":r==="no_session"?"Ahora mismo no hay ninguna sesión del estudio escuchando. Abra el chat para despertarla.":r==="writers_only"?"Solo el propietario puede escribir al estudio.":"Envío no disponible en esta vista.", puede?"ok":"err");
-    upd();
-  });
-  env.addEventListener("click",async()=>{
-    const t=txt.value.trim(); if(!t||!com) return;
-    env.disabled=true; msg("Enviando…");
-    const cab=`[Buzón del panel] Para: ${para.value}${prod.value?" · "+prod.value:""}\n`;
+  const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}, lee=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
+  [["¿Qué me toca decidir?","¿Qué está pendiente de mi decisión y qué recomiendas?"],["¿En qué va?","¿En qué etapa va cada producción y qué sigue?"],["Continúa","Continúa con la siguiente etapa que no necesite mi decisión."],["Actualiza el panel","Cierra el bloque: consumo, panel publicado, respaldo, commit y push."]]
+    .forEach(([l,t])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{txt.value=t;txt.focus();upd()};$("buzon-rap").append(b)});
+  if(!(window.claude&&claude.use)){msg("Este es el archivo independiente: para trabajar con el estudio abra el panel en claude.ai (enlace abajo).","err");sel.disabled=nueva.disabled=true;return}
+  let mcp=null, ocupado=false, quitar=null;
+  const upd=()=>{env.disabled=!(mcp&&!ocupado&&txt.value.trim())};
+  txt.addEventListener("input",upd);
+  const json=r=>{ // payload del conector: objeto o texto con JSON
+    let p=r&&r.payload; if(typeof p==="string"){const k=p.indexOf("{"),f=p.lastIndexOf("}");try{p=JSON.parse(p.slice(k,f+1))}catch(_){p=null}}
+    return p&&p.ccr?p.ccr:p };
+  const error=(e,que)=>{const c=e&&e.code;
+    return c==="server_not_connected"||c==="selection_required"?"El conector «Claude Code Remote» no está conectado: revíselo en claude.ai → Configuración → Conectores.":
+      c==="needs_reauth"?"Vuelva a conectar «Claude Code Remote» en claude.ai → Configuración → Conectores.":
+      c==="not_in_manifest"||c==="approval_required"||c==="consent_required"?"Hace falta permitir que esta página use «Claude Code Remote» (menú de permisos de la página).":
+      c==="blocked_by_policy"?"Esta función no está disponible para su cuenta en esta página.":
+      c==="tool_error"?que+": "+String(e.message||"").slice(0,240):
+      c==="server_unavailable"||c==="upstream_error"?que+": el servicio no respondió. Puede que la acción sí se haya hecho; recargue antes de repetir.":que+" no fue posible."};
+  const fmt2=t=>t?t.slice(5,16).replace("T"," "):"";
+  function pinta(eventos){
+    const items=[];
+    for(const ev of eventos||[]){
+      const u=ev.user&&ev.user.internal_anthropic_catchall, a=ev.assistant&&ev.assistant.internal_anthropic_catchall;
+      if(u&&u.message&&typeof u.message.content==="string") items.push(["yo",u.message.content,ev.created_at]);
+      if(a&&a.message&&Array.isArray(a.message.content)) for(const b of a.message.content) if(b&&b.type==="text"&&b.text) items.push(["ia",b.text,ev.created_at]);
+    }
+    if(!items.length){ if(!conv.childElementCount) conv.textContent=""; return }
+    const abajo=conv.scrollHeight-conv.scrollTop-conv.clientHeight<40;
+    conv.replaceChildren(...items.map(([q,t,c])=>{const d=document.createElement("div");d.className="msg "+q;const tm=document.createElement("time");tm.textContent=(q==="yo"?"Usted · ":"Estudio · ")+fmt2(c);d.append(tm,document.createTextNode(t));return d}));
+    if(abajo) conv.scrollTop=conv.scrollHeight;
+  }
+  const ESTADOS={SESSION_STATUS_BUCKET_WORKING:["Trabajando…","ok"],SESSION_STATUS_BUCKET_BLOCKED:["Esperando su respuesta",""],SESSION_STATUS_BUCKET_REVIEW_READY:["Terminó: revise la respuesta","ok"],SESSION_STATUS_BUCKET_COMPLETED:["Terminada",""],SESSION_STATUS_BUCKET_FAILED:["Su último turno falló","err"]};
+  function mira(id){
+    if(quitar){quitar.forEach(f=>f());quitar=null}
+    conv.textContent=""; sesest.textContent="";
+    if(!id){abrir.hidden=true;return}
+    guarda("estudio.sesion",id); abrir.hidden=false; abrir.href="https://claude.ai/code/"+encodeURIComponent(id);
+    quitar=[
+      mcp.watchTool(SRV,"list_events",{session_id:id,limit:40,kinds:["user","assistant"]},ev=>{
+        if(ev.type==="data"){const p=json(ev.result);pinta(p&&p.data)} else if(ev.type==="error"){sesest.textContent=error(ev.error,"No se pudo leer la conversación");sesest.className="est err"}
+      },{refetchInterval:15000}),
+      mcp.watchTool(SRV,"get_session",{session_id:id},ev=>{
+        if(ev.type!=="data") return; const p=json(ev.result)||{}; const e=ESTADOS[p.status_bucket]||[p.session_status||"",""];
+        sesest.textContent=(p.title?p.title+" · ":"")+e[0]; sesest.className="est "+e[1];
+      },{refetchInterval:15000})];
+  }
+  async function cargaSesiones(){
     try{
-      const anchor=await com.anchorFor($("buzon"));
-      await com.sendToClaude({anchor,text:cab+t});
-      txt.value=""; msg("Enviado. La respuesta aparecerá en los comentarios de esta página.","ok");
-    }catch(e){
-      const k=e&&e.code;
-      msg(k==="consent_required"?"No se envió: hace falta permitir que la página comente en su nombre.":k==="claude_unavailable"||k==="unavailable"?"No se envió: el estudio no está disponible ahora. Su texto sigue aquí.":k==="thread_limit"?"No se envió: la página tiene demasiados hilos. Cierre alguno en los comentarios.":k==="rate_limited"?"Demasiados mensajes seguidos; espere un momento.":"No se envió. Su texto sigue aquí.","err");
-    }finally{upd()}
+      const r=json(await mcp.callTool(SRV,"list_sessions",{mine:true,limit:30}))||{};
+      const filas=(r.data||[]).filter(x=>x&&x.id);
+      sel.replaceChildren(...[["","— elija una conversación —"],...filas.map(x=>[x.id,(x.title||x.id)+(x.status_bucket==="SESSION_STATUS_BUCKET_WORKING"?" · trabajando":x.status_bucket==="SESSION_STATUS_BUCKET_BLOCKED"?" · espera respuesta":"")])].map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));
+      const pref=lee("estudio.sesion"); if(pref&&filas.some(x=>x.id===pref)) sel.value=pref;
+      mira(sel.value); msg("Listo. Elija una conversación o empiece una nueva.","ok");
+    }catch(e){msg(error(e,"No se pudieron cargar las conversaciones"),"err")}
+  }
+  sel.addEventListener("change",()=>mira(sel.value));
+  nueva.addEventListener("click",()=>{sel.value="";mira("");txt.focus();msg("Escriba la primera orden y pulse Enviar: se creará una conversación nueva del estudio.","ok")});
+  env.addEventListener("click",async()=>{
+    const t=txt.value.trim(); if(!t||!mcp||ocupado) return; ocupado=true; upd();
+    const id=sel.value;
+    try{
+      if(id){ msg("Enviando…"); await mcp.callTool(SRV,"send_message",{session_id:id,message:t}); msg("Enviado. La respuesta aparecerá aquí en unos segundos o minutos.","ok") }
+      else{ msg("Creando una conversación nueva del estudio (tarda alrededor de un minuto)…");
+        const r=json(await mcp.callTool(SRV,"create_session",{environment_id:ENV,source_url:REPO,source_revision:RAMA,outcome_branch:RAMA,title:"Estudio · "+t.slice(0,48),prompt:t}))||{};
+        const nid=r.id||r.session_id||(r.session&&r.session.id);
+        await cargaSesiones(); if(nid){sel.value=nid;mira(nid)}
+        msg(nid?"Conversación creada. La respuesta aparecerá aquí.":"Conversación creada; elíjala en la lista.","ok") }
+      txt.value="";
+    }catch(e){msg(error(e,"No se envió")+" Su texto sigue aquí.","err")}
+    finally{ocupado=false;upd()}
+  });
+  const t0=setTimeout(()=>{if(!mcp) msg("No se pudo conectar desde esta vista. Abra el panel en claude.ai con su cuenta.","err")},15000);
+  claude.use("mcp").then(m=>{clearTimeout(t0);mcp=m;
+    if(!m){msg("Esta vista no permite usar los conectores. Abra el panel en claude.ai con su cuenta.","err");sel.disabled=nueva.disabled=true;return}
+    upd(); cargaSesiones();
   });
   claude.use("dictation").then(d=>{
     if(!d) return; mic.hidden=false; let on=false;
