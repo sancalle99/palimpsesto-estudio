@@ -113,6 +113,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
   <header>
     <span class="eyebrow">Estudio de Documentales Históricos · Canal Palimpsesto</span>
     <h1>Organigrama del estudio</h1>
+    <div class="fila" id="app-fila" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" id="app-btn" style="font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;cursor:pointer"></button><span id="app-nota" style="font-size:13px;color:var(--muted)"></span></div>
     <p>Trabaje con el estudio desde la consola o pulse cualquier agente para ver qué hace, en qué etapas trabaja y qué no puede hacer.</p>
   </header>
 
@@ -337,5 +338,26 @@ show(location.hash.slice(1)||"ceo");
     d.onState(({state})=>{on=state==="listening";mic.textContent=on?"■ Parar":"🎙 Dictar"});
     mic.addEventListener("click",()=>{ if(on){d.stop().catch(()=>{})} else {d.start().catch(e=>{if(e&&e.code==="not_granted") mic.hidden=true})} });
   });
+})();
+
+/* Instalar como app de escritorio (desde la app de escritorio de Claude) */
+(function(){
+  if(!(window.claude&&claude.use)) return;
+  const fila=document.getElementById("app-fila"), btn=document.getElementById("app-btn"), nota=document.getElementById("app-nota");
+  claude.use("desktop").then(async d=>{
+    if(!d||!d.install||d.fs||d.window&&d.window.setOptions&&d.permissions) { if(d&&d.app&&d.app.dock) d.app.dock.setIcon(icono()).catch(()=>{}); return }
+    const ofrece=st=>{
+      if(st==="opened"||st==="cancelled") return;
+      const abrir=st==="installed"&&d.install.open;
+      if(abrir||st==="available"){fila.hidden=false;fila.style.display="flex";btn.textContent=abrir?"Abrir la app del estudio":"Instalar como app en este ordenador";
+        nota.textContent=abrir?"Ya está instalada en este ordenador.":"Tendrá su propia ventana e icono, con la consola incluida.";
+        btn.onclick=()=>d.install[abrir?"open":"request"]().then(ofrece,()=>{nota.textContent="No se pudo; pruebe desde el menú del panel: «Instalar como app»."})}
+      else fila.hidden=true;
+    };
+    ofrece(await d.install.state().catch(()=>"unavailable"));
+  });
+  function icono(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
+    g.fillStyle="#EFE7D6";g.fillRect(0,0,256,256);g.fillStyle="#2B2A33";g.font="600 170px Georgia,serif";g.textAlign="center";g.textBaseline="middle";g.fillText("P",128,136);
+    g.fillStyle="#9E2B25";g.fillRect(48,206,160,14);return c.toDataURL("image/png")}
 })();
 </script>
