@@ -262,7 +262,7 @@ show(location.hash.slice(1)||"ceo");
     .forEach(([l,t])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{txt.value=t;txt.focus();upd()};$("buzon-rap").append(b)});
   if(!(window.claude&&claude.use)){msg("Este es el archivo independiente: para trabajar con el estudio abra el panel en claude.ai (enlace abajo).","err");sel.disabled=nueva.disabled=true;return}
   let mcp=null, ocupado=false, quitar=null;
-  const upd=()=>{env.disabled=!(mcp&&!ocupado&&txt.value.trim())};
+  const upd=()=>{env.disabled=!((mcp||com)&&!ocupado&&txt.value.trim())};
   txt.addEventListener("input",upd);
   const json=r=>{ // payload del conector: objeto o texto con JSON
     let p=r&&r.payload; if(typeof p==="string"){const k=p.indexOf("{"),f=p.lastIndexOf("}");try{p=JSON.parse(p.slice(k,f+1))}catch(_){p=null}}
@@ -309,15 +309,24 @@ show(location.hash.slice(1)||"ceo");
       sel.replaceChildren(...[["","— elija una conversación —"],...filas.map(x=>[x.id,(x.title||x.id)+(x.status_bucket==="SESSION_STATUS_BUCKET_WORKING"?" · trabajando":x.status_bucket==="SESSION_STATUS_BUCKET_BLOCKED"?" · espera respuesta":"")])].map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));
       const pref=lee("estudio.sesion"); if(pref&&filas.some(x=>x.id===pref)) sel.value=pref;
       mira(sel.value); msg("Listo. Elija una conversación o empiece una nueva.","ok");
-    }catch(e){msg(error(e,"No se pudieron cargar las conversaciones"),"err")}
+    }catch(e){modoComentarios(error(e,"No se pudieron cargar las conversaciones"))}
+  }
+  let com=null;
+  async function modoComentarios(motivo){
+    mcp=null; sel.parentElement.hidden=true; sesest.textContent=""; conv.textContent="";
+    const c=await claude.use("comments").catch(()=>null);
+    const r=c?await c.canSendToClaude().catch(()=>"off"):"off";
+    if(r!=="available"){msg((motivo?motivo+" ":"")+(r==="no_session"?"Tampoco hay ninguna sesión del estudio escuchando ahora: abra el chat del estudio para despertarla.":"Use el chat del estudio."),"err");return}
+    com=c; msg("Modo buzón: su mensaje llega a la sesión del estudio y la respuesta aparece en los comentarios de esta ventana (icono de comentarios, arriba).","ok"); upd();
   }
   sel.addEventListener("change",()=>mira(sel.value));
   nueva.addEventListener("click",()=>{sel.value="";mira("");txt.focus();msg("Escriba la primera orden y pulse Enviar: se creará una conversación nueva del estudio.","ok")});
   env.addEventListener("click",async()=>{
-    const t=txt.value.trim(); if(!t||!mcp||ocupado) return; ocupado=true; upd();
+    const t=txt.value.trim(); if(!t||!(mcp||com)||ocupado) return; ocupado=true; upd();
     const id=sel.value;
     try{
-      if(id){ msg("Enviando…"); await mcp.callTool(SRV,"send_message",{session_id:id,message:t}); msg("Enviado. La respuesta aparecerá aquí en unos segundos o minutos.","ok") }
+      if(com){ msg("Enviando…"); await com.sendToClaude({anchor:await com.anchorFor($("buzon")),text:"[Consola del panel]\n"+t}); msg("Enviado. La respuesta aparecerá en los comentarios de esta ventana.","ok") }
+      else if(id){ msg("Enviando…"); await mcp.callTool(SRV,"send_message",{session_id:id,message:t}); msg("Enviado. La respuesta aparecerá aquí en unos segundos o minutos.","ok") }
       else{ msg("Creando una conversación nueva del estudio (tarda alrededor de un minuto)…");
         const r=json(await mcp.callTool(SRV,"create_session",{environment_id:ENV,source_url:REPO,source_revision:RAMA,outcome_branch:RAMA,title:"Estudio · "+t.slice(0,48),prompt:t}))||{};
         const nid=r.id||r.session_id||(r.session&&r.session.id);
@@ -329,7 +338,7 @@ show(location.hash.slice(1)||"ceo");
   });
   const t0=setTimeout(()=>{if(!mcp) msg("No se pudo conectar desde esta vista. Abra el panel en claude.ai con su cuenta.","err")},15000);
   claude.use("mcp").then(m=>{clearTimeout(t0);mcp=m;
-    if(!m){msg("Esta vista no permite usar los conectores. Abra el panel en claude.ai con su cuenta.","err");sel.disabled=nueva.disabled=true;return}
+    if(!m){modoComentarios("");return}
     upd(); cargaSesiones();
   });
   claude.use("dictation").then(d=>{
