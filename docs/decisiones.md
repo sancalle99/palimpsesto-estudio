@@ -18,6 +18,8 @@
 | DEC-0014 | 18-nov-2026 | Flujo de **13 etapas** (antes 21); puertas 🔒 2, 4, 11 y 12; PAL-2026-001 migrada con `migrar-13` sin perder historial | Director | ✅ Aplicada |
 | DEC-0015 | 18-nov-2026 | Título: el Guionista propone 5 (etapa 6), el Editor elige con la miniatura (9) y el Director aprueba (11) | Director | ✅ Aplicada |
 | DEC-0016 | 18-nov-2026 | El Editor sube en privado (`scripts/youtube_subir.py`) y solo publica o programa tras `APRUEBO <ID> 12`; el Analista recomienda la hora. Credenciales de la API (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN): en `.env` o gestor de secretos, Fase 7 | Director | ✅ Aplicada · ⏳ credenciales Fase 7 |
+| DEC-0021 | 13-dic-2026 | Formato vigente **"Palimpsesto animado"** (papel claro, documentos reales, el Cronista, escenas con rótulo ANIMACIÓN, tono cercano con humor). Numerada DEC-0014 en la rama antigua de PAL-2026-002 | Director (DIR-GENERAL-PAL-01 y -02) | ✅ Aplicada |
+| DEC-0022 | 13-dic-2026 | Voz del narrador: Chatterbox multilingüe "sobria" (MIT); Kokoro em_alex queda como alternativa. Numerada DEC-0015 en la rama antigua | Director (DIR-GENERAL-PAL-02) | ✅ Aplicada |
 
 ## Inventario de activos
 
