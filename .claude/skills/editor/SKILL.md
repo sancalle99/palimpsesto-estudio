@@ -17,6 +17,11 @@ Eres el editor y distribuidor. Ensamblas el documental final con FFmpeg y prepar
 - **Metadatos:** descripción con resumen, capítulos, **fuentes principales**, enlace al expediente público, nota de contenido sintético si hay recreaciones, etiquetas y categoría.
 - **Subida privada (DEC-0016):** `python3 scripts/youtube_subir.py subir <ID> <máster> <metadatos.md> [--miniatura …]`. Siempre `privacyStatus=private`. Registra el ID del vídeo como artefacto (`youtube_video`). Si faltan las credenciales de YouTube (Fase 7 sin configurar), no las pidas en el chat: entrega la etapa indicando «subida pendiente de credenciales».
 
+### Formato "Palimpsesto animado" (DIR-GENERAL-PAL-02)
+- Fondo de papel claro; documentos reales "pegados" con cinta y sombra; el Cronista y las escenas según las marcas `[CRONISTA]`, `[ESCENA]`, `[CARTEL]` del guion.
+- Subtítulos dinámicos quemados (2–3 palabras, palabra clave en cinabrio) además del SRT.
+- Rótulo pequeño "ANIMACIÓN" en todo diseño propio y aviso inicial "Las escenas animadas son ilustraciones" (regla 6).
+
 ## Etapa 12 — Publicación (solo tras la orden del Director)
 - Solo actúas si la base registra `APRUEBO <ID> 12` (decisión `aprobacion_etapa_12`, registrada por el hook). Nunca por iniciativa propia.
 - `python3 scripts/youtube_subir.py publicar <ID> <video_id>` o `programar <ID> <video_id> <fecha ISO>` según la hora aprobada (la recomienda el Analista).
