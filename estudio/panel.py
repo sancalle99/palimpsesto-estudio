@@ -67,7 +67,87 @@ def estado(con, slug_canal="palimpsesto", cuota=20.0) -> dict:
     for actor, t, txt in sorted(eventos, key=lambda e: e[1], reverse=True):
         if len(agentes[actor]["historial"]) < 5:
             agentes[actor]["historial"].append({"t": t, "txt": html.escape(txt)})
-    return {"generado": core.ahora(), "canal": c["slug"], "producciones": prods, "agentes": agentes}
+    return {"generado": core.ahora(), "canal": c["slug"], "producciones": prods, "agentes": agentes,
+            "temas": temas(c["slug"]), "proyecto": proyecto(con, c)}
+
+
+def _md_tabla(texto, encabezado):
+    """Filas de la primera tabla markdown que sigue a la línea `encabezado`."""
+    filas, dentro = [], False
+    for l in texto.splitlines():
+        if l.strip().startswith(encabezado):
+            dentro = True
+            continue
+        if dentro and l.startswith("|"):
+            celdas = [c.strip() for c in l.strip().strip("|").split("|")]
+            if not set("".join(celdas)) <= set("-: "):
+                filas.append(celdas)
+        elif dentro and filas and not l.startswith("|"):
+            break
+    return filas
+
+
+def _md_inline(x):
+    import re
+    x = html.escape(x)
+    x = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", x)
+    x = re.sub(r"\*(.+?)\*", r"<i>\1</i>", x)
+    return re.sub(r"`(.+?)`", r"<code>\1</code>", x)
+
+
+def _md_bloque(x):
+    """Un párrafo markdown con listas simples (- o 1.) a HTML."""
+    import re
+    out, lista = [], None
+    for l in x.strip().splitlines():
+        m = re.match(r"\s*(-|\d+\.)\s+(.*)", l)
+        tipo = ("ul" if m.group(1) == "-" else "ol") if m else None
+        if tipo != lista:
+            if lista:
+                out.append(f"</{lista}>")
+            if tipo:
+                out.append(f"<{tipo}>")
+            lista = tipo
+        out.append(f"<li>{_md_inline(m.group(2))}</li>" if m else f"<p>{_md_inline(l.strip())}</p>")
+    if lista:
+        out.append(f"</{lista}>")
+    return "".join(out)
+
+
+def temas(slug):
+    """Ranking y recomendación de canales/<slug>/temas_propuestos.md (lo escribe el CEO)."""
+    ruta = core.RAIZ / "canales" / slug / "temas_propuestos.md"
+    if not ruta.exists():
+        return None
+    t = ruta.read_text(encoding="utf-8")
+    filas = [{"n": f[0], "tema": _md_inline(f[1]), "pilar": html.escape(f[2]), "notas": f[3:7], "total": _md_inline(f[7]),
+              "refs": _md_inline(f[8])} for f in _md_tabla(t, "| # | Tema") if len(f) >= 9]
+    reco = t.split("## Recomendación del CEO", 1)[1].split("\n## ", 1)[0] if "## Recomendación del CEO" in t else ""
+    parrafos = [_md_bloque(x) for x in reco.strip().split("\n\n") if x.strip()]
+    fecha = t.splitlines()[2] if len(t.splitlines()) > 2 else ""
+    return {"filas": filas, "reco": parrafos, "fecha": _md_inline(fecha), "ruta": REPO_URL + f"canales/{slug}/temas_propuestos.md"}
+
+
+def proyecto(con, c):
+    """Resumen del estudio entero: producciones (también las terminadas), cifras y pendientes."""
+    n = lambda q, *a: con.execute(q, a).fetchone()[0]
+    prods = []
+    for p in con.execute("SELECT * FROM producciones WHERE canal_id=? ORDER BY creado", (c["id"],)):
+        cerr = n("SELECT COUNT(*) FROM tareas WHERE produccion_id=? AND estado='cerrado'", p["id"])
+        tot = n("SELECT COUNT(*) FROM tareas WHERE produccion_id=?", p["id"])
+        prods.append({"id": p["id"], "titulo": html.escape(p["titulo"]), "estado": p["estado"], "cerradas": cerr, "total": tot,
+                      "terminada": cerr == tot and tot > 0,
+                      "artefactos": n("SELECT COUNT(*) FROM artefactos WHERE produccion_id=?", p["id"]),
+                      "gasto": f"{n('SELECT COALESCE(SUM(costo_usd),0) FROM v_costos_vigentes WHERE produccion_id=? AND tipo_costo IN (\"real\",\"estimado\")', p['id']):.2f}"})
+    pend = []
+    lec = sorted((core.RAIZ / "producciones").glob("*/13-cierre/lecciones.md"))
+    if lec:
+        t = lec[-1].read_text(encoding="utf-8")
+        if "**Pendiente del estudio:**" in t:
+            pend = [_md_inline(x.strip()[2:]) for x in t.split("**Pendiente del estudio:**", 1)[1].splitlines() if x.strip().startswith("- ")]
+    return {"canal": html.escape(c["nombre"]), "producciones": prods,
+            "decisiones": n("SELECT COUNT(*) FROM decisiones"), "aportes": n("SELECT COUNT(*) FROM aportes"),
+            "recursos": n("SELECT COUNT(*) FROM recursos"), "pendientes": pend}
 
 
 def linea(con, pid, tareas) -> list:

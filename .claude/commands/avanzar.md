@@ -23,6 +23,8 @@ Repite este ciclo **una etapa cada vez** hasta llegar a una parada:
 - `skill:<agente>`: invoca esa skill.
 - `subagente:<agente>`: lanza el subagente con un encargo corto. Indica la producción, la etapa, los archivos de entrada (rutas, no su contenido), la ruta de salida y el límite de unas 8 búsquedas. Pídele una respuesta final de pocas líneas.
 - `sesion:<agente>`: hazlo tú mismo siguiendo `.claude/agents/<agente>.md` o `.claude/skills/<agente>/SKILL.md` (modo económico).
+- **Antes de lanzar al auditor (etapas 5 y 10):** ejecuta `python3 scripts/preauditoria.py <ID> --etapa <N>` (en la 5 basta `--sin-audio`). Si da FALLAS que el responsable puede arreglar solo (archivo que falta, imagen sin registrar, subtítulo largo), corrígelas y repítela antes de llamar al auditor: así no gasta un ciclo en lo mecánico. Pásale al auditor la ruta de `preauditoria.md`.
+- **Modelo del auditor:** la primera auditoría de cada etapa con el modelo del agente (opus); las re-auditorías (v2 en adelante, que solo revisan correcciones) con `model: sonnet` en la llamada al subagente.
 - **Auditor:** siempre como subagente y solo con los entregables, nunca con tu razonamiento (regla 8). Si pide correcciones, el responsable corrige y el auditor revisa de nuevo. Tras 2 ciclos sin aprobar, detente y consulta al Director.
 
 ## 3. Registrar y cerrar

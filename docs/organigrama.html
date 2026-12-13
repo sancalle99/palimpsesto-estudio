@@ -122,18 +122,81 @@ aside.det h3.t{font-family:var(--display);font-size:26px;font-weight:600;margin:
 .det .vacio{color:var(--muted);font-size:13.5px;margin:0}
 .card .entregas li{font-size:14px}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.6;transform:translateY(3px)}}}
+/* Navegación, cuadro del CEO, temas y proyecto */
+.saltos{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:4px}
+.saltos a{color:var(--accent);text-underline-offset:3px}
+.bloque{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.bloque>h2{font-family:var(--display);font-size:28px;font-weight:600;margin:0;line-height:1.05}
+.bloque>p.sub{margin:-6px 0 0;color:var(--muted);font-size:14px;max-width:72ch}
+.pedir form{display:flex;flex-direction:column;gap:10px}
+.pedir textarea{font:inherit;font-size:15px;min-height:96px;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.pedir textarea:focus-visible,.pedir select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fila label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.pedir select{font:inherit;font-size:13.5px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+.btn{font:inherit;font-size:14px;font-weight:600;border:0;background:var(--accent);color:#fff;border-radius:6px;padding:8px 16px;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn2{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+.btn2:hover{border-color:var(--accent);color:var(--accent)}
+.aviso{font-size:13.5px;color:var(--muted);margin:0}
+.aviso.err{color:var(--accent)}
+ul.sols{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.sols li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+ul.sols li.nueva{border-left-color:var(--accent)} ul.sols li.en_curso{border-left-color:var(--warn)} ul.sols li.resuelta{border-left-color:var(--ok)}
+ul.sols .cab{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+ul.sols .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+ul.sols .resp{font-size:14px;border-top:1px dashed var(--line);padding-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tabla{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.tabla table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+.tabla th,.tabla td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tabla th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+.tabla td.c{text-align:center;font-variant-numeric:tabular-nums}
+.tabla tr.top td{background:var(--accent-soft)}
+.tabla tr:last-child td{border-bottom:0}
+.reco{border-left:3px solid var(--accent);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.reco p{margin:0} .reco ul,.reco ol{margin:0;padding-left:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:var(--display);font-size:26px;font-weight:600;line-height:1}
+.tile span{font-size:12.5px;color:var(--muted)}
+.flujo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.flujo div{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;background:var(--bg)}
+.flujo div.g{border-color:var(--accent)} .flujo small{display:block;color:var(--muted);font-size:11.5px}
 </style>
 
 <div class="wrap">
   <header>
     <span class="eyebrow">Estudio de Documentales Históricos · Canal Palimpsesto</span>
-    <h1>Organigrama del estudio</h1>
-    <p>Pulse un agente para ver qué hace, cómo consultarlo y qué entregó; sus etapas se resaltan en la línea de producción. Pulse una etapa para ver quién la hizo, qué entregó y qué decidió usted.</p>
+    <h1>Panel del estudio</h1>
+    <p>Pídale al CEO lo que necesite, revise los temas que propone y vea el proyecto completo. Pulse un agente para ver qué hace y qué entregó; pulse una etapa para ver quién la hizo y qué decidió usted.</p>
+    <nav class="saltos" aria-label="Secciones"><a href="#pedir">Pedir al CEO</a><a href="#temas">Próximos temas</a><a href="#organigrama">Organigrama</a><a href="#linea">Línea de producción</a><a href="#proyecto">El proyecto</a></nav>
   </header>
+
+  <section class="bloque pedir" id="pedir" aria-labelledby="pedir-h">
+    <h2 id="pedir-h">Pedir al CEO</h2>
+    <p class="sub">Escriba lo que necesite: un tema nuevo, un cambio, una consulta. El CEO lo clasifica y lo delega en el agente que corresponda. Las peticiones quedan guardadas aquí; el CEO las atiende cuando usted escribe <code>/bandeja</code> en el chat del estudio, y la respuesta aparece debajo de cada una.</p>
+    <form id="pedir-form">
+      <label for="pedir-txt" class="aviso">Su petición</label>
+      <textarea id="pedir-txt" maxlength="4000" placeholder="Ej.: Abre la siguiente producción con el tema 1 · ¿Cuánto plan llevamos este mes? · Quiero un Short más sobre Heiberg"></textarea>
+      <div class="fila">
+        <label>Para <select id="pedir-para">
+          <option value="ceo">El CEO decide a quién</option><option value="investigador">Investigador</option><option value="guionista">Guionista</option>
+          <option value="productor">Productor</option><option value="editor">Editor</option><option value="auditor">Auditor</option><option value="cfo">CFO</option><option value="analista">Analista</option>
+        </select></label>
+        <label>Prioridad <select id="pedir-prio"><option value="normal">Normal</option><option value="alta">Alta</option><option value="baja">Baja</option></select></label>
+        <button class="btn" type="submit" id="pedir-btn">Enviar al CEO</button>
+        <button class="btn2" type="button" id="pedir-copiar">Copiar para el chat</button>
+      </div>
+      <p class="aviso" id="pedir-aviso" aria-live="polite">Conectando con la bandeja…</p>
+    </form>
+    <ul class="sols" id="sols" aria-label="Peticiones al CEO"></ul>
+  </section>
 
   <section class="ahora" id="ahora" hidden></section>
 
-  <div class="grid">
+  <section class="bloque" id="temas" hidden aria-labelledby="temas-h"></section>
+
+  <div class="grid" id="organigrama">
     <nav class="tree" aria-label="Organigrama">
       <ul id="tree"></ul>
     </nav>
@@ -151,6 +214,8 @@ aside.det h3.t{font-family:var(--display);font-size:26px;font-weight:600;margin:
       <aside class="card det" id="det" aria-live="polite"></aside>
     </div>
   </section>
+
+  <section class="bloque" id="proyecto" hidden aria-labelledby="proyecto-h"></section>
 
   <footer id="pie">
     Definiciones en <code>.claude/skills/</code> (roles que asume la sesión principal) y <code>.claude/agents/</code> (investigador y auditor, subagentes) del repositorio <code>sancalle99/palimpsesto-estudio</code>. El estado se genera desde la base de datos del estudio con <code>python3 -m estudio panel</code> y se actualiza al cerrar cada bloque de trabajo; no es en tiempo real.
@@ -316,10 +381,78 @@ document.addEventListener("click",e=>{
   if(e.target.id==="ver-todas"){ filtro=null; pintarLinea(); }
 });
 document.addEventListener("change",e=>{ if(e.target.id==="prod-sel"){ prodIdx=+e.target.value; etSel=null; iniciarEt(); pintarLinea(); show(location.hash.slice(1)||"ceo"); }});
-function iniciarEt(){ const p=PRODS[prodIdx]; if(p) etSel=etSel||(p.linea.find(x=>x.estado!=="cerrado")||p.linea[20]).n; }
+function iniciarEt(){ const p=PRODS[prodIdx]; if(p) etSel=etSel||(p.linea.find(x=>x.estado!=="cerrado")||p.linea[p.linea.length-1]).n; }
 const showBase=show;
 show=function(k,marcar){ showBase(k); if(marcar){ filtro=A[k]?k:null; pintarLinea(); } };
 window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
 iniciarEt(); pintarLinea();
 show(location.hash.slice(1)||"ceo", !!location.hash.slice(1));
+/* ---- Próximos temas y proyecto (datos del CEO, escapados en panel.py) ---- */
+if (ESTADO && ESTADO.temas) {
+  const T = ESTADO.temas, el = document.getElementById("temas"); el.hidden = false;
+  el.innerHTML = `<h2 id="temas-h">Próximos temas</h2><p class="sub">${T.fecha} · <a href="${T.ruta}" target="_blank" rel="noopener">documento completo</a></p>
+    <div class="tabla"><table><thead><tr><th>#</th><th>Tema</th><th>Pilar</th><th title="Interés de búsqueda">Interés</th><th title="Ángulo propio">Ángulo</th><th title="Material de archivo abierto">Material</th><th title="Animable sin IA">Animable</th><th>Total /20</th><th>Referencias</th></tr></thead>
+    <tbody>${T.filas.map((f,i)=>`<tr class="${i===0?"top":""}"><td class="c">${f.n}</td><td>${f.tema}</td><td>${f.pilar}</td>${f.notas.map(x=>`<td class="c">${x}</td>`).join("")}<td class="c">${f.total}</td><td>${f.refs}</td></tr>`).join("")}</tbody></table></div>
+    <div class="sec"><h3>Recomendación del CEO</h3><div class="reco">${T.reco.join("")}</div></div>
+    <div class="q"><code id="q-tema">Abre la siguiente producción con el tema 1</code><button type="button" data-copy="q-tema">Copiar</button><button type="button" id="tema-pedir">Pedirlo aquí</button></div>`;
+}
+if (ESTADO && ESTADO.proyecto) {
+  const P = ESTADO.proyecto, el = document.getElementById("proyecto"); el.hidden = false;
+  const term = P.producciones.filter(x=>x.terminada).length;
+  el.innerHTML = `<h2 id="proyecto-h">El proyecto</h2><p class="sub">Estudio matriz Ostraca Studios (nombre provisional) · canal ${P.canal} · @Palimpsestostudio</p>
+    <div class="tiles"><div class="tile"><b>${P.producciones.length}</b><span>producciones (${term} terminada${term===1?"":"s"})</span></div>
+      <div class="tile"><b>${P.decisiones}</b><span>decisiones registradas</span></div><div class="tile"><b>${P.aportes}</b><span>aportes del Director</span></div>
+      <div class="tile"><b>${P.recursos}</b><span>recursos con licencia</span></div><div class="tile"><b>US$${P.producciones.reduce((a,x)=>a+ +x.gasto,0).toFixed(2)}</b><span>gasto externo total</span></div></div>
+    <div class="sec"><h3>Producciones</h3><div class="tabla"><table><thead><tr><th>ID</th><th>Título</th><th>Etapas</th><th>Entregables</th><th>Gasto</th></tr></thead><tbody>
+      ${P.producciones.map(x=>`<tr><td>${x.id}</td><td>${x.titulo}</td><td class="c">${x.terminada?"✔ terminada":x.cerradas+"/"+x.total}</td><td class="c">${x.artefactos}</td><td class="c">US$${x.gasto}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="sec"><h3>Cómo se hace un vídeo · 13 etapas (🔒 decide usted)</h3><div class="flujo">${Object.entries(ETAPA).map(([n,t])=>`<div class="${GATES.has(+n)?"g":""}">${n}. ${t}${GATES.has(+n)?" 🔒":""}<small>${({1:"Investigador",2:"Director",3:"Investigador",4:"Director",5:"Investigador + Auditor",6:"Guionista",7:"Productor",8:"Productor",9:"Editor",10:"Preauditoría + Auditor",11:"Director",12:"Director + Editor",13:"CEO, CFO, Analista"})[n]}</small></div>`).join("")}</div></div>
+    <div class="cols"><div class="sec"><h3>Cómo se produce (opción A del CFO)</h3><ul><li>Imágenes de dominio público o CC, con su licencia registrada</li><li>Animaciones propias: mapas, líneas de tiempo, diagramas</li><li>Voz local Kokoro (gratis, uso comercial)</li><li>Montaje, Shorts verticales y miniaturas con las herramientas del estudio</li></ul></div>
+      <div class="sec"><h3>Pendiente del estudio</h3><ul>${P.pendientes.map(x=>`<li>${x}</li>`).join("")||"<li>Nada pendiente</li>"}</ul></div></div>`;
+}
+
+/* ---- Bandeja del CEO (capacidad db: peticiones compartidas con la sesión del estudio) ---- */
+(function(){
+  const $ = id => document.getElementById(id);
+  const aviso = (t, err) => { const a=$("pedir-aviso"); a.textContent=t; a.classList.toggle("err", !!err); };
+  const ETQS = {nueva:"Nueva", en_curso:"En curso", resuelta:"Resuelta", descartada:"Descartada"};
+  const NOMBRE = k => (A[k] ? A[k].n : (k || "CEO"));
+  let col = null, enviando = false;
+  function textoChat(){ const t=$("pedir-txt").value.trim(), para=$("pedir-para").value;
+    return t ? (para==="ceo" ? "/agente ceo " : `/agente ${para} `) + t : ""; }
+  $("pedir-copiar").addEventListener("click", ()=>{ const t=textoChat(); if(!t){aviso("Escriba primero su petición.",true);return}
+    try{ navigator.clipboard.writeText(t).then(()=>aviso("Copiado. Péguelo en el chat del estudio."),()=>aviso("No se pudo copiar; seleccione el texto a mano.",true)) }catch(_){ aviso("No se pudo copiar; seleccione el texto a mano.",true) } });
+  document.addEventListener("click", e=>{ if(e.target.id==="tema-pedir"){ $("pedir-txt").value=$("q-tema").textContent; $("pedir").scrollIntoView({behavior:"smooth"}); $("pedir-txt").focus(); }});
+  function pintar(docs){
+    const ul=$("sols"); ul.replaceChildren();
+    if(!docs.length){ const li=document.createElement("li"); li.textContent="Todavía no hay peticiones."; ul.append(li); return; }
+    for(const d of docs){ const x=d.data()||{};
+      const li=document.createElement("li"); li.className=x.estado||"nueva";
+      const cab=document.createElement("div"); cab.className="cab";
+      [ETQS[x.estado]||"Nueva", (x.creado||"").slice(0,16).replace("T"," ")+" UTC", "Para: "+NOMBRE(x.para), x.prioridad&&x.prioridad!=="normal"?"Prioridad "+x.prioridad:"", x.delegado_a?"Delegado a: "+x.delegado_a:""]
+        .filter(Boolean).forEach(t=>{const s=document.createElement("span");s.textContent=t;cab.append(s)});
+      const txt=document.createElement("div"); txt.className="txt"; txt.textContent=x.texto||"";
+      li.append(cab, txt);
+      if(x.respuesta){ const r=document.createElement("div"); r.className="resp"; r.textContent="CEO: "+x.respuesta; li.append(r); }
+      ul.append(li); }
+  }
+  (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null)).then(db=>{
+    if(!db){ aviso("La bandeja no está disponible en esta vista. Use «Copiar para el chat» y péguelo en el chat del estudio."); $("pedir-btn").disabled=true; return; }
+    col = db.collection("solicitudes");
+    const t = setTimeout(()=>aviso("La bandeja tarda en responder; puede seguir escribiendo."), 10000);
+    col.orderBy("creado","desc").limit(40).onSnapshot(snap=>{
+      clearTimeout(t); pintar(snap.docs);
+      if(!snap.metadata || !snap.metadata.fromCache) aviso("Bandeja conectada. Su petición queda guardada y el CEO la verá con /bandeja.");
+    }, err=>{ clearTimeout(t); aviso("No se pudo leer la bandeja ("+(err&&err.code||"error")+"). Use «Copiar para el chat».", true); });
+  }).catch(()=>{ aviso("La bandeja no está disponible. Use «Copiar para el chat»."); $("pedir-btn").disabled=true; });
+  $("pedir-form").addEventListener("submit", async e=>{
+    e.preventDefault(); if(enviando) return;
+    const texto=$("pedir-txt").value.trim(); if(!texto){ aviso("Escriba primero su petición.", true); return; }
+    if(!col){ aviso("La bandeja no está conectada. Use «Copiar para el chat».", true); return; }
+    enviando=true; $("pedir-btn").disabled=true; aviso("Enviando…");
+    try{ await col.add({texto, para:$("pedir-para").value, prioridad:$("pedir-prio").value, estado:"nueva", creado:new Date().toISOString(), respuesta:"", delegado_a:""});
+      $("pedir-txt").value=""; aviso("Enviada. Escriba /bandeja en el chat del estudio para que el CEO la atienda."); }
+    catch(err){ aviso("No se pudo guardar ("+(err&&err.code||"error")+"). Use «Copiar para el chat».", true); }
+    finally{ enviando=false; $("pedir-btn").disabled=false; }
+  });
+})();
 </script>

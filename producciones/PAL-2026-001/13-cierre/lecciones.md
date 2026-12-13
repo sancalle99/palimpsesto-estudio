@@ -16,4 +16,4 @@
 - Puntos ◌ del expediente.
 - Fase 7 (API de YouTube y Analytics).
 - Biblioteca de animaciones (decisión del CFO).
-- Auditor más rápido (pedido del Director).
+- Auditor más rápido: hecho el 13-dic (preauditoría automática, `scripts/preauditoria.py`).
