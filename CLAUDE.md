@@ -19,7 +19,7 @@ El Director (propietario humano) tiene la decisión final sobre temas, enfoques,
 3. **Ningún gasto sin verificación previa** (`python -m estudio presupuesto-verificar <ID> <estimado>`) y **ningún gasto sin registro** (`python -m estudio costo ...`) con su `--id-externo` (ID de solicitud del proveedor).
 4. **Rigor:** toda afirmación factual tiene una fuente en el expediente y un grado de evidencia: **H** (hecho documentado), **I** (interpretación académica), **Hp** (hipótesis), **L** (leyenda / no verificado). No se inventan controversias, citas, fuentes ni datos.
 5. **Aportes del Director:** se registran literalmente (`python -m estudio nota`) y cada uno se resuelve (integrado o descartado con justificación) antes del guion (etapa 9) y de la aprobación final (etapa 16). **Nunca se atribuyen al Director opiniones o experiencias que no constan textualmente en un aporte.**
-6. **Recreaciones con IA:** se rotulan "Recreación" en pantalla y nunca se presentan como fotografía o documento de archivo. Cada recurso se registra con su licencia y procedencia (`python -m estudio recurso`).
+6. **Recreaciones e ilustraciones:** nunca se presentan como fotografía o documento de archivo. Las recreaciones realistas con IA se rotulan "Recreación". Las ilustraciones y animaciones propias (personaje, escenas, mapas dibujados) llevan el rótulo pequeño "ANIMACIÓN", y el vídeo abre con el aviso "Las escenas animadas son ilustraciones". Las personas reales solo aparecen como caricatura evidente, nunca con rostro fotorrealista inventado. Cada recurso se registra con su licencia y procedencia (`python -m estudio recurso`).
 7. **Secretos:** nunca se piden, se muestran ni se escriben claves, contraseñas o códigos. Viven en `.env` (fuera de git) o en el gestor de secretos del Director.
 8. **Independencia del Auditor:** el auditor recibe solo los entregables, no el razonamiento de quien los produjo.
 
@@ -32,9 +32,16 @@ Decisión del Director del 18-nov-2026. Mientras el plan sea Pro:
 4. Entregables concisos: tablas en lugar de prosa; nada de repetir el contexto ya escrito en otros archivos.
 5. Cuando se acerque el límite de uso, se cierra la etapa en curso, se hace commit y se retoma en la siguiente ventana.
 
-## Voces y costo (decisiones del Director, 18-nov-2026)
+## Formato de vídeo vigente: "Palimpsesto animado" (DIR-GENERAL-PAL-02, 13-dic-2026, hasta nuevo aviso)
 
-- **Voces gratis y locales**, sin suscripciones: Piper y Kokoro-82M, ambas con licencia que permite uso comercial. Se instalan con `scripts/instalar_voces.sh`. Ninguna voz imita a una persona real.
+Especificación completa en `docs/estilo_v2/propuesta.md` y en las biblias del canal (`canales/palimpsesto/`).
+- **Imagen:** documentos, obras y mapas reales "pegados" sobre papel + el personaje propio "el Cronista" (`scripts/personaje.py`) + escenas y carteles animados + subtítulos dinámicos de 2–3 palabras con la palabra clave en cinabrio.
+- **Tono:** cercano y con humor; el rigor no cambia (grados H/I/Hp/L en pantalla, sin burlas de víctimas, el chiste nunca sustituye a la fuente).
+- **Si no hay imagen real de algo, se diseña.** Primero por código, gratis: personaje, escenas, mapas y objetos. Después, con ilustración IA de estilo fijo, solo si hay facturación y presupuesto verificado. Siempre con el rótulo de la regla 6.
+
+## Voces y costo (decisiones del Director, 18-nov-2026; voz actualizada el 13-dic-2026)
+
+- **Voz del narrador: Chatterbox multilingüe "sobria"** (Resemble AI, licencia MIT; voz por defecto del modelo, `exaggeration=0.4`, `cfg_weight=0.5`, semilla fija), elegida por el Director (DIR-GENERAL-PAL-02). Sustituye a Kokoro em_alex (DEC-0009), que queda como alternativa. Gratis y local. Se instala con `scripts/instalar_voces.sh`. Ninguna voz imita a una persona real.
 - **El "costo del vídeo" que interesa al Director es cuánto del plan Claude Pro consume cada producción.** Al cerrar cada bloque de trabajo de una producción: `python3 -m estudio consumo-importar palimpsesto --pid <ID> --desde <inicio del bloque>`. Informe: `python3 -m estudio consumo-plan palimpsesto <AAAA-MM> --cuota 20`.
 
 ## Panel del estudio (anclado en la barra lateral del Director)
@@ -62,7 +69,7 @@ python -m estudio estado PAL-2026-001       # tablero de una producción
 python -m estudio alertas                   # alertas de presupuesto
 python -m estudio informe-video PAL-2026-001
 python -m unittest discover -s tests -v     # pruebas
-/tmp/kenv/bin/python scripts/narrar.py producciones/<ID>/guion.md producciones/<ID>/recursos/audio   # narración + tiempos
+/tmp/cbenv/bin/python scripts/narrar.py producciones/<ID>/guion.md producciones/<ID>/recursos/audio   # narración (Chatterbox) + tiempos
 python3 scripts/montaje.py producciones/<ID>/montaje.json                                       # máster, SRT y capítulos
 ```
 

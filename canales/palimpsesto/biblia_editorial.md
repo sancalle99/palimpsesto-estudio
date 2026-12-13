@@ -33,5 +33,6 @@ Cada episodio te dice **qué sabemos, cómo lo sabemos y qué sigue en duda**.
 - Presentar recreaciones IA como documentos auténticos.
 - Atribuir al Director opiniones que no constan textualmente en un aporte.
 
-## Tono
-Curioso, elegante, sobrio, con suspenso contenido. Revela, no exagera. Respeta a las víctimas y a las culturas tratadas.
+## Tono (formato "Palimpsesto animado", desde el 13-dic-2026)
+Cercano, curioso y con humor: frases cortas, preguntas al espectador, ironía sobre los mitos (nunca sobre las víctimas ni sobre las culturas tratadas). El humor está al servicio de la evidencia: cada chiste se apoya en algo documentado o señala con claridad lo que es leyenda. Revela, no exagera.
+*Tono anterior (hasta el piloto PAL-2026-001): sobrio, con suspenso contenido.*
