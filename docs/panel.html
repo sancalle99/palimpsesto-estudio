@@ -86,16 +86,42 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 .estado-box{border-left:3px solid var(--line);padding:6px 12px;font-size:14.5px}
 .estado-box.trabajando{border-color:var(--ok)} .estado-box.decidir{border-color:var(--accent)} .estado-box.revisando{border-color:var(--warn)}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:.6;transform:translateY(3px)}}}
+/* Buzón: hablar con el estudio desde la página */
+.buzon{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.buzon h2{font-family:var(--display);font-size:28px;font-weight:600;margin:0;line-height:1.05}
+.buzon p{margin:0;color:var(--muted);font-size:14px}
+.buzon .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.buzon select,.buzon textarea,.buzon button{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.buzon select{padding:8px 10px;max-width:100%}
+.buzon textarea{width:100%;box-sizing:border-box;min-height:96px;padding:10px 12px;resize:vertical}
+.buzon textarea:focus-visible,.buzon select:focus-visible,.buzon button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.buzon button{padding:9px 16px;cursor:pointer;background:var(--panel)}
+.buzon button.prim{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.buzon button:disabled{opacity:.5;cursor:default}
+.buzon .rap button{font-size:13px;padding:6px 11px}
+.buzon .est{font-size:13.5px;color:var(--muted);min-height:1.2em}
+.buzon .est.ok{color:var(--ok)} .buzon .est.err{color:var(--accent)}
 </style>
 
 <div class="wrap">
   <header>
     <span class="eyebrow">Estudio de Documentales Históricos · Canal Palimpsesto</span>
     <h1>Organigrama del estudio</h1>
-    <p>Pulse cualquier agente para ver qué hace, en qué etapas trabaja, qué no puede hacer y cómo consultarlo directamente desde el chat.</p>
+    <p>Escriba al estudio desde aquí o pulse cualquier agente para ver qué hace, en qué etapas trabaja y qué no puede hacer.</p>
   </header>
 
   <section class="ahora" id="ahora" hidden></section>
+
+  <section class="buzon" id="buzon" aria-labelledby="buzon-t">
+    <h2 id="buzon-t">Hablar con el estudio</h2>
+    <p>Escriba aquí, desde el móvil o el ordenador. El mensaje llega a la sesión del estudio y la respuesta aparece en los <b>comentarios</b> de esta página (icono de comentarios, arriba). Las decisiones 🔒 (APRUEBO, CORRECCIONES, RECHAZO) se siguen escribiendo en el chat.</p>
+    <div class="fila"><label for="buzon-para">Para</label><select id="buzon-para"></select>
+      <label for="buzon-prod">Producción</label><select id="buzon-prod"><option value="">General</option></select></div>
+    <div class="fila rap" id="buzon-rap"></div>
+    <textarea id="buzon-txt" maxlength="3500" placeholder="Por ejemplo: ¿en qué va la investigación de PAL-2026-002?"></textarea>
+    <div class="fila"><button type="button" class="prim" id="buzon-env" disabled>Enviar al estudio</button><button type="button" id="buzon-mic" hidden>🎙 Dictar</button></div>
+    <div class="est" id="buzon-est" role="status">Conectando…</div>
+  </section>
 
   <div class="grid">
     <nav class="tree" aria-label="Organigrama">
@@ -110,7 +136,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </div>
 
 <script>
-const ESTADO = {"generado": "2026-12-13T00:51:17+00:00", "canal": "palimpsesto", "producciones": [{"id": "PAL-2026-001", "titulo": "El Palimpsesto de Arquímedes (piloto)", "etapa_actual": 13, "cerradas": 13, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "cerrado"}, {"n": 8, "estado": "cerrado"}, {"n": 9, "estado": "cerrado"}, {"n": 10, "estado": "cerrado"}, {"n": 11, "estado": "cerrado"}, {"n": 12, "estado": "cerrado"}, {"n": 13, "estado": "cerrado"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "0% del uso del mes", "api_eq": "17.15", "gasto": "0.00", "pendiente_director": ""}, {"id": "PAL-2026-002", "titulo": "Por definir (8 candidatos)", "etapa_actual": 7, "cerradas": 6, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "en_curso"}, {"n": 8, "estado": "pendiente"}, {"n": 9, "estado": "pendiente"}, {"n": 10, "estado": "pendiente"}, {"n": 11, "estado": "pendiente"}, {"n": 12, "estado": "pendiente"}, {"n": 13, "estado": "pendiente"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "100% del uso del mes", "api_eq": "1.46", "gasto": "0.00", "pendiente_director": ""}], "agentes": {"director": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en revisión → aprobado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): aprobado → cerrado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "DEC-0017: Aprobada etapa 6: Aprobación de la perspectiva"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): en revisión → aprobado"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): aprobado → cerrado"}]}, "ceo": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): en curso → entregado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): entregado → cerrado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en curso → entregado"}]}, "investigador": {"estado": "trabajando", "detalle": "etapa 7 · Investigación profunda (PAL-2026-002)", "historial": [{"t": "2026-12-13T00:49:44+00:00", "txt": "Etapa 7 (Investigación profunda): pendiente → en curso"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): en curso → entregado"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): entregado → cerrado"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Entregó perspectivas (PAL-2026-002-A003)"}, {"t": "2026-12-13T00:40:27+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): pendiente → en curso"}]}, "guionista": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): en curso → entregado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): entregado → cerrado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó guion (PAL-2026-001-A016)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó escaleta (PAL-2026-001-A017)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó solicitud investigacion (PAL-2026-001-A018)"}]}, "productor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): en curso → entregado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): entregado → cerrado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Entregó storyboard (PAL-2026-001-A022)"}, {"t": "2026-11-18T15:41:44+00:00", "txt": "Entregó storyboard (PAL-2026-001-A021)"}, {"t": "2026-11-18T15:36:22+00:00", "txt": "Etapa 12 (Producción audiovisual): pendiente → en curso"}]}, "editor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T19:43:17+00:00", "txt": "DEC-0012: Montaje con un motor propio (scripts/montaje.py, PIL + FFmpeg) en lugar de Remotion para el piloto: sin licenc"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): en curso → entregado"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): entregado → cerrado"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó master (PAL-2026-001-A023)"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó subtitulos (PAL-2026-001-A024)"}]}, "auditor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:24:45+00:00", "txt": "Entregó auditoria (PAL-2026-001-A010)"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → aprobado"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): aprobado → cerrado"}, {"t": "2026-11-18T01:23:17+00:00", "txt": "Entregó auditoria (PAL-2026-001-A008)"}, {"t": "2026-11-18T01:22:20+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → correcciones"}]}, "cfo": {"estado": "espera", "detalle": "", "historial": []}, "analista": {"estado": "espera", "detalle": "", "historial": []}}};
+const ESTADO = {"generado": "2026-12-13T01:03:55+00:00", "canal": "palimpsesto", "producciones": [{"id": "PAL-2026-001", "titulo": "El Palimpsesto de Arquímedes (piloto)", "etapa_actual": 13, "cerradas": 13, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "cerrado"}, {"n": 8, "estado": "cerrado"}, {"n": 9, "estado": "cerrado"}, {"n": 10, "estado": "cerrado"}, {"n": 11, "estado": "cerrado"}, {"n": 12, "estado": "cerrado"}, {"n": 13, "estado": "cerrado"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "0% del uso del mes", "api_eq": "17.15", "gasto": "0.00", "pendiente_director": ""}, {"id": "PAL-2026-002", "titulo": "Por definir (8 candidatos)", "etapa_actual": 7, "cerradas": 6, "etapas": [{"n": 1, "estado": "cerrado"}, {"n": 2, "estado": "cerrado"}, {"n": 3, "estado": "cerrado"}, {"n": 4, "estado": "cerrado"}, {"n": 5, "estado": "cerrado"}, {"n": 6, "estado": "cerrado"}, {"n": 7, "estado": "en_curso"}, {"n": 8, "estado": "pendiente"}, {"n": 9, "estado": "pendiente"}, {"n": 10, "estado": "pendiente"}, {"n": 11, "estado": "pendiente"}, {"n": 12, "estado": "pendiente"}, {"n": 13, "estado": "pendiente"}, {"n": 14, "estado": "pendiente"}, {"n": 15, "estado": "pendiente"}, {"n": 16, "estado": "pendiente"}, {"n": 17, "estado": "pendiente"}, {"n": 18, "estado": "pendiente"}, {"n": 19, "estado": "pendiente"}, {"n": 20, "estado": "pendiente"}, {"n": 21, "estado": "pendiente"}], "consumo_pct": "100% del uso del mes", "api_eq": "1.46", "gasto": "0.00", "pendiente_director": ""}], "agentes": {"director": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en revisión → aprobado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): aprobado → cerrado"}, {"t": "2026-12-13T00:49:36+00:00", "txt": "DEC-0017: Aprobada etapa 6: Aprobación de la perspectiva"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): en revisión → aprobado"}, {"t": "2026-12-13T00:40:11+00:00", "txt": "Etapa 3 (Selección del tema): aprobado → cerrado"}]}, "ceo": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): en curso → entregado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 5 (Observaciones editoriales del Director): entregado → cerrado"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): pendiente → en curso"}, {"t": "2026-12-13T00:41:19+00:00", "txt": "Etapa 6 (Aprobación de la perspectiva): en curso → entregado"}]}, "investigador": {"estado": "trabajando", "detalle": "etapa 7 · Investigación profunda (PAL-2026-002)", "historial": [{"t": "2026-12-13T00:49:44+00:00", "txt": "Etapa 7 (Investigación profunda): pendiente → en curso"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): en curso → entregado"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): entregado → cerrado"}, {"t": "2026-12-13T00:40:53+00:00", "txt": "Entregó perspectivas (PAL-2026-002-A003)"}, {"t": "2026-12-13T00:40:27+00:00", "txt": "Etapa 4 (Propuesta de tres perspectivas narrativas): pendiente → en curso"}]}, "guionista": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): en curso → entregado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Etapa 9 (Escritura del guion): entregado → cerrado"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó guion (PAL-2026-001-A016)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó escaleta (PAL-2026-001-A017)"}, {"t": "2026-11-18T01:39:31+00:00", "txt": "Entregó solicitud investigacion (PAL-2026-001-A018)"}]}, "productor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): en curso → entregado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Etapa 12 (Producción audiovisual): entregado → cerrado"}, {"t": "2026-11-18T15:57:30+00:00", "txt": "Entregó storyboard (PAL-2026-001-A022)"}, {"t": "2026-11-18T15:41:44+00:00", "txt": "Entregó storyboard (PAL-2026-001-A021)"}, {"t": "2026-11-18T15:36:22+00:00", "txt": "Etapa 12 (Producción audiovisual): pendiente → en curso"}]}, "editor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T19:43:17+00:00", "txt": "DEC-0012: Montaje con un motor propio (scripts/montaje.py, PIL + FFmpeg) en lugar de Remotion para el piloto: sin licenc"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): en curso → entregado"}, {"t": "2026-11-18T16:13:40+00:00", "txt": "Etapa 13 (Edición): entregado → cerrado"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó master (PAL-2026-001-A023)"}, {"t": "2026-11-18T16:13:32+00:00", "txt": "Entregó subtitulos (PAL-2026-001-A024)"}]}, "auditor": {"estado": "espera", "detalle": "", "historial": [{"t": "2026-11-18T01:24:45+00:00", "txt": "Entregó auditoria (PAL-2026-001-A010)"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → aprobado"}, {"t": "2026-11-18T01:24:23+00:00", "txt": "Etapa 8 (Expediente de fuentes): aprobado → cerrado"}, {"t": "2026-11-18T01:23:17+00:00", "txt": "Entregó auditoria (PAL-2026-001-A008)"}, {"t": "2026-11-18T01:22:20+00:00", "txt": "Etapa 8 (Expediente de fuentes): en revisión → correcciones"}]}, "cfo": {"estado": "espera", "detalle": "", "historial": []}, "analista": {"estado": "espera", "detalle": "", "historial": []}}};
 const A = {
   director:{n:"Director",ini:"DIR",r:"Usted · propietario y decisión final",model:"Humano",estado:["acc","Decide"],
     hace:["Propone temas y aporta preguntas, ideas y objeciones","Aprueba tema, enfoque, vídeo terminado y publicación","Autoriza presupuestos extraordinarios"],
@@ -213,4 +239,48 @@ document.addEventListener("click",e=>{
 function sel(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||"ceo");
+
+/* Buzón */
+(function(){
+  const $=id=>document.getElementById(id), est=$("buzon-est"), txt=$("buzon-txt"), env=$("buzon-env"), mic=$("buzon-mic");
+  const para=$("buzon-para"), prod=$("buzon-prod");
+  const nombres={ceo:"CEO (coordina todo)",investigador:"Investigador",guionista:"Guionista",productor:"Productor",editor:"Editor",auditor:"Auditor",cfo:"CFO",analista:"Analista"};
+  for(const [k,v] of Object.entries(nombres)){const o=document.createElement("option");o.value=k;o.textContent=v;para.append(o)}
+  ((ESTADO&&ESTADO.producciones)||[]).forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.id;prod.append(o)});
+  if(prod.options.length>1) prod.selectedIndex=prod.options.length-1;
+  [["¿Qué me toca decidir?","¿Qué está pendiente de mi decisión y qué recomiendas?"],["¿En qué va?","¿En qué etapa va y qué sigue?"],["Consumo del plan","¿Cuánto del plan Claude Pro llevamos este mes?"],["Continúa","Continúa con la siguiente etapa que no necesite mi decisión."]]
+    .forEach(([l,t])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{txt.value=t;txt.focus();upd()};$("buzon-rap").append(b)});
+  let com=null, puede=false;
+  const upd=()=>{env.disabled=!(puede&&txt.value.trim())};
+  txt.addEventListener("input",upd);
+  const msg=(t,c)=>{est.textContent=t;est.className="est"+(c?" "+c:"")};
+  const timer=setTimeout(()=>{if(!com) msg("No se pudo conectar con el estudio desde esta vista. Use el chat.","err")},15000);
+  claude.use("comments").then(async c=>{
+    clearTimeout(timer); com=c;
+    if(!c){msg("Esta vista no permite enviar mensajes. Abra la página con su cuenta de claude.ai, o use el chat.","err");return}
+    const r=await c.canSendToClaude().catch(()=>"off");
+    puede=r==="available";
+    msg(puede?"Listo para enviar.":r==="no_session"?"Ahora mismo no hay ninguna sesión del estudio escuchando. Abra el chat para despertarla.":r==="writers_only"?"Solo el propietario puede escribir al estudio.":"Envío no disponible en esta vista.", puede?"ok":"err");
+    upd();
+  });
+  env.addEventListener("click",async()=>{
+    const t=txt.value.trim(); if(!t||!com) return;
+    env.disabled=true; msg("Enviando…");
+    const cab=`[Buzón del panel] Para: ${para.value}${prod.value?" · "+prod.value:""}\n`;
+    try{
+      const anchor=await com.anchorFor($("buzon"));
+      await com.sendToClaude({anchor,text:cab+t});
+      txt.value=""; msg("Enviado. La respuesta aparecerá en los comentarios de esta página.","ok");
+    }catch(e){
+      const k=e&&e.code;
+      msg(k==="consent_required"?"No se envió: hace falta permitir que la página comente en su nombre.":k==="claude_unavailable"||k==="unavailable"?"No se envió: el estudio no está disponible ahora. Su texto sigue aquí.":k==="thread_limit"?"No se envió: la página tiene demasiados hilos. Cierre alguno en los comentarios.":k==="rate_limited"?"Demasiados mensajes seguidos; espere un momento.":"No se envió. Su texto sigue aquí.","err");
+    }finally{upd()}
+  });
+  claude.use("dictation").then(d=>{
+    if(!d) return; mic.hidden=false; let on=false;
+    d.onFinal(({text})=>{txt.value=(txt.value?txt.value+" ":"")+text;upd()});
+    d.onState(({state})=>{on=state==="listening";mic.textContent=on?"■ Parar":"🎙 Dictar"});
+    mic.addEventListener("click",()=>{ if(on){d.stop().catch(()=>{})} else {d.start().catch(e=>{if(e&&e.code==="not_granted") mic.hidden=true})} });
+  });
+})();
 </script>

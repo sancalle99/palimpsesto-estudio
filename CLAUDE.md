@@ -49,6 +49,7 @@ Especificación completa en `docs/estilo_v2/propuesta.md` y en las biblias del c
 - Artefacto: **https://claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u** ("Estudio Documental Histórico").
 - **Al cerrar cada bloque de trabajo:** `python3 -m estudio panel` y publicar `docs/panel.html` en ese enlace (herramienta Artifact, acción publish, pasando ese `url`). La plantilla es `docs/organigrama.html`; no se edita `docs/panel.html` a mano.
 - El panel muestra el estado al momento de generarse; no es en tiempo real.
+- Al publicar el panel se pasan siempre `capabilities: {"comments": {}, "dictation": {}}` (o se omiten para conservarlas). El **buzón "Hablar con el estudio"** envía los mensajes del Director a la sesión como comentarios a Claude: se responden **en ese mismo hilo de comentarios** (herramienta ArtifactComments), se registran como aporte si son ideas u observaciones, y las puertas 🔒 nunca se aprueban por esa vía (solo con APRUEBO en el chat).
 
 ## Persistencia (la sesión en la nube es efímera)
 
