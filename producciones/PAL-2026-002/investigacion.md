@@ -149,6 +149,8 @@ La licencia se leyó el 13-dic-2026 en los metadatos de la página del archivo (
 | 8 | ¿Se basa la autoridad católica en FALSEDADES? | Voice Of Reason | 11.045 | hace 3 años · 35:40 | Apologético: respuesta a otro youtuber | El proceso filológico como relato |
 | 9 | Donación de Constantino: Cómo la Iglesia falsificó 1000 años de historia | Secretos Históricos | 9.028 | hace 1 año · 1:29:43 | Sensacionalista ("en los archivos vaticanos yace…") | Matices: la duda medieval constante, el debate Roma frente a francos |
 | 10 | El Documento Falso Con el Que el Papa Engañó a Europa Durante Siete Siglos | Imperios en Cenizas | 6.062 | hace 6 meses · 23:23 | "El papa engañó a Europa" | Que el falsificador quizá fue franco (Fried); que Valla trabajaba para un rival del papa |
+
+**Corrige HAL-12 (auditoría v2):** falta en la tabla «Donación de Constantino – Contenidos especiales – Documental sobre la convicción» (12.590 visitas, cotejado por el auditor el 13-dic), que ocupa el puesto 6; los puestos 6–10 de la tabla bajan una posición e «Imperios en Cenizas» queda 11.º. Canal, antigüedad y ángulo: ◌ por completar.
 | EN | Papal Forgeries: A Road to Schism | Ubi Petrus | 16.529 | hace 2 años · 1:31:29 | Polémica ortodoxa sobre las falsificaciones papales | — |
 | EN | The Donation of Constantine | Big Judah | 13.601 | hace 6 años · 12:51 | no visible | — |
 

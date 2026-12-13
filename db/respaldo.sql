@@ -74,6 +74,7 @@ INSERT INTO "artefactos" VALUES('PAL-2026-002-A006','PAL-2026-002',29,'expedient
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A007','PAL-2026-002',29,'auditoria','producciones/PAL-2026-002/auditoria/etapa_8_v1.md',1,'599a1c30c658c98c5e0d5085a3df8d1fef48074bb90df783b749edef8dec6dda','auditor','2026-12-13T01:14:46+00:00');
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A008','PAL-2026-002',29,'expediente','producciones/PAL-2026-002/expediente.md',2,'2fcb28b888ab98a576c9d72558027c038eea715491e07122a352fe6ac0909f56','investigador','2026-12-13T01:21:40+00:00');
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A009','PAL-2026-002',29,'investigacion','producciones/PAL-2026-002/investigacion.md',2,'59afb29d156dbc6bdb28156e721a5f610c9654c58b797d254e8a8e316c742456','investigador','2026-12-13T01:22:16+00:00');
+INSERT INTO "artefactos" VALUES('PAL-2026-002-A010','PAL-2026-002',29,'auditoria','producciones/PAL-2026-002/auditoria/etapa_8_v2.md',2,'ccaa9630f13719b6813b90a2a4ffec54031138775688f7c6448c2d4a91ce9684','auditor','2026-12-13T01:24:53+00:00');
 CREATE TABLE canales (
   id                     INTEGER PRIMARY KEY,
   slug                   TEXT NOT NULL UNIQUE,
@@ -515,6 +516,8 @@ INSERT INTO "historial_tareas" VALUES(82,29,'en_revision','correcciones','audito
 INSERT INTO "historial_tareas" VALUES(83,29,'correcciones','en_curso','investigador',NULL,'2026-12-13T01:22:16+00:00');
 INSERT INTO "historial_tareas" VALUES(84,29,'en_curso','entregado','investigador','v2: corrige HAL-01..HAL-11','2026-12-13T01:22:16+00:00');
 INSERT INTO "historial_tareas" VALUES(85,29,'entregado','en_revision','investigador',NULL,'2026-12-13T01:22:16+00:00');
+INSERT INTO "historial_tareas" VALUES(86,29,'en_revision','aprobado','auditor','v2: HAL-01 a HAL-11 resueltos o justificados con circulo; citas de Fried 2007 (OAPEN), F1b Henderson 1912 y F32 verificadas; competencia cotejada con YouTube. 3 menores nuevos: HAL-12 falta un video en el top 10 (12.590 visitas), HAL-13 paginas de Fried en AF-015 (pp. 108-111), HAL-14 ''proyectado'' frente a ''painted'' en AF-055. Se corrigen al empezar la etapa 9.','2026-12-13T01:24:53+00:00');
+INSERT INTO "historial_tareas" VALUES(87,29,'aprobado','cerrado','auditor',NULL,'2026-12-13T01:24:53+00:00');
 CREATE TABLE presupuestos (
   canal_id   INTEGER NOT NULL REFERENCES canales(id),
   mes        TEXT NOT NULL,                              -- 'YYYY-MM'
@@ -535,7 +538,7 @@ CREATE TABLE producciones (
   actualizado      TEXT NOT NULL
 );
 INSERT INTO "producciones" VALUES('PAL-2026-001',1,'El Palimpsesto de Arquímedes (piloto)','El Palimpsesto de Arquímedes','activa',13,50.0,0,NULL,'2026-11-18T00:15:51+00:00','2026-11-18T16:13:40+00:00');
-INSERT INTO "producciones" VALUES('PAL-2026-002',1,'Por definir (8 candidatos)',NULL,'activa',8,50.0,0,NULL,'2026-12-13T00:33:05+00:00','2026-12-13T01:22:16+00:00');
+INSERT INTO "producciones" VALUES('PAL-2026-002',1,'Por definir (8 candidatos)',NULL,'activa',8,50.0,0,NULL,'2026-12-13T00:33:05+00:00','2026-12-13T01:24:53+00:00');
 CREATE TABLE recursos (
   id            TEXT PRIMARY KEY,                        -- PAL-2026-001-R0042
   produccion_id TEXT NOT NULL REFERENCES producciones(id),
@@ -607,7 +610,7 @@ INSERT INTO "tareas" VALUES(25,'PAL-2026-002',4,'Propuesta de tres perspectivas 
 INSERT INTO "tareas" VALUES(26,'PAL-2026-002',5,'Observaciones editoriales del Director','director','ninguna','cerrado','[]','[]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00',NULL);
 INSERT INTO "tareas" VALUES(27,'PAL-2026-002',6,'Aprobación de la perspectiva','director','humana','cerrado','[]','["PAL-2026-002-A004"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:49:36+00:00',NULL);
 INSERT INTO "tareas" VALUES(28,'PAL-2026-002',7,'Investigación profunda','investigador','ninguna','cerrado','[]','["PAL-2026-002-A005"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:49:44+00:00','2026-12-13T01:09:08+00:00','2026-12-13T01:09:08+00:00',NULL);
-INSERT INTO "tareas" VALUES(29,'PAL-2026-002',8,'Expediente de fuentes','investigador','auditoria','en_revision','[]','["PAL-2026-002-A006", "PAL-2026-002-A008"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T01:22:16+00:00','2026-12-13T01:22:16+00:00',NULL,NULL);
+INSERT INTO "tareas" VALUES(29,'PAL-2026-002',8,'Expediente de fuentes','investigador','auditoria','cerrado','[]','["PAL-2026-002-A006", "PAL-2026-002-A008"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T01:22:16+00:00','2026-12-13T01:22:16+00:00','2026-12-13T01:24:53+00:00',NULL);
 INSERT INTO "tareas" VALUES(30,'PAL-2026-002',9,'Escritura del guion','guionista','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(31,'PAL-2026-002',10,'Storyboard','productor','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(32,'PAL-2026-002',11,'Generación de prompts','productor','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
