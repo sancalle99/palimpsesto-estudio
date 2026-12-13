@@ -67,6 +67,8 @@ INSERT INTO "artefactos" VALUES('PAL-2026-001-A028','PAL-2026-001',13,'metadatos
 INSERT INTO "artefactos" VALUES('PAL-2026-001-A029','PAL-2026-001',13,'plan_montaje','producciones/PAL-2026-001/montaje.json',1,'3514c88ba64b419bed5a011d27755f23bc70dfada4fc8df59b91f606b19f850a','editor','2026-11-18T16:13:32+00:00');
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A001','PAL-2026-002',22,'oportunidades','producciones/PAL-2026-002/etapa01_oportunidades.md',1,'66c81682f9aa725a9d4fd603ba0cb6cd6961715c6247a12e725a20cd5baa5f46','investigador','2026-12-13T00:33:49+00:00');
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A002','PAL-2026-002',23,'ficha_decision','producciones/PAL-2026-002/decisiones/etapa_3.md',1,'1170b02a93b122911f367cf5d29fdc4a7a83ce00612aee685c8efed47987f40a','ceo','2026-12-13T00:33:49+00:00');
+INSERT INTO "artefactos" VALUES('PAL-2026-002-A003','PAL-2026-002',25,'perspectivas','producciones/PAL-2026-002/etapa04_perspectivas.md',1,'aae234a04b577609bd7a930adce9cac373597444a5565a851c4d902659cdccba','investigador','2026-12-13T00:40:53+00:00');
+INSERT INTO "artefactos" VALUES('PAL-2026-002-A004','PAL-2026-002',27,'ficha_decision','producciones/PAL-2026-002/decisiones/etapa_6.md',2,'748b15f2cf4241eb8db7846ac81928e7cbabd85d049f37d4421715f3a9e5f07d','ceo','2026-12-13T00:41:19+00:00');
 CREATE TABLE canales (
   id                     INTEGER PRIMARY KEY,
   slug                   TEXT NOT NULL UNIQUE,
@@ -381,6 +383,12 @@ INSERT INTO "costos" VALUES(272,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthro
 INSERT INTO "costos" VALUES(273,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,161,667,120175,0.0,NULL,0.0,'suscripcion','[]','msg_011ChxnWeRbFkdUrywQSc4aY','9ad41e163dae39cc25c9281aa9aea7473b863a5231ea299a4c43ad5501354789',NULL,NULL,0,'2026-12-13T00:33:59+00:00');
 INSERT INTO "costos" VALUES(274,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,55,231,120842,0.0,NULL,0.0,'suscripcion','[]','msg_011ChxnWre4JFwLBXJ7iyWkr','69a3f5e266e4aef490539e34e3501642809d9596edc1f3b17c2ffd24b746d2d9',NULL,NULL,0,'2026-12-13T00:33:59+00:00');
 INSERT INTO "costos" VALUES(275,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',4,256,3001,121073,0.0,NULL,0.0,'suscripcion','[]','msg_011ChxnWz5n4pWPwc5fx9CyT','3c082668ac8a1e6b871199d62435f6294767b9f2af33e9267fdac7b1f8194a9f',NULL,NULL,0,'2026-12-13T00:33:59+00:00');
+INSERT INTO "costos" VALUES(276,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,1356,93,139028,0.0,NULL,0.0,'suscripcion','[]','msg_011Chxnzm7D9oBGc7FE9FEW6','16dfb560d55ffc44c9be3d3b2d38d2dac309474d1dbaf87d6131aaa7b79cf734',NULL,NULL,0,'2026-12-13T00:41:19+00:00');
+INSERT INTO "costos" VALUES(277,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,2555,2277,139121,0.0,NULL,0.0,'suscripcion','[]','msg_011Chxo1zLDbgRYmFGrvpwHM','7b3c726e17122c19ab31c6ef20966619891d2b50e148cf6a79e76d837c11c793',NULL,NULL,0,'2026-12-13T00:41:19+00:00');
+INSERT INTO "costos" VALUES(278,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,466,2928,141398,0.0,NULL,0.0,'suscripcion','[]','msg_011Chxo3sBQwhDMkrgqSFJay','9518621dee7223d85f2d56e5c7883aac0c0b35c35a5179dcf3115b6b821bd29a',NULL,NULL,0,'2026-12-13T00:41:19+00:00');
+INSERT INTO "costos" VALUES(279,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,144,481,144326,0.0,NULL,0.0,'suscripcion','[]','msg_011Chxo4HqyhpKNhJH4suURf','a4f5ab16773b41849a9d537e45b5527e4dd1b5cc0ffa224493c2405edf5c4187',NULL,NULL,0,'2026-12-13T00:41:19+00:00');
+INSERT INTO "costos" VALUES(280,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,166,299,144807,0.0,NULL,0.0,'suscripcion','[]','msg_011Chxo4VC7ADu5QBU1SAiVt','f2fbab7d762fb9ffc34b46c6afe68cf72c6dfd12fddac672ae569c5e08ce4e71',NULL,NULL,0,'2026-12-13T00:41:19+00:00');
+INSERT INTO "costos" VALUES(281,1,'PAL-2026-002',NULL,'claude-code',NULL,'anthropic','claude-opus-5-5',2,1432,517,145106,0.0,NULL,0.0,'suscripcion','[]','msg_011Chxo4iV4gsFV4x56jQ1Yo','cbf56eaa5b41de8327c73ce3eb0ddaa60b662b936d2c4395afc2a9df6d821ecd',NULL,NULL,0,'2026-12-13T00:41:19+00:00');
 CREATE TABLE decisiones (
   id            TEXT PRIMARY KEY,                        -- DEC-0001
   canal_id      INTEGER REFERENCES canales(id),
@@ -406,6 +414,7 @@ INSERT INTO "decisiones" VALUES('DEC-0012',1,'PAL-2026-001','operativa','Montaje
 INSERT INTO "decisiones" VALUES('DEC-0013',1,'PAL-2026-001','operativa','Recursos pesados fuera de git (imágenes, audio y render): se regeneran con las URL registradas en ''recurso'', scripts/narrar.py y scripts/montaje.py','ceo',NULL,'2026-11-18T19:43:17+00:00');
 INSERT INTO "decisiones" VALUES('DEC-0014',1,NULL,'editorial','Formato vigente de vídeo ''Palimpsesto animado'' (estilo v2) hasta nuevo aviso: papel claro, documentos reales pegados, personaje propio el Cronista, escenas animadas, subtítulos dinámicos y tono cercano con humor sin cambiar el rigor. Si no hay imagen real, se diseña (código primero; IA solo con facturación). Rótulo ANIMACIÓN + aviso inicial','ceo','DIR-GENERAL-PAL-01 y DIR-GENERAL-PAL-02; propuesta en docs/estilo_v2/propuesta.md','2026-12-13T00:32:59+00:00');
 INSERT INTO "decisiones" VALUES('DEC-0015',1,NULL,'operativa','Voz del narrador: Chatterbox multilingüe ''sobria'' (MIT; exaggeration 0.4, cfg 0.5, semilla fija), sustituye a Kokoro em_alex (DEC-0009), que queda como alternativa','ceo','Elegida por el Director en DIR-GENERAL-PAL-02 tras escuchar las muestras de docs/estilo_v2/voces','2026-12-13T00:32:59+00:00');
+INSERT INTO "decisiones" VALUES('DEC-0016',1,'PAL-2026-002','aprobacion_etapa_3','Aprobada etapa 3: Selección del tema','director','Mensaje literal del Director: «APRUEBO PAL-2026-002 3 tema 3»','2026-12-13T00:40:11+00:00');
 CREATE TABLE historial_tareas (
   id         INTEGER PRIMARY KEY,
   tarea_id   INTEGER NOT NULL REFERENCES tareas(id),
@@ -477,6 +486,17 @@ INSERT INTO "historial_tareas" VALUES(59,23,'entregado','cerrado','ceo','cierre 
 INSERT INTO "historial_tareas" VALUES(60,24,'pendiente','en_curso','ceo',NULL,'2026-12-13T00:39:41+00:00');
 INSERT INTO "historial_tareas" VALUES(61,24,'en_curso','entregado','ceo','Ficha de decisión presentada al Director','2026-12-13T00:39:41+00:00');
 INSERT INTO "historial_tareas" VALUES(62,24,'entregado','en_revision','ceo',NULL,'2026-12-13T00:39:41+00:00');
+INSERT INTO "historial_tareas" VALUES(63,24,'en_revision','aprobado','director','Mensaje literal del Director: «APRUEBO PAL-2026-002 3 tema 3»','2026-12-13T00:40:11+00:00');
+INSERT INTO "historial_tareas" VALUES(64,24,'aprobado','cerrado','director',NULL,'2026-12-13T00:40:11+00:00');
+INSERT INTO "historial_tareas" VALUES(65,25,'pendiente','en_curso','investigador',NULL,'2026-12-13T00:40:27+00:00');
+INSERT INTO "historial_tareas" VALUES(66,25,'en_curso','entregado','investigador','3 perspectivas; recomienda A','2026-12-13T00:40:53+00:00');
+INSERT INTO "historial_tareas" VALUES(67,25,'entregado','cerrado','investigador','cierre automático (sin puerta)','2026-12-13T00:40:53+00:00');
+INSERT INTO "historial_tareas" VALUES(68,26,'pendiente','en_curso','ceo',NULL,'2026-12-13T00:41:19+00:00');
+INSERT INTO "historial_tareas" VALUES(69,26,'en_curso','entregado','ceo','Observaciones abiertas: se recogen junto con la decisión de la etapa 6 y se registran como aporte (regla 5)','2026-12-13T00:41:19+00:00');
+INSERT INTO "historial_tareas" VALUES(70,26,'entregado','cerrado','ceo','cierre automático (sin puerta)','2026-12-13T00:41:19+00:00');
+INSERT INTO "historial_tareas" VALUES(71,27,'pendiente','en_curso','ceo',NULL,'2026-12-13T00:41:19+00:00');
+INSERT INTO "historial_tareas" VALUES(72,27,'en_curso','entregado','ceo',NULL,'2026-12-13T00:41:19+00:00');
+INSERT INTO "historial_tareas" VALUES(73,27,'entregado','en_revision','ceo',NULL,'2026-12-13T00:41:19+00:00');
 CREATE TABLE presupuestos (
   canal_id   INTEGER NOT NULL REFERENCES canales(id),
   mes        TEXT NOT NULL,                              -- 'YYYY-MM'
@@ -497,7 +517,7 @@ CREATE TABLE producciones (
   actualizado      TEXT NOT NULL
 );
 INSERT INTO "producciones" VALUES('PAL-2026-001',1,'El Palimpsesto de Arquímedes (piloto)','El Palimpsesto de Arquímedes','activa',13,50.0,0,NULL,'2026-11-18T00:15:51+00:00','2026-11-18T16:13:40+00:00');
-INSERT INTO "producciones" VALUES('PAL-2026-002',1,'Por definir (8 candidatos)',NULL,'activa',3,50.0,0,NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:39:41+00:00');
+INSERT INTO "producciones" VALUES('PAL-2026-002',1,'Por definir (8 candidatos)',NULL,'activa',6,50.0,0,NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:41:19+00:00');
 CREATE TABLE recursos (
   id            TEXT PRIMARY KEY,                        -- PAL-2026-001-R0042
   produccion_id TEXT NOT NULL REFERENCES producciones(id),
@@ -564,10 +584,10 @@ INSERT INTO "tareas" VALUES(20,'PAL-2026-001',20,'Informe financiero','cfo','nin
 INSERT INTO "tareas" VALUES(21,'PAL-2026-001',21,'Retroalimentación al sistema','ceo','ninguna','pendiente','[]','[]',NULL,'2026-11-18T00:15:51+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(22,'PAL-2026-002',1,'Investigación de oportunidades','investigador','ninguna','cerrado','[]','[]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:33:45+00:00','2026-12-13T00:33:49+00:00','2026-12-13T00:33:49+00:00',NULL);
 INSERT INTO "tareas" VALUES(23,'PAL-2026-002',2,'Presentación de temas al CEO','ceo','ninguna','cerrado','[]','[]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:33:49+00:00','2026-12-13T00:33:49+00:00','2026-12-13T00:33:49+00:00',NULL);
-INSERT INTO "tareas" VALUES(24,'PAL-2026-002',3,'Selección del tema','director','humana','en_revision','[]','["PAL-2026-002-A002"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:39:41+00:00','2026-12-13T00:39:41+00:00',NULL,NULL);
-INSERT INTO "tareas" VALUES(25,'PAL-2026-002',4,'Propuesta de tres perspectivas narrativas','investigador','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
-INSERT INTO "tareas" VALUES(26,'PAL-2026-002',5,'Observaciones editoriales del Director','director','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
-INSERT INTO "tareas" VALUES(27,'PAL-2026-002',6,'Aprobación de la perspectiva','director','humana','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
+INSERT INTO "tareas" VALUES(24,'PAL-2026-002',3,'Selección del tema','director','humana','cerrado','[]','["PAL-2026-002-A002"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:39:41+00:00','2026-12-13T00:39:41+00:00','2026-12-13T00:40:11+00:00',NULL);
+INSERT INTO "tareas" VALUES(25,'PAL-2026-002',4,'Propuesta de tres perspectivas narrativas','investigador','ninguna','cerrado','[]','["PAL-2026-002-A003"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:40:27+00:00','2026-12-13T00:40:53+00:00','2026-12-13T00:40:53+00:00',NULL);
+INSERT INTO "tareas" VALUES(26,'PAL-2026-002',5,'Observaciones editoriales del Director','director','ninguna','cerrado','[]','[]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00',NULL);
+INSERT INTO "tareas" VALUES(27,'PAL-2026-002',6,'Aprobación de la perspectiva','director','humana','en_revision','[]','["PAL-2026-002-A004"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00',NULL,NULL);
 INSERT INTO "tareas" VALUES(28,'PAL-2026-002',7,'Investigación profunda','investigador','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(29,'PAL-2026-002',8,'Expediente de fuentes','investigador','auditoria','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(30,'PAL-2026-002',9,'Escritura del guion','guionista','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
