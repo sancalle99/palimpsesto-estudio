@@ -121,6 +121,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
     <textarea id="buzon-txt" maxlength="3500" placeholder="Por ejemplo: ¿en qué va la investigación de PAL-2026-002?"></textarea>
     <div class="fila"><button type="button" class="prim" id="buzon-env" disabled>Enviar al estudio</button><button type="button" id="buzon-mic" hidden>🎙 Dictar</button></div>
     <div class="est" id="buzon-est" role="status">Conectando…</div>
+    <p>Panel en línea: <a href="https://claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u" style="color:var(--accent)">claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u</a> (con la misma cuenta de claude.ai de este chat).</p>
   </section>
 
   <div class="grid">
@@ -254,6 +255,7 @@ show(location.hash.slice(1)||"ceo");
   const upd=()=>{env.disabled=!(puede&&txt.value.trim())};
   txt.addEventListener("input",upd);
   const msg=(t,c)=>{est.textContent=t;est.className="est"+(c?" "+c:"")};
+  if(!(window.claude&&claude.use)){msg("Este es el archivo independiente: muestra el estado, pero para escribir al estudio abra el panel en claude.ai (enlace abajo).","err");return}
   const timer=setTimeout(()=>{if(!com) msg("No se pudo conectar con el estudio desde esta vista. Use el chat.","err")},15000);
   claude.use("comments").then(async c=>{
     clearTimeout(timer); com=c;
