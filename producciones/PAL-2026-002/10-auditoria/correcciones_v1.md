@@ -13,3 +13,10 @@
 | HAL-07 | Fuente [14], edición de Basilea de 1519, enlazada a la afirmación sobre Hutten y León X | `metadatos.md` |
 
 Las frases nuevas se transcribieron con Whisper y coinciden con el guion.
+
+## Menores de la auditoría v2 (aplicados tras la aprobación)
+
+| Hallazgo | Qué cambió |
+|---|---|
+| HAL-08 y HAL-09 | SRT regenerados: redondeo de milisegundos corregido, tiempos por frase, sin solapes ni subtítulos de menos de 1 s |
+| HAL-10 | La marca del escaneo (plano 55) aparece al empezar la frase. Solo se volvió a montar ese plano |

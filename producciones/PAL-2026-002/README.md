@@ -2,7 +2,7 @@
 
 _Índice generado desde la base de datos (`python3 -m estudio indice`). No editar a mano._
 
-Estado: **activa** · etapa actual **7** · [Cuaderno del Director](cuaderno_director.md)
+Estado: **activa** · etapa actual **11** · [Cuaderno del Director](cuaderno_director.md)
 
 | Etapa | Carpeta | Responsable | Estado | Entregables | Decisión |
 |---|---|---|---|---|---|
@@ -13,10 +13,10 @@ Estado: **activa** · etapa actual **7** · [Cuaderno del Director](cuaderno_dir
 | 5 🔍 · Investigación y expediente | [05-expediente/](05-expediente/) | investigador | cerrado | [investigacion v2](05-expediente/investigacion.md)<br>[expediente v2](05-expediente/expediente.md)<br>[auditoria v1](05-expediente/auditoria_v1.md)<br>[auditoria v2](05-expediente/auditoria_v2.md) | — |
 | 6 · Guion y títulos | [06-guion/](06-guion/) | guionista | cerrado | [escaleta v1](06-guion/escaleta.md)<br>[guion v1](06-guion/guion.md)<br>[titulos v1](06-guion/titulos.md) | — |
 | 7 · Storyboard y prompts | [07-storyboard/](07-storyboard/) | productor | cerrado | [storyboard v1](07-storyboard/storyboard.md)<br>[storyboard v2](07-storyboard/planos.md) | — |
-| 8 💲 · Producción audiovisual | — | productor | pendiente | — | — |
-| 9 · Edición, Shorts y subida privada | [09-edicion/](09-edicion/) | editor | pendiente | — | — |
-| 10 🔍 · Auditoría y correcciones | — | auditor | pendiente | — | — |
-| 11 🔒 · Aprobación del vídeo, Shorts y título final | — | director | pendiente | — | — |
+| 8 💲 · Producción audiovisual | [08-produccion/](08-produccion/) | productor | cerrado | [recursos v1](08-produccion/recursos.md) | — |
+| 9 · Edición, Shorts y subida privada | [09-edicion/](09-edicion/) | editor | cerrado | [video master v1](render/master.mp4)<br>[subtitulos v1](render/subtitulos.srt)<br>[short v1](render/shorts/PAL-2026-002-S1.mp4)<br>[short v2](render/shorts/PAL-2026-002-S2.mp4)<br>[short v3](render/shorts/PAL-2026-002-S3.mp4)<br>[short v4](render/shorts/PAL-2026-002-S4.mp4)<br>[miniatura v1](render/miniaturas/miniatura_A.jpg)<br>[miniatura v2](render/miniaturas/miniatura_B.jpg)<br>[miniatura v3](render/miniaturas/miniatura_C.jpg)<br>[metadatos v1](09-edicion/metadatos.md)<br>[plan montaje v1](09-edicion/montaje.json)<br>[plan shorts v1](09-edicion/shorts.json) | — |
+| 10 🔍 · Auditoría y correcciones | [10-auditoria/](10-auditoria/) | auditor | cerrado | [auditoria v3](10-auditoria/auditoria_v1.md)<br>[correcciones v1](10-auditoria/correcciones_v1.md)<br>[guion v2](06-guion/guion.md)<br>[video master v2](render/master.mp4)<br>[subtitulos v2](render/subtitulos.srt)<br>[short v5](render/shorts/PAL-2026-002-S1.mp4)<br>[short v6](render/shorts/PAL-2026-002-S2.mp4)<br>[metadatos v2](09-edicion/metadatos.md) | — |
+| 11 🔒 · Aprobación del vídeo, Shorts y título final | [11-aprobacion/](11-aprobacion/) | director | en_revision | [ficha decision v3](11-aprobacion/ficha_decision.md) | — |
 | 12 🔒 · Publicación a la hora recomendada | — | director | pendiente | — | — |
 | 13 · Cierre: métricas, costos y lecciones | — | analista | pendiente | — | — |
 

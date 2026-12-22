@@ -1,6 +1,6 @@
 # Preauditoría automática — PAL-2026-002 · etapa 10
 
-Generada 2026-12-22T21:44:26+00:00 por `scripts/preauditoria.py`. **0 fallas · 4 avisos · 30 correctas.**
+Generada 2026-12-22T22:08:32+00:00 por `scripts/preauditoria.py`. **0 fallas · 4 avisos · 30 correctas.**
 
 Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa de lo que exige criterio (ver «Para el auditor», al final).
 
@@ -19,25 +19,25 @@ Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa
 | ✔ | Recursos | Sin URL de procedencia: ninguno |
 | ✔ | Rótulos | Planos con dibujo propio sin rótulo ANIMACIÓN: ninguno |
 | ✔ | Rótulos | Aviso inicial «Las escenas animadas son ilustraciones» |
-| ✔ | Montaje | 104 planos, 16 imágenes; faltan en disco: ninguna |
+| ✔ | Montaje | 104 planos, 15 imágenes; faltan en disco: ninguna |
 | ✔ | Montaje | Imágenes usadas sin registrar con `recurso`: ninguna |
 | ✔ | Montaje | Planos de imagen sin crédito en pantalla: ninguno |
 | ✔ | IA | No hay recursos ni planos generados con IA |
-| ✔ | Render | master.mp4: 651.4 s (10:51) |
+| ✔ | Render | master.mp4: 650.4 s (10:50) |
 | ✔ | Audio | Sonoridad -16.2 LUFS (objetivo −16 ± 2) |
 | ✔ | Audio | Pico -1.4 dBFS (máx. −1) |
-| ✔ | Subtítulos | 197 subtítulos; líneas > 42 car.: 0; < 1 s: 0; de 3 líneas: 1; solapados: 0; fuera del vídeo: 0 |
+| ✔ | Subtítulos | 200 subtítulos; líneas > 42 car.: 0; < 1 s: 0; de 3 líneas: 1; solapados: 0; fuera del vídeo: 0 |
 | ✔ | Capítulos | 6 capítulos; empieza en 0:00, ≥ 3 y ≥ 10 s cada uno: sí |
 | ✔ | Capítulos | Tiempos que no figuran en la descripción: ninguno |
-| ✔ | Shorts | PAL-2026-002-S1.mp4: 40.8 s, 1080×1920 (20–60 s, 1080×1920) |
-| ✔ | Shorts | PAL-2026-002-S2.mp4: 40.0 s, 1080×1920 (20–60 s, 1080×1920) |
+| ✔ | Shorts | PAL-2026-002-S1.mp4: 39.8 s, 1080×1920 (20–60 s, 1080×1920) |
+| ✔ | Shorts | PAL-2026-002-S2.mp4: 40.6 s, 1080×1920 (20–60 s, 1080×1920) |
 | ✔ | Shorts | PAL-2026-002-S3.mp4: 43.2 s, 1080×1920 (20–60 s, 1080×1920) |
 | ✔ | Shorts | PAL-2026-002-S4.mp4: 45.8 s, 1080×1920 (20–60 s, 1080×1920) |
 | ✔ | Miniaturas | miniatura_A.jpg: 131 KB (máx. 2 MB) |
 | ✔ | Miniaturas | miniatura_B.jpg: 252 KB (máx. 2 MB) |
 | ✔ | Miniaturas | miniatura_C.jpg: 132 KB (máx. 2 MB) |
 | ✔ | Metadatos | Título: 82 caracteres (máx. 100; ideal ≤ 70) |
-| ✔ | Metadatos | Descripción: 4153 caracteres (máx. 5000) |
+| ✔ | Metadatos | Descripción: 4276 caracteres (máx. 5000) |
 | ✔ | Metadatos | Descripción sin < ni > (YouTube los rechaza) |
 | ✔ | Metadatos | Etiquetas: 164 caracteres (máx. 500) |
 

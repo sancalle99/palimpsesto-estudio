@@ -390,9 +390,11 @@ def calendario(plan, tiempos, total_audio):
 
 
 def hms(t, srt=True):
+    if srt:
+        t = round(t * 1000) / 1000 + 1e-6  # redondea antes de separar los segundos: 1,9996 es 2,000 y no 1,000
     h, r = divmod(t, 3600)
     m, s = divmod(r, 60)
-    return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}" if srt else f"{int(m)}:{int(s):02d}"
+    return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int((s % 1) * 1000):03d}" if srt else f"{int(m)}:{int(s):02d}"
 
 
 def cues(texto, ini, fin, max_c=84, min_s=1.0):
@@ -470,11 +472,13 @@ def partir(x, max_linea):
 
 
 def subtitulos(tiempos, lead, ruta, max_c=76, max_linea=42):
-    n, out = 1, []
-    for t in tiempos:
-        for a, b, x in cues(t["texto"], t["ini"] + lead, t["fin"] + lead, max_c):
-            out.append(f"{n}\n{hms(a)} --> {hms(b - 0.04)}\n{partir(x, max_linea)}\n")
-            n += 1
+    """SRT con los tiempos por frase de narrar.py (o por párrafo si no los hay), sin solapes."""
+    cs = [c for t in tiempos for f in t.get("frases") or [t] for c in cues(f["texto"], f["ini"] + lead, f["fin"] + lead, max_c, 1.05)]
+    out = []
+    for n, (a, b, x) in enumerate(cs, 1):
+        if n < len(cs):
+            b = min(b, cs[n][0])
+        out.append(f"{n}\n{hms(a)} --> {hms(b - 0.04)}\n{partir(x, max_linea)}\n")
     Path(ruta).write_text("\n".join(out), encoding="utf-8")
 
 

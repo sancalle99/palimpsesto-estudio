@@ -23,10 +23,10 @@ Un documento decía que Constantino había regalado al papa Roma, Italia y Occid
 Capítulos
 0:00 Una palabra que no debía estar ahí
 0:49 Lo que dice el documento
-2:23 La vida de una mentira
+2:22 La vida de una mentira
 4:53 El detective del latín
-7:58 El giro final
-9:34 Lo que queda
+7:57 El giro final
+9:33 Lo que queda
 
 Grados de evidencia: ● hecho documentado · ◐ interpretación académica · ○ hipótesis · ✕ leyenda.
 

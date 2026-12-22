@@ -42,6 +42,10 @@ class TestTiempos(unittest.TestCase):
         self.assertIn("León X.", g)
         self.assertNotIn("Escondido en un", g)
 
+    def test_hms_redondea_al_segundo_siguiente(self):
+        self.assertEqual(animado.montaje.hms(61.9996), "00:01:02,000")
+        self.assertEqual(animado.montaje.hms(2.04), "00:00:02,040")
+
     def test_silencios(self):
         t, cortes = animado.con_silencios([dict(self.PAR), dict(self.PAR, ini=15.0, fin=16.0)], {"0": 3})
         self.assertEqual(t[1]["ini"], 18.0)

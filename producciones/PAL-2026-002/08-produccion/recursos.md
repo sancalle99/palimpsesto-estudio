@@ -4,7 +4,7 @@
 
 | Bloque | Resultado |
 |---|---|
-| Narración | Chatterbox "sobria", unos 10:45. 64 fragmentos del vídeo y 16 de los Shorts, transcritos con Whisper y comparados con el guion (`scripts/verificar_voz.py`) |
+| Narración | Chatterbox "sobria", 10:40. 64 fragmentos del vídeo y 16 de los Shorts, transcritos con Whisper y comparados con el guion (`scripts/verificar_voz.py`) |
 | Tomas repetidas | 10 fragmentos con palabras repetidas, inventadas o mal leídas. Semillas en [`tomas.json`](tomas.json); la voz se regenera igual |
 | Ritmo | Los fragmentos por encima de 200 palabras/min se frenan (como mucho ×0,86), sin cambiar el tono |
 | Imágenes | 15 en el montaje, todas vistas y registradas con licencia y URL ([`recursos.json`](../07-storyboard/recursos.json)) |
