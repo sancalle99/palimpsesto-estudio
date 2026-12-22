@@ -8,7 +8,7 @@
 | Título definitivo (T1) | La palabra que no debía estar ahí: cómo se desenmascaró la Donación de Constantino |
 | Por qué T1 | Promete una palabra concreta y la cumple dos veces: en el primer minuto y en la pista 2 (§4) |
 | Alternativa | T3 · Sátrapas, una ciudad inexistente y una cabra: las pistas que delataron una falsificación (con la miniatura C) |
-| Miniatura elegida | **A** · "La palabra imposible". B: "Medio imperio, gratis" (depende del fresco) · C: "La delató una cabra" |
+| Miniatura elegida | **A** · "La palabra imposible". B: retirada mientras siga abierto el riesgo de derechos del fresco · C: "La delató una cabra" |
 | Categoría | Educación |
 | Idioma / subtítulos | Español · `render/subtitulos.srt` |
 | Contenido alterado o sintético | **No** se declara: ilustraciones propias evidentes, sin imágenes de IA ni recreaciones realistas. Voz sintética que no imita a nadie, indicada en la descripción |
@@ -45,7 +45,7 @@ Lo que contamos, con su grado y su fuente (números de la lista de abajo)
 ✕ "Valla lo fechó en el siglo VIII": demostró que no era del siglo IV
 ● El proceso de 1444 fue por el Credo, no por la Donación [10][11]; ◐ sus apoyos lo salvaron, según Fried [7]
 ● Entró en la curia en 1447-1448, fue canónigo de Letrán y fue enterrado allí en 1457 [10][11]
-● Edición de Hutten, hacia 1517-1518 [2][7]; carta de Lutero, febrero de 1520 [12]; ◐ influencia de Valla en Lutero, según Whitford [13]
+● Edición de Hutten, hacia 1517-1518 [2][7], con prefacio a León X [14]; carta de Lutero, febrero de 1520 [12]; ◐ influencia de Valla en Lutero, según Whitford [13]
 ● Sala de Constantino, 1520-1524 [7]; la coincidencia con la imprenta la señalamos nosotros
 ● Baronio y la Catholic Encyclopedia [6][7]; ◐ por qué funcionó: Coleman [2], Rojas Donat [3]
 
@@ -63,8 +63,9 @@ Fuentes
 [11] U. Benigni, "Lorenzo Valla", The Catholic Encyclopedia, 1912.
 [12] P. Schaff, History of the Christian Church, vol. 7; Landesarchiv Sachsen-Anhalt, Z 8, n.º 75.
 [13] D. M. Whitford, Renaissance Quarterly 61.1 (2008), 26-52 (consultado el resumen).
+[14] De donatione Constantini quid veri habeat, Basilea, 1519 (Internet Archive).
 
-Imágenes: frescos del oratorio de San Silvestro (Santi Quattro Coronati, Roma), fotos de Sailko, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), recortadas y con rótulos añadidos. Rijksmuseum, Cleveland Museum of Art (Lutero, de Lucas Cranach, 1521; Decreto de Graciano), The Metropolitan Museum of Art (Alfonso V, de Pisanello) y Fabrizio Garrisi, CC0. Henderson (1912), Google Books (ediciones de 1519 y 1620), Maestro de la Vida de la Virgen y Crónica de Núremberg, dominio público. Mapas: Natural Earth.
+Imágenes: frescos del oratorio de San Silvestro (Santi Quattro Coronati, Roma), fotos de Sailko, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), recortadas y con rótulos añadidos. Rijksmuseum (Valla y Sala de Constantino), Cleveland Museum of Art (Lutero, de Lucas Cranach, 1521; Decreto de Graciano), y The Metropolitan Museum of Art (Alfonso V, de Pisanello), CC0. Henderson (1912), Google Books (ediciones de 1519 y 1620), Maestro de la Vida de la Virgen y Crónica de Núremberg, dominio público. Mapas: Natural Earth.
 Las escenas animadas son ilustraciones de Palimpsesto. Las citas de Valla son traducción propia del inglés de Coleman.
 Narración con voz sintética (Chatterbox), sin imitar a ninguna persona real.
 

@@ -1,6 +1,6 @@
 # Guion — PAL-2026-002 · La Donación de Constantino y Lorenzo Valla
 
-**Guionista · v1 · 13-dic-2026** · Enfoque aprobado: «perspectiva A con un toque de B» (DEC-0024). Formato "Palimpsesto animado" (DEC-0021; tono cercano y con humor; el chiste nunca cambia un grado). Duración ≈ 13,5 min (formato 10–14).
+**Guionista · v1 · 13-dic-2026; v2 · 22-dic-2026 (correcciones de la auditoría de la etapa 10)** · Enfoque aprobado: «perspectiva A con un toque de B» (DEC-0024). Formato "Palimpsesto animado" (DEC-0021; tono cercano y con humor; el chiste nunca cambia un grado). Duración ≈ 13,5 min (formato 10–14).
 Narrador: Chatterbox sobria. Cada párrafo termina con las afirmaciones del expediente v2 que lo sostienen. Marcas para el editor: `[GRADO: …]`, `[RÓTULO: …]`, `[DOCUMENTO: …]`, `[CARTEL: …]`, `[ESCENA: …]` (caricatura, rótulo **ANIMACIÓN**), `[CRONISTA: …]`. Las palabras en **negrita** van al subtítulo dinámico.
 **Reglas de citas aplicadas:** Valla, desde Coleman (F2) con página y rótulo "trad. propia del inglés de Coleman"; el *Constitutum*, desde Henderson (F1b) o Rojas Donat (F7); Otón III, Cusa y Whitford **solo en paráfrasis, sin comillas** (◌ HAL-01); Lutero, "trad. propia del inglés de Schaff".
 
@@ -43,7 +43,7 @@ Y luego, el agradecimiento. Mucho agradecimiento. El palacio de **Letrán**. La 
 > [AF-004, AF-007]
 
 `[DOCUMENTO: detalle del fresco, Constantino sujetando las riendas del caballo del papa]`
-En este fresco del siglo XIII se ve la escena que el texto describe: Silvestre rechaza la corona de oro, y Constantino le pone la tiara y lleva su caballo de las riendas, como un mozo de cuadra. `[GRADO: H]` `[CRONISTA: se pone una gorra de mozo de cuadra]`
+Según el texto, Silvestre rechaza la corona de oro. El resto se ve en este fresco del siglo XIII: Constantino le entrega la tiara y lleva su caballo de las riendas, como un mozo de cuadra. `[GRADO: H]` `[CRONISTA: se pone una gorra de mozo de cuadra]`
 > [AF-004]
 
 Y el regalo grande: "la ciudad de Roma y todas las provincias, distritos y ciudades de **Italia y de Occidente**". El emperador, dice el texto, se marchará a Oriente y construirá una ciudad con su nombre en la provincia de Bizancio, porque no está bien que un gobernante terreno mande donde reside la cabeza de la religión cristiana. `[GRADO: H]` `[RÓTULO: trad. de Rojas Donat]`
@@ -92,18 +92,18 @@ Hubo juristas que dudaron en los siglos XII y XIII. Y en 1433, unos siete años 
 Volvamos a 1440. Lorenzo Valla, nacido en Roma hacia 1406, es secretario del rey **Alfonso V de Aragón**. Alfonso quiere el reino de Nápoles, y el papa **Eugenio IV** no se lo quiere dar. En ese pulso, Valla escribe un tratado con un título que no deja dudas: *Declamación sobre la falsamente creída y mentida donación de Constantino*. `[GRADO: H]`
 > [AF-032, AF-033, AF-034, AF-048]
 
-`[CRONISTA: con cara de "ajá"]` Los historiadores coinciden en que el tratado formaba parte de la campaña de Alfonso contra el papa. Valla tenía razón, pero también tenía jefe. Las dos cosas son verdad a la vez. `[GRADO: I]`
+`[CRONISTA: con cara de "ajá"]` Muchos historiadores creen que el tratado formaba parte de la campaña de Alfonso contra el papa. Valla tenía razón, pero también tenía jefe. Las dos cosas son verdad a la vez. `[GRADO: I]`
 > [AF-035]
 
 Valla anuncia su plan como un fiscal: Constantino no hizo esa donación, Silvestre no la habría aceptado, nadie tomó posesión de lo cedido, y el texto está lleno de, cito, "contradicciones, imposibilidades, estupideces, barbarismos y absurdos". `[GRADO: H]` `[RÓTULO: trad. propia del inglés de Coleman, p. 29]`
 > [AF-036]
 
-`[CARTEL: Pista 1 · Los sátrapas]` `[DOCUMENTO: Henderson (F1b), "before all my satraps", en cinabrio]`
-En el documento, Constantino toma la decisión "ante todos mis **sátrapas**". Valla salta: "¿Quién ha oído jamás que se mencione a sátrapas en los consejos de los romanos? No recuerdo haber leído nunca que se mencione a ningún sátrapa romano". Para Valla, es una palabra ajena a la Roma de Constantino. Como si un decreto de Napoleón hablara de sus "samuráis". `[GRADO: H — la cita; la comparación es nuestra]` `[RÓTULO: trad. propia del inglés de Coleman, p. 85]`
+`[CARTEL: Pista 1 · Los sátrapas]` `[DOCUMENTO: Henderson (F1b), "together with all our satraps", en cinabrio]`
+En el documento, Constantino toma la decisión "junto con todos nuestros **sátrapas**". Valla salta: "¿Quién ha oído jamás que se mencione a sátrapas en los consejos de los romanos? No recuerdo haber leído nunca que se mencione a ningún sátrapa romano". Para Valla, es una palabra ajena a la Roma de Constantino. Como si un decreto de Napoleón hablara de sus "samuráis". `[GRADO: H — la cita; la comparación es nuestra]` `[RÓTULO: trad. propia del inglés de Coleman, p. 85]`
 > [AF-037]
 
 `[CARTEL: Pista 2 · Una ciudad que no existe]` `[DOCUMENTO: las dos frases del mismo texto, una junto a otra]`
-La mejor pista es la del principio. El texto da al papa autoridad sobre Constantinopla, dice Valla, "cuando todavía no era patriarcado, ni sede, ni ciudad cristiana, ni se llamaba Constantinopla, ni estaba fundada, ni siquiera planeada". Y lo más bonito: el propio documento, unas líneas más abajo, dice que esa ciudad **está por construir**. El falsificador se contradice a sí mismo en el mismo pergamino. `[GRADO: H]` `[RÓTULO: trad. propia del inglés de Coleman, p. 95]` `[CRONISTA: une las dos frases con un hilo rojo de detective]`
+La mejor pista es la del principio. El texto da al papa autoridad sobre Constantinopla, dice Valla, "cuando todavía no era patriarcado, ni sede, ni ciudad cristiana, ni se llamaba Constantinopla, ni estaba fundada, ni siquiera planeada". Y lo más bonito: el propio documento, más adelante, dice que esa ciudad **está por construir**. El falsificador se contradice a sí mismo en el mismo pergamino. `[GRADO: H]` `[RÓTULO: trad. propia del inglés de Coleman, p. 95]` `[CRONISTA: une las dos frases con un hilo rojo de detective]`
 > [AF-006, AF-038]
 
 `[CARTEL: Pista 3 · Latín de otra época]`
