@@ -11,7 +11,7 @@ visual) y `narracion.txt` (el texto exacto locutado, para subtítulos y auditor�
 
 Cada fragmento queda en caché (`recursos/audio/fragmentos/<huella>.npy`): repetir la orden solo sintetiza lo que cambió.
     --parte 1/2   sintetiza solo los fragmentos 1, 3, 5… y termina (para repartir el trabajo entre procesos)
-    tomas.json    en la carpeta de fragmentos, {"<huella>": semilla}: otra toma para un fragmento mal leído
+    tomas.json    en la carpeta de la etapa 8, {"<huella>": semilla}: otra toma para un fragmento mal leído
 """
 import hashlib
 import json
@@ -28,6 +28,7 @@ NARRADOR = os.environ.get("NARRADOR", "chatterbox")
 VOZ, VELOCIDAD = "em_alex", 0.95                    # Kokoro
 EXAGERACION, CFG, SEMILLA = 0.4, 0.5, 1504          # Chatterbox "sobria"
 MAX_FRAGMENTO = 250                                 # caracteres por llamada a Chatterbox
+RITMO_MAX, FRENO_MAX = 200, 0.86                    # palabras/min; un fragmento más rápido se frena, como mucho hasta ×0,86
 PAUSA_FRASE, PAUSA_PARRAFO, PAUSA_SECCION = 0.18, 0.6, 1.4
 
 # Solo afecta a la pronunciación; el texto del guion no cambia.
@@ -160,8 +161,10 @@ class Cache:
         base = next((d for d in (salida, *salida.parents) if d.name == "audio"), salida)
         self.dir, self.voz = base / "fragmentos", None
         self.dir.mkdir(parents=True, exist_ok=True)
-        t = self.dir / "tomas.json"
-        self.tomas = json.loads(t.read_text(encoding="utf-8")) if t.exists() else {}
+        self.tomas = {}
+        for t in (self.dir / "tomas.json", *base.parent.parent.glob("08-*/tomas.json")):  # la de la etapa 8 está en git
+            if t.exists():
+                self.tomas.update(json.loads(t.read_text(encoding="utf-8")))
 
     def ruta(self, texto):
         h = huella(texto)
@@ -179,6 +182,16 @@ class Cache:
             np.save(tmp, a)
             tmp.replace(r)
         return np.load(r)
+
+
+def frenar(a, texto, sr):
+    """Chatterbox acelera en algunos fragmentos (hasta 260 palabras/min): los acerca a RITMO_MAX sin cambiar el tono."""
+    k = max(FRENO_MAX, min(1.0, RITMO_MAX * len(a) / sr / 60 / len(texto.split())))
+    if k > 0.98:
+        return a
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={k:.3f}",
+                        "-f", "f32le", "-"], input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32)
 
 
 def main(guion_md, salida, parte=None):
@@ -204,7 +217,7 @@ def main(guion_md, salida, parte=None):
             frases = []  # tiempos por frase: los subtítulos dinámicos y las entradas del montaje dependen de ellos
             for f in fragmentos(p):
                 n = sum(len(x) for x in sec)
-                sec.append(sintetizar(locutable(f)))
+                sec.append(frenar(sintetizar(locutable(f)), locutable(f), SR))
                 frases.append({"texto": f, "ini": round(t + n / SR, 3), "fin": round(t + (n + len(sec[-1])) / SR, 3)})
                 sec.append(np.zeros(int(SR * PAUSA_FRASE)))
             sec.pop()

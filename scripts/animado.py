@@ -303,7 +303,7 @@ def hacer_figura(c, en, sale, ctx):
             dy = abs(math.sin(3 * t)) * alto * 0.012
         dy += math.sin(1.7 * t + fase) * alto * 0.004  # respiración
         return figura(alto, q), dx, dy
-    x, pies = c["x"] * W, c.get("y", 0.80) * H
+    x, pies = c["x"] * W, c.get("y", 0.785 if c.get("nombre") else 0.80) * H
     ps = [Pieza(ref, x, pies - ref.height / 2, en, sale, c.get("entra", "abajo"), dyn)]
     if c.get("nombre"):
         e = caja_texto(c["nombre"], serif(40 if not vertical() else 46, 700), W, TINTA)
@@ -435,7 +435,7 @@ def construir(p, ctx, pdir):
             ps.append(Trazo((c["de"][0] * W, c["de"][1] * H), (c["a"][0] * W, c["a"][1] * H), a, sale, False))
         elif t == "palimpsesto":
             f1, f2, an = serif(c.get("tam", 96), 700), serif(c.get("tam", 96), 700), c.get("ancho", 0.8) * W
-            arriba, abajo = caja_texto(c["arriba"], f1, an, PERG if oscuro else TINTA), caja_texto(c["abajo"], f2, an, CINA)
+            arriba, abajo = caja_texto(c["arriba"], f1, an, PERG if oscuro else TINTA), caja_texto(c["abajo"], f2, an, "#D8604F" if oscuro else CINA)
             corte = en(c.get("en_abajo", dur * 0.45))
             ps += [Pieza(arriba, x, y, a, corte, "fundido"), Revelado(abajo, x, y, corte, 1.4)]
         else:

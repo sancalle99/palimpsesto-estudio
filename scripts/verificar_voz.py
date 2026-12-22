@@ -2,7 +2,7 @@
 
 Uso: /tmp/asr/bin/python scripts/verificar_voz.py producciones/<ID>/recursos/audio/fragmentos <guion.md> [<guion.md>…]
 Informa de los fragmentos con palabras que faltan o sobran, y de los que van demasiado rápidos o tienen silencios largos.
-Para repetir uno: añade {"<huella>": <otra semilla>} a tomas.json en esa carpeta y vuelve a ejecutar narrar.py.
+Para repetir uno: añade {"<huella>": <otra semilla>} a tomas.json en la carpeta de la etapa 8 y vuelve a ejecutar narrar.py.
 La transcripción también se equivoca (nombres propios, latín): los avisos se revisan antes de repetir una toma.
 Guarda las transcripciones junto a cada fragmento (.txt), así que repetirlo solo revisa lo nuevo.
 """
@@ -40,7 +40,7 @@ def main(carpeta, *guiones):
             n = int(len(a) * 16000 / SR)
             b = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
             txt.write_text(" ".join(s.text.strip() for s in modelo.transcribe(b, language="es", beam_size=3, condition_on_previous_text=False)[0]), encoding="utf-8")
-        x, y = norma(t), norma(txt.read_text(encoding="utf-8"))
+        x, y = norma(t), norma(narrar.locutable(txt.read_text(encoding="utf-8")))
         dif = [(op, " ".join(x[i:j]), " ".join(y[m:n])) for op, i, j, m, n in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes()
                if op != "equal" and difflib.SequenceMatcher(None, "".join(x[i:j]), "".join(y[m:n])).ratio() < 0.6]
         env = np.sqrt(np.convolve(a ** 2, np.ones(1200) / 1200, "same"))[::1200] > 0.01  # tramos de 50 ms con voz
