@@ -64,7 +64,7 @@ Fuentes
 [12] P. Schaff, History of the Christian Church, vol. 7; Landesarchiv Sachsen-Anhalt, Z 8, n.º 75.
 [13] D. M. Whitford, Renaissance Quarterly 61.1 (2008), 26-52 (consultado el resumen).
 
-Imágenes: frescos del oratorio de San Silvestro (Santi Quattro Coronati, Roma), fotos de Sailko, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), recortadas y con rótulos añadidos. Rijksmuseum, Cleveland Museum of Art y Fabrizio Garrisi, CC0. Henderson (1912), Pitts Theology Library, Google Books, Juan de Juanes, Lucas Cranach, Maestro de la Vida de la Virgen y Crónica de Núremberg, dominio público. Mapas: Natural Earth.
+Imágenes: frescos del oratorio de San Silvestro (Santi Quattro Coronati, Roma), fotos de Sailko, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), recortadas y con rótulos añadidos. Rijksmuseum, Cleveland Museum of Art (Lutero, de Lucas Cranach, 1521; Decreto de Graciano), The Metropolitan Museum of Art (Alfonso V, de Pisanello) y Fabrizio Garrisi, CC0. Henderson (1912), Google Books (ediciones de 1519 y 1620), Maestro de la Vida de la Virgen y Crónica de Núremberg, dominio público. Mapas: Natural Earth.
 Las escenas animadas son ilustraciones de Palimpsesto. Las citas de Valla son traducción propia del inglés de Coleman.
 Narración con voz sintética (Chatterbox), sin imitar a ninguna persona real.
 

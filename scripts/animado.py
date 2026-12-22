@@ -177,7 +177,7 @@ class Pieza:
         if self.sale is not None and t > self.sale:
             alfa *= 1 - suave((t - self.sale) / 0.25)
         x, y = self.x + dx, self.y + dy
-        if self.zoom and v >= 1:  # subpíxel: transformación afín, sin saltos
+        if self.zoom and (v >= 1 or self.entra == "fundido"):  # subpíxel: transformación afín, sin saltos
             z = 1 + self.zoom * min(1, t / self.dur)
             w, h = spr.size
             spr = spr.transform((w, h), Image.AFFINE, (1 / z, 0, w / 2 * (1 - 1 / z), 0, 1 / z, h / 2 * (1 - 1 / z)), Image.BILINEAR)
