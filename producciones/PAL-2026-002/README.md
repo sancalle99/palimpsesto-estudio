@@ -2,7 +2,7 @@
 
 _Índice generado desde la base de datos (`python3 -m estudio indice`). No editar a mano._
 
-Estado: **activa** · etapa actual **6** · [Cuaderno del Director](cuaderno_director.md)
+Estado: **activa** · etapa actual **7** · [Cuaderno del Director](cuaderno_director.md)
 
 | Etapa | Carpeta | Responsable | Estado | Entregables | Decisión |
 |---|---|---|---|---|---|
@@ -12,9 +12,9 @@ Estado: **activa** · etapa actual **6** · [Cuaderno del Director](cuaderno_dir
 | 4 🔒 · Aprobación del enfoque y observaciones | [04-aprobacion-enfoque/](04-aprobacion-enfoque/) | director | cerrado | [ficha decision v2](04-aprobacion-enfoque/ficha_decision.md) | — |
 | 5 🔍 · Investigación y expediente | [05-expediente/](05-expediente/) | investigador | cerrado | [investigacion v2](05-expediente/investigacion.md)<br>[expediente v2](05-expediente/expediente.md)<br>[auditoria v1](05-expediente/auditoria_v1.md)<br>[auditoria v2](05-expediente/auditoria_v2.md) | — |
 | 6 · Guion y títulos | [06-guion/](06-guion/) | guionista | cerrado | [escaleta v1](06-guion/escaleta.md)<br>[guion v1](06-guion/guion.md)<br>[titulos v1](06-guion/titulos.md) | — |
-| 7 · Storyboard y prompts | — | productor | pendiente | — | — |
+| 7 · Storyboard y prompts | [07-storyboard/](07-storyboard/) | productor | cerrado | [storyboard v1](07-storyboard/storyboard.md)<br>[storyboard v2](07-storyboard/planos.md) | — |
 | 8 💲 · Producción audiovisual | — | productor | pendiente | — | — |
-| 9 · Edición, Shorts y subida privada | — | editor | pendiente | — | — |
+| 9 · Edición, Shorts y subida privada | [09-edicion/](09-edicion/) | editor | pendiente | — | — |
 | 10 🔍 · Auditoría y correcciones | — | auditor | pendiente | — | — |
 | 11 🔒 · Aprobación del vídeo, Shorts y título final | — | director | pendiente | — | — |
 | 12 🔒 · Publicación a la hora recomendada | — | director | pendiente | — | — |

@@ -23,4 +23,6 @@ Si no existe imagen real de algo, **se diseña** (DIR-GENERAL-PAL-02); nunca se 
 - Narración: Chatterbox "sobria" (`/tmp/cbenv/bin/python scripts/narrar.py`), costo 0; registra el recurso de audio.
 
 ## Entregables
+Formato animado: el storyboard se escribe como `09-edicion/montaje.json` (una línea por plano) y la tabla `07-storyboard/planos.md` se genera con `scripts/animado.py storyboard`. Las imágenes van en `07-storyboard/recursos.json` y se bajan con `scripts/descargar_recursos.py`. Personajes y objetos nuevos: `scripts/personaje.py` y `scripts/objetos.py`.
+
 `storyboard.md` (plano por plano: tiempo, texto del guion, tipo de recurso, fuente o prompt, movimiento de cámara), carpeta `recursos/` y el registro completo de recursos. Entregas las etapas 10, 11 y 12 con `--actor productor`.

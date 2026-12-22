@@ -7,23 +7,23 @@ Uso (entornos que instala scripts/instalar_voces.sh):
     NARRADOR=kokoro /tmp/kenv/bin/python scripts/narrar.py ...
 Genera un WAV por sección (`seccion_N.wav`), `narracion.wav` (todo, con postproceso de la biblia
 visual) y `narracion.txt` (el texto exacto locutado, para subtítulos y auditoría) y `tiempos.json`
-(inicio y fin de cada párrafo en segundos, para el montaje y los subtítulos).
+(inicio y fin de cada párrafo y de cada frase en segundos, para el montaje y los subtítulos).
 """
 import json
 import os
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
-import soundfile as sf
 
 NARRADOR = os.environ.get("NARRADOR", "chatterbox")
 VOZ, VELOCIDAD = "em_alex", 0.95                    # Kokoro
 EXAGERACION, CFG, SEMILLA = 0.4, 0.5, 1504          # Chatterbox "sobria"
 MAX_FRAGMENTO = 250                                 # caracteres por llamada a Chatterbox
-PAUSA_PARRAFO, PAUSA_SECCION = 0.6, 1.4
+PAUSA_FRASE, PAUSA_PARRAFO, PAUSA_SECCION = 0.18, 0.6, 1.4
 
 # Solo afecta a la pronunciación; el texto del guion no cambia.
 PRONUNCIACION = [
@@ -38,11 +38,42 @@ PRONUNCIACION = [
     (r"\bSirieix\b", "Sirié"), (r"\bReviel Netz\b", "Reviel Nets"), (r"\bNetz\b", "Nets"),
     (r"\bKen Saito\b", "Ken Saíto"), (r"\bNatalie Tchernetska\b", "Natali Chernetska"),
     (r"\b17\.152\b", "diecisiete mil ciento cincuenta y dos"), (r"\b536\b", "quinientas treinta y seis"),
+    # PAL-2026-002
+    (r"\bConstitutum Constantini\b", "Constitútum Constantíni"), (r"\bConstitutum\b", "Constitútum"),
+    (r"\bphrygium\b", "frígium"), (r"\bConcordia orbis\b", "Concórdia órbis"), (r"\budones\b", "udónes"),
+    (r"\bColeman\b", "Cólman"), (r"\bJohannes Fried\b", "Yojánes Frid"), (r"\bFried\b", "Frid"),
+    (r"\bDavid Whitford\b", "Déivid Uítford"), (r"\bReginald Pecock\b", "Réyinald Pícoc"),
+    (r"\bUlrich von Hutten\b", "Úlrij fon Júten"), (r"\bHutten\b", "Júten"), (r"\bWittenberg\b", "Vítenberg"),
+    (r"\bSpalatin\b", "Espalatín"), (r"\bRojas Donat\b", "Rojas Donát"),
 ]
+ORDINALES = ["", "primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo"]
+UNIDADES = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete "
+            "dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete "
+            "veintiocho veintinueve").split()
+DECENAS = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"]
+CENTENAS = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos",
+            "ochocientos", "novecientos"]
 
 
-def secciones(guion: str):
-    """Devuelve [(título, [párrafos])] con solo el texto que dice el narrador."""
+def en_letras(n: int) -> str:
+    """Número de 0 a 9999 en palabras (años y cantidades): Chatterbox no lee bien las cifras."""
+    if n < 30:
+        return UNIDADES[n]
+    if n < 100:
+        return DECENAS[n // 10] + (f" y {UNIDADES[n % 10]}" if n % 10 else "")
+    if n < 1000:
+        return "cien" if n == 100 else CENTENAS[n // 100] + (f" {en_letras(n % 100)}" if n % 100 else "")
+    miles = "mil" if n < 2000 else f"{en_letras(n // 1000)} mil"
+    return miles + (f" {en_letras(n % 1000)}" if n % 1000 else "")
+
+
+def romano(s: str) -> int:
+    v = [{"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}[c] for c in s]
+    return sum(-a if a < b else a for a, b in zip(v, v[1:] + [0]))
+
+
+def secciones(guion: str, crudo=False):
+    """Devuelve [(título, [párrafos])] con solo el texto que dice el narrador (`crudo` conserva las negritas)."""
     out = []
     for bloque in re.split(r"^## ", guion, flags=re.M)[1:]:
         titulo, *lineas = bloque.split("\n")
@@ -54,17 +85,32 @@ def secciones(guion: str):
             if not l or l.startswith((">", "|", "---", "#")):
                 continue
             l = re.sub(r"`[^`]*`", "", l)          # marcas para el editor
-            l = re.sub(r"[*_]", "", l).strip()     # cursivas
+            l = l.strip() if crudo else re.sub(r"[*_]", "", l).strip()     # cursivas
             if l:
                 pars.append(l)
         out.append((titulo.strip(), pars))
     return out
 
 
+VACIAS = {"el", "la", "los", "las", "de", "del", "que", "y", "o", "a", "en", "por", "para", "no", "von", "ser", "esta"}
+
+
+def negritas(guion: str):
+    """Por cada párrafo, el conjunto de palabras en **negrita** (la palabra clave del subtítulo dinámico), sin tildes."""
+    plano = lambda w: re.sub(r"[^a-z0-9ñ]+", "", "".join(c for c in unicodedata.normalize("NFD", w.lower())
+                                                       if unicodedata.category(c) != "Mn"))
+    return [{plano(w) for m in re.findall(r"\*\*\*?(.+?)\*?\*\*", p) for w in m.split() if plano(w) not in VACIAS}
+            for _, pars in secciones(guion, crudo=True) for p in pars]
+
+
 def locutable(t: str) -> str:
     for a, b in PRONUNCIACION:
         t = re.sub(a, b, t)
-    return t
+    # siglos en cardinal ("siglos V o VI" → "cinco o seis"); reyes y papas en ordinal hasta X ("León IX" → "noveno")
+    t = re.sub(r"\b([Ss]iglos?) ([IVXLC]+)(?: (o|y) ([IVXLC]+))?\b", lambda m: f"{m[1]} {en_letras(romano(m[2]))}"
+               + (f" {m[3]} {en_letras(romano(m[4]))}" if m[4] else ""), t)
+    t = re.sub(r"\b([A-ZÁÉÍÓÚ][a-záéíóúñ]+) (I{1,3}|IV|VI{0,3}|IX|X)\b", lambda m: f"{m[1]} {ORDINALES[romano(m[2])]}", t)
+    return re.sub(r"\b\d{1,4}\b", lambda m: en_letras(int(m[0])), t)
 
 
 def fragmentos(t: str):
@@ -80,25 +126,23 @@ def fragmentos(t: str):
 
 
 def motor():
-    """Devuelve (sintetizar(texto) -> iterable de arrays, frecuencia de muestreo)."""
+    """Devuelve (sintetizar(texto) -> array, frecuencia de muestreo)."""
     if NARRADOR == "kokoro":
         from kokoro import KPipeline
         pipe = KPipeline(lang_code="e")
-        return (lambda t: (np.asarray(a) for _, _, a in pipe(t, voice=VOZ, speed=VELOCIDAD))), 24000
+        return (lambda t: np.concatenate([np.asarray(a) for _, _, a in pipe(t, voice=VOZ, speed=VELOCIDAD)])), 24000
     import torch
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 
     def sintetizar(t):
-        for f in fragmentos(t):
-            torch.manual_seed(SEMILLA)  # misma frase → misma toma
-            wav = m.generate(f, language_id="es", exaggeration=EXAGERACION, cfg_weight=CFG)
-            yield wav.squeeze(0).cpu().numpy()
-            yield np.zeros(int(m.sr * 0.18))  # respiración entre frases
+        torch.manual_seed(SEMILLA)  # misma frase → misma toma
+        return m.generate(t, language_id="es", exaggeration=EXAGERACION, cfg_weight=CFG).squeeze(0).cpu().numpy()
     return sintetizar, m.sr
 
 
 def main(guion_md, salida):
+    import soundfile as sf
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
     sintetizar, SR = motor()
@@ -108,10 +152,14 @@ def main(guion_md, salida):
         texto.append(f"## {titulo}")
         for p in pars:
             texto.append(p)
-            n = sum(len(x) for x in sec)
-            sec += list(sintetizar(locutable(p)))
-            fin = sum(len(x) for x in sec)
-            tiempos.append({"seccion": i, "texto": p, "ini": round(t + n / SR, 3), "fin": round(t + fin / SR, 3)})
+            frases = []  # tiempos por frase: los subtítulos dinámicos y las entradas del montaje dependen de ellos
+            for f in fragmentos(p):
+                n = sum(len(x) for x in sec)
+                sec.append(sintetizar(locutable(f)))
+                frases.append({"texto": f, "ini": round(t + n / SR, 3), "fin": round(t + (n + len(sec[-1])) / SR, 3)})
+                sec.append(np.zeros(int(SR * PAUSA_FRASE)))
+            sec.pop()
+            tiempos.append({"seccion": i, "texto": p, "ini": frases[0]["ini"], "fin": frases[-1]["fin"], "frases": frases})
             sec.append(np.zeros(int(SR * PAUSA_PARRAFO)))
         sec = np.concatenate(sec)
         sf.write(salida / f"seccion_{i}.wav", sec, SR)

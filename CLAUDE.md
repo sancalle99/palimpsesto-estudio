@@ -81,8 +81,9 @@ python -m estudio alertas                   # alertas de presupuesto
 python -m estudio informe-video PAL-2026-001
 python -m unittest discover -s tests -v     # pruebas
 /tmp/cbenv/bin/python scripts/narrar.py producciones/<ID>/06-guion/guion.md producciones/<ID>/recursos/audio   # narración (Chatterbox) + tiempos
-python3 scripts/montaje.py producciones/<ID>/09-edicion/montaje.json                                    # máster, SRT y capítulos
+python3 scripts/descargar_recursos.py <ID>                                                             # imágenes de 07-storyboard/recursos.json
+python3 scripts/animado.py video|shorts|miniaturas|storyboard|fotogramas <plan.json> [--ensayo]          # formato animado vigente (`montaje.py`: solo el piloto)
 python3 scripts/youtube_subir.py subir <ID> <máster> <metadatos.md>                                   # subida PRIVADA (etapa 9)
 ```
 
-**Recursos pesados** (`producciones/*/recursos/`, `render/`): no se versionan. En una sesión nueva se regeneran así: las imágenes, descargándolas de las URL registradas con `recurso`; la voz, con `scripts/instalar_voces.sh` y `narrar.py`; el vídeo, con `montaje.py`.
+**Recursos pesados** (`producciones/*/recursos/`, `render/`): no se versionan. En una sesión nueva se regeneran así: las imágenes, con `scripts/descargar_recursos.py` (piloto: desde las URL registradas con `recurso`); la voz, con `scripts/instalar_voces.sh` y `narrar.py`; el vídeo, con `animado.py` (el piloto, con `montaje.py`).

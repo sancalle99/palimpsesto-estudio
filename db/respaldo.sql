@@ -110,6 +110,8 @@ INSERT INTO "artefactos" VALUES('PAL-2026-002-A010','PAL-2026-002',28,'auditoria
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A011','PAL-2026-002',30,'escaleta','producciones/PAL-2026-002/06-guion/escaleta.md',1,'567f00799252e3608dbcc72a4534c3056c3e57977ab17f87097f77c2a44721dc','guionista','2026-12-13T17:50:34+00:00');
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A012','PAL-2026-002',30,'guion','producciones/PAL-2026-002/06-guion/guion.md',1,'f2dcf8909bd172a82fa4f0e4089c0cc1369b500386c50b5524887c3a17656005','guionista','2026-12-13T17:50:34+00:00');
 INSERT INTO "artefactos" VALUES('PAL-2026-002-A013','PAL-2026-002',30,'titulos','producciones/PAL-2026-002/06-guion/titulos.md',1,'1a10599fbd2373489ad6a148ea1fc2c6a7322b517e76a0452f130139492abf72','guionista','2026-12-13T17:50:34+00:00');
+INSERT INTO "artefactos" VALUES('PAL-2026-002-A014','PAL-2026-002',31,'storyboard','producciones/PAL-2026-002/07-storyboard/storyboard.md',1,'c49ddea89a9698bbae85821e090c31fce0cecfa42a84a76adf004d2954d3e4aa','productor','2026-12-22T20:17:26+00:00');
+INSERT INTO "artefactos" VALUES('PAL-2026-002-A015','PAL-2026-002',31,'storyboard','producciones/PAL-2026-002/07-storyboard/planos.md',2,'49d066288d8afc23b8a39246871711ec963b296bd3271fad3d500da632723f9c','productor','2026-12-22T20:17:26+00:00');
 CREATE TABLE canales (
   id                     INTEGER PRIMARY KEY,
   slug                   TEXT NOT NULL UNIQUE,
@@ -1087,6 +1089,9 @@ INSERT INTO "historial_tareas" VALUES(109,28,'aprobado','cerrado','auditor',NULL
 INSERT INTO "historial_tareas" VALUES(110,30,'pendiente','en_curso','guionista',NULL,'2026-12-13T17:50:34+00:00');
 INSERT INTO "historial_tareas" VALUES(111,30,'en_curso','entregado','guionista','Escaleta, guion (≈13,5 min, enfoque A + toque de B, formato animado) y 5 títulos con 3 hooks','2026-12-13T17:50:34+00:00');
 INSERT INTO "historial_tareas" VALUES(112,30,'entregado','cerrado','guionista','cierre automático (sin puerta)','2026-12-13T17:50:34+00:00');
+INSERT INTO "historial_tareas" VALUES(113,31,'pendiente','en_curso','productor',NULL,'2026-12-22T19:57:15+00:00');
+INSERT INTO "historial_tareas" VALUES(114,31,'en_curso','entregado','productor','Storyboard de 104 planos en montaje.json, motor animado.py probado sin voz, 16 imágenes con licencia listadas, 0 USD','2026-12-22T20:17:26+00:00');
+INSERT INTO "historial_tareas" VALUES(115,31,'entregado','cerrado','productor','cierre automático (sin puerta)','2026-12-22T20:17:26+00:00');
 CREATE TABLE presupuestos (
   canal_id   INTEGER NOT NULL REFERENCES canales(id),
   mes        TEXT NOT NULL,                              -- 'YYYY-MM'
@@ -1107,7 +1112,7 @@ CREATE TABLE producciones (
   actualizado      TEXT NOT NULL
 );
 INSERT INTO "producciones" VALUES('PAL-2026-001',1,'El Palimpsesto de Arquímedes (piloto)','El Palimpsesto de Arquímedes','activa',13,50.0,1,NULL,'2026-11-18T00:15:51+00:00','2026-11-19T13:29:23+00:00');
-INSERT INTO "producciones" VALUES('PAL-2026-002',1,'La Donación de Constantino y Lorenzo Valla','La Donación de Constantino y Lorenzo Valla','activa',6,50.0,0,NULL,'2026-12-13T00:33:05+00:00','2026-12-13T17:50:34+00:00');
+INSERT INTO "producciones" VALUES('PAL-2026-002',1,'La Donación de Constantino y Lorenzo Valla','La Donación de Constantino y Lorenzo Valla','activa',7,50.0,0,NULL,'2026-12-13T00:33:05+00:00','2026-12-22T20:17:26+00:00');
 CREATE TABLE recursos (
   id            TEXT PRIMARY KEY,                        -- PAL-2026-001-R0042
   produccion_id TEXT NOT NULL REFERENCES producciones(id),
@@ -1170,7 +1175,7 @@ INSERT INTO "tareas" VALUES(25,'PAL-2026-002',3,'Tres enfoques narrativos','inve
 INSERT INTO "tareas" VALUES(26,'PAL-2026-002',4,'Aprobación del enfoque y observaciones','director','humana','cerrado','[]','["PAL-2026-002-A004"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:41:19+00:00','2026-12-13T00:49:36+00:00',NULL);
 INSERT INTO "tareas" VALUES(28,'PAL-2026-002',5,'Investigación y expediente','investigador','auditoria','cerrado','[]','["PAL-2026-002-A005", "PAL-2026-002-A006", "PAL-2026-002-A008"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T00:49:44+00:00','2026-12-13T01:22:16+00:00','2026-12-13T01:24:53+00:00',NULL);
 INSERT INTO "tareas" VALUES(30,'PAL-2026-002',6,'Guion y títulos','guionista','ninguna','cerrado','[]','["PAL-2026-002-A013"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-13T17:50:34+00:00','2026-12-13T17:50:34+00:00','2026-12-13T17:50:34+00:00',NULL);
-INSERT INTO "tareas" VALUES(31,'PAL-2026-002',7,'Storyboard y prompts','productor','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
+INSERT INTO "tareas" VALUES(31,'PAL-2026-002',7,'Storyboard y prompts','productor','ninguna','cerrado','[]','["PAL-2026-002-A014"]',NULL,'2026-12-13T00:33:05+00:00','2026-12-22T19:57:15+00:00','2026-12-22T20:17:26+00:00','2026-12-22T20:17:26+00:00',NULL);
 INSERT INTO "tareas" VALUES(33,'PAL-2026-002',8,'Producción audiovisual','productor','presupuesto','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(34,'PAL-2026-002',9,'Edición, Shorts y subida privada','editor','ninguna','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);
 INSERT INTO "tareas" VALUES(35,'PAL-2026-002',10,'Auditoría y correcciones','auditor','auditoria','pendiente','[]','[]',NULL,'2026-12-13T00:33:05+00:00',NULL,NULL,NULL,NULL);

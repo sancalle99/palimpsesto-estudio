@@ -203,17 +203,22 @@ def comprobar_recursos(inf, con, pid, pdir: Path):
     plan = json.loads(leer(mj))
     usados, faltan, sin_credito, sin_reg, recre = set(), [], [], [], []
     for p in plan.get("planos", []):
-        imgs = [p.get("img"), (p.get("transicion_a") or {}).get("img"), p.get("fondo_img")]
+        capas = [c["img"] for c in p.get("capas", []) if c.get("img")]  # formato animado (scripts/animado.py)
+        imgs = [p.get("img"), (p.get("transicion_a") or {}).get("img"), p.get("fondo_img"), *capas]
         for img in filter(None, imgs):
             usados.add(img)
             if not (pdir / img).exists():
                 faltan.append(f"{p['id']}:{Path(img).name}")
             if Path(img).name not in registrados:
                 sin_reg.append(f"{p['id']}:{Path(img).name}")
-        if p.get("img") and not p.get("fuente"):
+        if (p.get("img") or capas) and not p.get("fuente"):
             sin_credito.append(p["id"])
         if p.get("ia") or p.get("recreacion"):
             recre.append(p)
+    if "animado" in plan.get("motor", ""):
+        dibujo = [p["id"] for p in plan["planos"] if any(c["t"] in ("fig", "obj", "mapa") for c in p.get("capas", [])) and p.get("animacion") is False]
+        (inf.falla if dibujo else inf.ok)("Rótulos", f"Planos con dibujo propio sin rótulo ANIMACIÓN: {', '.join(dibujo) or 'ninguno'}")
+        (inf.ok if any(p.get("aviso") for p in plan["planos"][:2]) else inf.falla)("Rótulos", "Aviso inicial «Las escenas animadas son ilustraciones»")
     (inf.falla if faltan else inf.ok)("Montaje", f"{len(plan.get('planos', []))} planos, {len(usados)} imágenes; faltan en disco: {', '.join(faltan[:6]) or 'ninguna'}")
     (inf.falla if sin_reg else inf.ok)("Montaje", f"Imágenes usadas sin registrar con `recurso`: {', '.join(sorted(set(sin_reg))[:6]) or 'ninguna'}")
     (inf.aviso if sin_credito else inf.ok)("Montaje", f"Planos de imagen sin crédito en pantalla: {', '.join(sin_credito) or 'ninguno'}")
