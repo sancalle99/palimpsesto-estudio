@@ -144,7 +144,7 @@ def comprobar_texto(inf, pdir: Path, etapa: int):
     if not af:
         inf.falla("Expediente", "No se encontró la tabla de afirmaciones AF-… en 05-expediente/expediente.md")
         return [], af
-    sin_grado = [k for k, (_, g, _) in af.items() if not re.search(r"\b(H|I|Hp|L)\b", g.replace("*", ""))]
+    sin_grado = [k for k, (_, g, _) in af.items() if not re.search(r"\b(H|I|Hp|L)\b|^Precaución", g.replace("*", ""))]  # «Precaución»: aviso, no afirmación
     sin_fuente = [k for k, (_, _, f) in af.items() if not f or f in ("—", "-")]
     (inf.falla if sin_grado else inf.ok)("Expediente", f"{len(af)} afirmaciones; sin grado válido: {', '.join(sin_grado) or 'ninguna'}")
     (inf.aviso if sin_fuente else inf.ok)("Expediente", f"Afirmaciones sin fuente: {', '.join(sin_fuente) or 'ninguna'}")

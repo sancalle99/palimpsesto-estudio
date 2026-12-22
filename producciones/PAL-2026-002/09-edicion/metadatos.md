@@ -1,7 +1,7 @@
-# Metadatos de YouTube — PAL-2026-002 (etapa 9 · borrador del 22-dic-2026)
+# Metadatos de YouTube — PAL-2026-002 (etapa 9 · 22-dic-2026)
 
-**Borrador:** los capítulos salen del ensayo sin voz. Sustituirlos por `render/capitulos.txt` tras el montaje final.
-**Subida:** solo privada. El título lo aprueba el Director en la etapa 11.
+**Capítulos:** tiempos reales del máster (`render/capitulos.txt`).
+**Subida:** solo privada; hoy falta por credenciales de YouTube (Fase 7). El título lo aprueba el Director en la etapa 11.
 
 | Campo | Valor |
 |---|---|
@@ -22,11 +22,11 @@ Un documento decía que Constantino había regalado al papa Roma, Italia y Occid
 
 Capítulos
 0:00 Una palabra que no debía estar ahí
-0:59 Lo que dice el documento
-2:54 La vida de una mentira
-5:54 El detective del latín
-9:47 El giro final
-11:41 Lo que queda
+0:49 Lo que dice el documento
+2:23 La vida de una mentira
+4:53 El detective del latín
+7:58 El giro final
+9:34 Lo que queda
 
 Grados de evidencia: ● hecho documentado · ◐ interpretación académica · ○ hipótesis · ✕ leyenda.
 

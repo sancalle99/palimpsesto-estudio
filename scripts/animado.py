@@ -466,7 +466,7 @@ def construir(p, ctx, pdir):
         ps.append(Pieza(s, m + s.width / 2, H - 38 if not vertical() else H * 0.785, 0, None, "nada"))
     if p.get("aviso"):
         s = hacer_cita({"texto": p["aviso"], "tam": 36, "w": 0.42 if not vertical() else 0.8})
-        ps.append(Pieza(s, W - m - s.width / 2 + 30, H * 0.13, 0.2, 4.2, "fundido"))
+        ps.append(Pieza(s, W - m - s.width / 2 + 30, H * 0.235, 0.2, 4.2, "fundido"))
     return ps
 
 
