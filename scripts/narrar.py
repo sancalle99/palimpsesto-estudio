@@ -8,7 +8,12 @@ Uso (entornos que instala scripts/instalar_voces.sh):
 Genera un WAV por sección (`seccion_N.wav`), `narracion.wav` (todo, con postproceso de la biblia
 visual) y `narracion.txt` (el texto exacto locutado, para subtítulos y auditoría) y `tiempos.json`
 (inicio y fin de cada párrafo y de cada frase en segundos, para el montaje y los subtítulos).
+
+Cada fragmento queda en caché (`recursos/audio/fragmentos/<huella>.npy`): repetir la orden solo sintetiza lo que cambió.
+    --parte 1/2   sintetiza solo los fragmentos 1, 3, 5… y termina (para repartir el trabajo entre procesos)
+    tomas.json    en la carpeta de fragmentos, {"<huella>": semilla}: otra toma para un fragmento mal leído
 """
+import hashlib
 import json
 import os
 import re
@@ -135,17 +140,61 @@ def motor():
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 
-    def sintetizar(t):
-        torch.manual_seed(SEMILLA)  # misma frase → misma toma
+    def sintetizar(t, semilla=SEMILLA):
+        torch.manual_seed(semilla)  # misma frase → misma toma
         return m.generate(t, language_id="es", exaggeration=EXAGERACION, cfg_weight=CFG).squeeze(0).cpu().numpy()
     return sintetizar, m.sr
 
 
-def main(guion_md, salida):
+def huella(texto):
+    """Identifica un fragmento por el texto locutado y los ajustes de la voz."""
+    voz = (VOZ, VELOCIDAD) if NARRADOR == "kokoro" else (EXAGERACION, CFG)
+    return hashlib.sha1(repr((NARRADOR, voz, texto)).encode()).hexdigest()[:16]
+
+
+class Cache:
+    """Sintetiza cada fragmento una sola vez. El modelo solo se carga si falta alguno."""
+    SR = 24000
+
+    def __init__(self, salida):
+        base = next((d for d in (salida, *salida.parents) if d.name == "audio"), salida)
+        self.dir, self.voz = base / "fragmentos", None
+        self.dir.mkdir(parents=True, exist_ok=True)
+        t = self.dir / "tomas.json"
+        self.tomas = json.loads(t.read_text(encoding="utf-8")) if t.exists() else {}
+
+    def ruta(self, texto):
+        h = huella(texto)
+        return self.dir / (f"{h}-{self.tomas[h]}.npy" if h in self.tomas else f"{h}.npy")
+
+    def __call__(self, texto):
+        r = self.ruta(texto)
+        if not r.exists():
+            if self.voz is None:
+                self.voz, sr = motor()
+                assert sr == self.SR
+            h = huella(texto)
+            a = self.voz(texto, self.tomas[h]) if h in self.tomas else self.voz(texto)
+            tmp = r.with_suffix(f".{os.getpid()}.tmp.npy")
+            np.save(tmp, a)
+            tmp.replace(r)
+        return np.load(r)
+
+
+def main(guion_md, salida, parte=None):
     import soundfile as sf
     salida = Path(salida)
     salida.mkdir(parents=True, exist_ok=True)
-    sintetizar, SR = motor()
+    sintetizar = Cache(salida)
+    SR = sintetizar.SR
+    if parte:
+        i, n = map(int, parte.split("/"))
+        todos = [locutable(f) for _, ps in secciones(Path(guion_md).read_text(encoding="utf-8")) for p in ps for f in fragmentos(p)]
+        for k, f in enumerate(todos):
+            if k % n == i - 1:
+                a = sintetizar(f)
+                print(f"{k + 1}/{len(todos)}  {len(a) / SR:5.1f} s  {f[:60]}", flush=True)
+        return
     todo, texto, tiempos, t = [], [], [], 0.0
     for i, (titulo, pars) in enumerate(secciones(Path(guion_md).read_text(encoding="utf-8")), 1):
         sec = []
@@ -177,4 +226,4 @@ def main(guion_md, salida):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:3], *([sys.argv[sys.argv.index("--parte") + 1]] if "--parte" in sys.argv else []))
