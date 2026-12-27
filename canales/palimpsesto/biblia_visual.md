@@ -15,7 +15,8 @@ Vigente por decisión del Director DIR-GENERAL-PAL-02 hasta nuevo aviso. La v0 (
 Títulos y carteles en serif (Cormorant Garamond, OFL, en `canales/palimpsesto/fuentes/`). Subtítulos dinámicos en Inter Black en mayúsculas, con contorno de tinta. Rótulos y créditos en Inter.
 
 ## Elementos
-- **El Cronista** (`scripts/personaje.py`): cabeza redonda color pergamino con trazo de tinta, ojos de punto, cejas expresivas, cuerpo de línea y bufanda cinabrio. Puede llevar accesorios de época (capucha, chistera…). Es el narrador visible: señala, reacciona y duda. Diseño propio: no copia personajes de otros canales.
+- **El Cronista** (`scripts/personaje.py`): cabeza redonda color pergamino con trazo de tinta, ojos de punto, cejas expresivas, abrigo gris tinta y bufanda cinabrio. Puede llevar accesorios de época (capucha, chistera…). Es el narrador visible: señala, reacciona y duda. Diseño propio: no copia personajes de otros canales.
+- **Formas unidas** (pedido del Director, 27-dic-2026): cada personaje o animal es una sola silueta con contorno continuo; dentro, solo líneas finas. No se dejan ver las figuras geométricas de construcción (`unir`, `curva` y `miembro` en `scripts/personaje.py`).
 - **Personajes históricos:** caricaturas evidentes con la misma lógica de trazo, identificadas con un cartel de nombre. Nunca un rostro fotorrealista inventado de una persona real.
 - **Material real:** documentos, obras y mapas "pegados" sobre el papel con cinta, con sombra suave y un zoom lento. Llevan siempre su crédito y su licencia en pantalla.
 - **Subtítulos dinámicos:** 2–3 palabras a la vez, centrados abajo, con la palabra clave en cinabrio y sincronizados con la voz.

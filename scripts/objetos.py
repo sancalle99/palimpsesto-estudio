@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from personaje import BLANCO, CINA, GRIS, ORO, PERG, TINTA
+from personaje import BLANCO, CINA, GRIS, ORO, PERG, TINTA, curva, miembro, oscuro, unir
 
 RAIZ = Path(__file__).resolve().parent.parent
 SERIF = str(RAIZ / "canales/palimpsesto/fuentes/CormorantGaramond[wght].ttf")
@@ -45,6 +45,10 @@ class L:
 
     def lin(self, pts, fill=TINTA, w=1):
         self.d.line([(x * self.u, y * self.u) for x, y in pts], fill=fill, width=max(1, int(self.g * w)), joint="curve")
+
+    def unir(self, formas):
+        """Funde las formas (puntos en unidades, color, separar) en una sola silueta."""
+        unir(self.d, [([(x * self.u, y * self.u) for x, y in p], c, s) for p, c, s in formas], 1.35 * self.u, 0.5 * self.u)
 
     def txt(self, x, y, t, tam, fill=TINTA, peso=700):
         self.d.multiline_text((x * self.u, y * self.u), t, font=serif(tam * self.u, peso), fill=fill, anchor="mm", align="center", spacing=int(self.u))
@@ -81,8 +85,9 @@ def _pergamino(op):
 def _moneda(op):
     def f(c):
         c.elip(2, 2, 98, 98, ORO, 1.4); c.elip(10, 10, 90, 90, (212, 172, 92), 0.7)
-        c.poli([(38, 62), (36, 42), (44, 28), (58, 28), (64, 40), (68, 48), (63, 51), (62, 60), (54, 62)], (196, 154, 74), 0.8)  # perfil genérico
-        c.lin([(38, 34), (62, 34)], CINA, 1.6)
+        perfil = curva([(39, 63), (36, 48), (37, 36), (45, 28), (56, 28), (62.5, 35), (63, 41), (67.5, 48), (63.5, 50.5), (63.5, 55), (61, 59), (55, 59.5), (54, 63)])  # genérico
+        c.unir([([(x, y - 4) for x, y in perfil], (196, 154, 74), False)])
+        c.lin([(38, 30), (61.5, 30)], CINA, 1.6)
         c.txt(50, 74, op.get("texto", "CONCORDIA\nORBIS"), 10)
     return (lambda h: L(100, h)), f
 
@@ -115,21 +120,30 @@ def _imprenta(op):
 
 def _cabra(op):
     def f(c):
-        lana = (226, 217, 200)
-        for x in (38, 50, 86, 98):
-            c.rect(x, 66, x + 6, 96, lana)
-        c.elip(28, 36, 110, 76, lana)
-        c.poli([(104, 46), (118, 34), (107, 56)], lana)
-        c.poli([(34, 56), (16, 34), (14, 22), (30, 18), (44, 40)], lana)
-        c.elip(4, 14, 36, 40, lana)
-        c.lin([(24, 15), (30, 4), (40, 2)], TINTA, 2); c.lin([(18, 14), (22, 4), (31, 0.8)], TINTA, 2)
-        c.poli([(10, 37), (20, 38), (12, 58)], CINA if op.get("barba") else GRIS)
-        c.d.ellipse(c.e(14, 22, 18, 27), fill=TINTA); c.lin([(5, 32), (12, 33)], TINTA, 0.8)
-        c.poli([(32, 20), (46, 22), (34, 28)], lana)
+        lana, atras, cuerno, pezuna = (226, 217, 200), (200, 190, 172), (150, 132, 104), (92, 80, 70)
+        pata = lambda a, b, p, col, g: [(miembro(a, b, p, g, g * 0.5, 2.5), col, False),
+                                        ([(p[0] - 3, p[1] - 2), (p[0] + 3, p[1] - 2), (p[0] + 3.8, p[1] + 4), (p[0] - 3.8, p[1] + 4)], pezuna, False)]
+        barba = CINA if op.get("barba") else (176, 166, 148)
+        c.unir([
+            *pata((50, 62), (52, 78), (50, 92), atras, 6), *pata((90, 60), (95, 77), (90, 92), atras, 8),
+            (miembro((22, 17), (24, 7), (33, 3.4), 2.6, 1.9, 0.6), oscuro(cuerno, 0.85), False),
+            (curva([(106, 46), (111, 38), (118, 33), (117, 41), (111, 51)]), lana, False),
+            (curva([(9, 36), (20, 38), (18, 48), (12, 58), (11, 47)]), barba, False),
+            # cabeza, cuello y cuerpo: un solo trazo
+            (curva([(4.5, 31), (10, 24), (18, 16.5), (27, 16), (34, 23), (40, 32), (50, 37), (68, 39), (88, 37), (102, 39), (110, 47), (110, 58),
+                    (103, 68), (88, 71), (68, 74), (48, 71), (36, 63), (30, 52), (25, 43), (17, 39.5), (8, 38)]), lana, True),
+            *pata((41, 62), (38, 78), (40, 92), lana, 6.5), *pata((101, 57), (106, 77), (101, 92), lana, 9.5),
+            (miembro((27, 18), (31, 7), (42, 5), 2.9, 2.1, 0.6), cuerno, True),
+            (curva([(31, 21), (38, 19), (47, 24), (40, 28), (33, 26)]), atras, True),
+        ])
+        for x, y in ((55, 48), (70, 52), (85, 47), (62, 61), (79, 62), (47, 57)):  # mechones
+            c.lin(curva([(x, y), (x + 3, y + 3), (x + 7, y), (x + 3, y + 3)])[:15], oscuro(lana, 0.72), 0.7)
+        c.d.ellipse(c.e(16, 22, 20, 27), fill=TINTA); c.d.ellipse(c.e(16.6, 22.8, 18, 24.2), fill=BLANCO)
+        c.lin([(6, 33.5), (10, 34.8), (14, 34)], TINTA, 0.7); c.d.ellipse(c.e(6.4, 28.6, 8, 30.2), fill=TINTA)
         if op.get("olor"):
             for k in range(3):
                 x = 60 + k * 16
-                c.lin([(x + 3 * math.sin(i * 0.9), 30 - i * 2.6) for i in range(9)], (150, 160, 90), 0.9)
+                c.lin([(x + 3 * math.sin(i * 0.225), 30 - i * 0.65) for i in range(33)], (150, 160, 90), 0.9)
     return (lambda h: L(124, h)), f
 
 
@@ -164,15 +178,23 @@ def _palacio(op):
 
 def _caballo(op):
     def f(c):
-        b = BLANCO
-        c.lin([(24, 44), (10, 60), (12, 74)], TINTA, 2.4)
-        for x in (32, 44, 92, 104):
-            c.rect(x, 60, x + 7, 97, b)
-        c.elip(22, 34, 116, 72, b)
-        c.poli([(98, 48), (122, 12), (134, 14), (150, 30), (146, 38), (130, 34), (116, 62)], b)
-        c.poli([(122, 12), (124, 2), (131, 12)], b); c.lin([(120, 14), (108, 34), (102, 42)], TINTA, 2.4)
-        c.d.ellipse(c.e(132, 19, 136, 24), fill=TINTA)
-        c.poli([(48, 34), (90, 34), (94, 66), (44, 66)], (240, 232, 214)); c.lin([(46, 60), (92, 60)], CINA, 1.5)  # gualdrapa blanca
+        b, atras, crin, casco = (206, 190, 164), (180, 164, 140), (92, 80, 74), (92, 80, 70)
+        pata = lambda a, m, p, col, g: [(miembro(a, m, p, g, g * 0.48, 2.6), col, False),
+                                        ([(p[0] - 3, p[1] - 2), (p[0] + 3, p[1] - 2), (p[0] + 4.4, p[1] + 4), (p[0] - 3.8, p[1] + 4)], casco, False)]
+        c.unir([
+            *pata((44, 58), (41, 77), (45, 93), atras, 8), *pata((96, 58), (98, 76), (95, 93), atras, 7),
+            (curva([(26, 42), (17, 44), (9, 56), (8, 74), (13, 80), (17, 66), (24, 55)]), crin, False),
+            (curva([(118, 8), (106, 13), (97, 24), (92, 36), (100, 40), (112, 26), (122, 14)]), crin, False),
+            (curva([(121, 11), (123, 2.4), (130, 10)]), atras, False),
+            # cabeza, cuello y cuerpo: un solo trazo
+            (curva([(150, 30), (148, 38), (140, 39.5), (131, 35), (124, 42), (119, 54), (110, 65), (94, 69), (74, 71), (52, 69), (34, 68), (23, 59), (22, 45),
+                    (32, 36), (50, 36), (72, 39), (90, 37), (102, 28), (111, 16), (121, 9), (131, 11), (141, 20)]), b, True),
+            *pata((34, 56), (28, 77), (33, 93), b, 10), *pata((107, 57), (111, 76), (108, 93), b, 8),
+            (curva([(50, 35), (70, 38), (90, 36), (94, 50), (93, 64), (70, 67), (46, 64), (47, 50)]), BLANCO, True),  # gualdrapa blanca
+        ])
+        c.lin(curva([(47, 59), (70, 62), (93, 59), (70, 62)])[:15], CINA, 1.5)
+        c.d.ellipse(c.e(131, 18, 135, 23), fill=TINTA); c.d.ellipse(c.e(145, 29.4, 146.8, 31.2), fill=TINTA)
+        c.lin([(149, 35), (143, 35.4)], TINTA, 0.7)
     return (lambda h: L(156, h)), f
 
 

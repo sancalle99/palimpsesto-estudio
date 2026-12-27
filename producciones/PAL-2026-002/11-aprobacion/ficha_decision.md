@@ -1,6 +1,8 @@
 # Ficha de decisión 🔒 · PAL-2026-002 · Etapa 11: aprobación del vídeo, los Shorts y el título final
 
-**CEO · 22-dic-2026** · Auditoría de la etapa 10: **APROBADO** en la v2 (`10-auditoria/auditoria_v2.md`). Los 3 menores se corrigieron después (`10-auditoria/correcciones_v1.md`).
+**CEO · 27-dic-2026 (v2)** · Auditoría de la etapa 10: **APROBADO** en la v2 y, para los dibujos nuevos, en la v3 (`10-auditoria/auditoria_v3.md`). Los menores se corrigieron después.
+
+**Cambio desde la ficha del 22-dic:** por su pedido, la cabra, el caballo y los personajes son ahora una sola silueta unida, en el video, los Shorts y las miniaturas. Guion, voz y duración no cambian (`10-auditoria/correcciones_v3.md`).
 
 ## 1. Título y miniatura
 | | Propuesta |

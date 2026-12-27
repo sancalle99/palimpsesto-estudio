@@ -1,6 +1,6 @@
 # Preauditoría automática — PAL-2026-002 · etapa 10
 
-Generada 2026-12-22T22:08:32+00:00 por `scripts/preauditoria.py`. **0 fallas · 4 avisos · 30 correctas.**
+Generada 2026-12-27T21:14:41+00:00 por `scripts/preauditoria.py`. **0 fallas · 4 avisos · 30 correctas.**
 
 Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa de lo que exige criterio (ver «Para el auditor», al final).
 
@@ -33,9 +33,9 @@ Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa
 | ✔ | Shorts | PAL-2026-002-S2.mp4: 40.6 s, 1080×1920 (20–60 s, 1080×1920) |
 | ✔ | Shorts | PAL-2026-002-S3.mp4: 43.2 s, 1080×1920 (20–60 s, 1080×1920) |
 | ✔ | Shorts | PAL-2026-002-S4.mp4: 45.8 s, 1080×1920 (20–60 s, 1080×1920) |
-| ✔ | Miniaturas | miniatura_A.jpg: 131 KB (máx. 2 MB) |
-| ✔ | Miniaturas | miniatura_B.jpg: 252 KB (máx. 2 MB) |
-| ✔ | Miniaturas | miniatura_C.jpg: 132 KB (máx. 2 MB) |
+| ✔ | Miniaturas | miniatura_A.jpg: 133 KB (máx. 2 MB) |
+| ✔ | Miniaturas | miniatura_B.jpg: 253 KB (máx. 2 MB) |
+| ✔ | Miniaturas | miniatura_C.jpg: 135 KB (máx. 2 MB) |
 | ✔ | Metadatos | Título: 82 caracteres (máx. 100; ideal ≤ 70) |
 | ✔ | Metadatos | Descripción: 4276 caracteres (máx. 5000) |
 | ✔ | Metadatos | Descripción sin < ni > (YouTube los rechaza) |
