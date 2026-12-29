@@ -1,0 +1,11 @@
+# Cuaderno del Director — PAL-2026-003
+
+**El mapa de Piri Reis**
+
+Escriba aquí sus notas libremente; para que queden registradas y trazables use:
+`python -m estudio nota PAL-2026-003 <tipo> "texto"` (tipos: pregunta, perspectiva, objecion, idea, decision).
+
+## Aportes registrados
+
+- **DIR-PAL-2026-003-01** · decision · 2026-12-29
+  > Si, muestrame la nota para revisarla y comencemos con la produccion del siguiente video y sus shorts
