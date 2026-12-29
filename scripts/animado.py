@@ -17,12 +17,12 @@ Plan: {"entrada", "cola", "capitulos", "silencios": {"<párrafo>": segundos}, "p
 Capas (t = tipo; x, y = centro en fracciones del cuadro; en/sale = segundos o "@palabras del texto"; entra =
   pop|izq|der|abajo|arriba|fundido|nada):
   fig    quien, h, pose, gesto (habla|asiente|niega|salta|senala|quieto), nombre        (y = pies)
-  img    img, w, h, recorte, rot, marcas [[x0,y0,x1,y1]…], en_marcas, espejo              (documento pegado)
+  img    img, w, h, recorte, gira, rot, marcas [[x0,y0,x1,y1]…], en_marcas, espejo              (documento pegado)
   txt    texto, tam, ancho, color, sans, resalta [palabras]
   cita   texto, pie, w, tam, resalta [palabras]                                           (cartela de pergamino)
   ficha  titulo, texto, w, h                                                              (tarjeta de archivo)
   obj    o (scripts/objetos.py), h, op, gesto (oscila|quieto)
-  linea  eventos [[año, texto, en]], w        mapa  bbox, w, h, puntos [[nombre, lon, lat, en]], flechas [[lon,lat,lon,lat,en]]
+  linea  eventos [[año, texto, en]], w        mapa  bbox, datos, w, h, puntos [[nombre, lon, lat, en]], flechas [[lon,lat,lon,lat,en]]
   hilo   de [x,y], a [x,y]     sello  texto, rot     palimpsesto  arriba, abajo, w (firma visual del canal)
 """
 import argparse
@@ -251,6 +251,8 @@ def abrir_imagen(c, pdir):
     if c.get("recorte"):
         x0, y0, x1, y1 = c["recorte"]
         im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+    if c.get("gira"):  # notas y dibujos escritos en otra dirección: 90, 180 o 270 grados
+        im = im.rotate(c["gira"], expand=True)
     return ImageOps.mirror(im) if c.get("espejo") else im
 
 
@@ -420,7 +422,7 @@ def construir(p, ctx, pdir):
                     ps += [Pieza(e, ex, y + 30 + e.height / 2, t0, sale, "fundido"), Pieza(q, ex, y + 24 + e.height * s + q.height / 2, t0, sale, "fundido")]
         elif t == "mapa":
             animado = True
-            m, pr = mapa(c.get("w", 0.6) * W, c.get("h", 0.66) * H, c["bbox"])
+            m, pr = mapa(c.get("w", 0.6) * W, c.get("h", 0.66) * H, c["bbox"], c.get("datos", "mediterraneo"))
             ps.append(Pieza(con_sombra(m), x, y, a, sale, entra))
             aqui = lambda lo, la: (x - m.width / 2 + pr(lo, la)[0], y - m.height / 2 + pr(lo, la)[1])
             for lo0, la0, lo1, la1, cu in c.get("flechas", []):

@@ -24,7 +24,8 @@ TINTA, PERG, CINA = (43, 42, 51), (236, 225, 200), (158, 43, 37)
 ORO, GRIS, BLANCO = (196, 154, 74), (140, 133, 118), (250, 246, 236)
 ABRIGO = (92, 88, 102)  # el Cronista
 BASE = {"brazo": -20, "brazo_izq": -56, "ojos": "abiertos", "boca": "neutra", "cejas": "neutras", "mira": 0.3,
-        "sombrero": None, "bufanda": "#9E2B25", "tunica": None, "barba": None, "pelo": None, "manchas": False, "mano": None}
+        "sombrero": None, "bufanda": "#9E2B25", "tunica": None, "barba": None, "pelo": None, "manchas": False, "mano": None,
+        "corto": False, "gafas": False, "bigote": None, "sudor": False}
 
 # Atuendos de las caricaturas. Orientativos: el expediente no documenta el aspecto de nadie.
 REPARTO = {
@@ -46,6 +47,22 @@ REPARTO = {
     "caballero": {"bufanda": None, "tunica": "#6E6553", "pelo": "#5A4030", "barba": "#5A4030"},
     "napoleon": {"bufanda": None, "tunica": "#2F3A56", "sombrero": "bicornio"},
     "samurai": {"bufanda": None, "tunica": "#7A2F2A", "sombrero": "samurai"},
+    "piri": {"bufanda": None, "tunica": "#2F6068", "sombrero": "turbante", "barba": "#4A3A30"},
+    "kemal": {"bufanda": None, "tunica": "#8A3A2E", "sombrero": "turbante", "barba": "#8E8678"},
+    "sultan": {"bufanda": None, "tunica": "#6A4A7A", "sombrero": "turbante_pluma", "bigote": "#3A2E28"},
+    "colon": {"bufanda": None, "tunica": "#5A4636", "sombrero": "boina", "pelo": "#B9AE9C"},
+    "cautivo": {"bufanda": None, "tunica": "#B5A683", "pelo": "#5A4030", "barba": "#5A4030"},
+    "marinero": {"bufanda": None, "tunica": "#6F7F5C", "sombrero": "gorro", "bigote": "#4A3A30"},
+    "genoves": {"bufanda": None, "tunica": "#7A2F3A", "sombrero": "birrete", "barba": "#8C8576"},
+    "notario": {"bufanda": None, "tunica": "#2F2E38", "sombrero": "boina", "gafas": True},
+    "brandan": {"bufanda": None, "tunica": "#6B5A46", "sombrero": "monje", "barba": "#A79F90"},
+    "kahle": {"tunica": None, "bufanda": None, "sombrero": "fieltro", "gafas": True, "bigote": "#6B6257"},
+    "hapgood": {"tunica": None, "bufanda": None, "pelo": "#8C8576", "corto": True, "gafas": True},
+    "mallery": {"tunica": None, "bufanda": None, "sombrero": "capitan"},
+    "oficial": {"tunica": None, "bufanda": None, "sombrero": "capitan", "bigote": "#4A3A30"},
+    "geologo": {"tunica": None, "bufanda": None, "sombrero": "fieltro", "barba": "#7A5A40"},
+    "guedes": {"tunica": None, "bufanda": None, "pelo": "#B9B0A2", "corto": True},
+    "almagia": {"tunica": None, "bufanda": None, "pelo": "#4A4038", "corto": True, "gafas": True, "bigote": "#4A4038"},
 }
 
 
@@ -209,7 +226,11 @@ def _figura(alto, items):
     if s == "monje":
         pon(curva(C((0, -1.38), (-0.7, -1.2), (-1.18, -0.6), (-1.24, 0.1), (-1.0, 0.8), (-0.62, 1.32), (0, 1.5), (0.62, 1.32),
                     (1.0, 0.8), (1.24, 0.1), (1.18, -0.6), (0.7, -1.2))), oscuro(ropa, 0.86))
-    if p["pelo"]:
+    if p["corto"]:
+        for l in (-1, 1):
+            pon(ovalo(cx + l * r * 0.99, cy + r * 0.1, r * 0.15, r * 0.21), oscuro(PERG, 0.93))
+        pon(curva(C((0, -1.2), (-0.7, -1.08), (-1.08, -0.5), (-1.08, -0.02), (-0.9, 0.08), (0, -0.3), (0.9, 0.08), (1.08, -0.02), (1.08, -0.5), (0.7, -1.08))), _hex(p["pelo"]))
+    elif p["pelo"]:
         pon(curva(C((0, -1.17), (-0.75, -1.02), (-1.16, -0.4), (-1.2, 0.3), (-1.08, 0.86), (-0.7, 0.8), (0.7, 0.8), (1.08, 0.86),
                     (1.2, 0.3), (1.16, -0.4), (0.75, -1.02))), _hex(p["pelo"]))
     elif s != "monje":
@@ -245,6 +266,17 @@ def _figura(alto, items):
         inc = {"neutras": 0, "arriba": 0, "ceño": -1.8 * u}[p["cejas"]] * l
         trazo((ex - 3 * u, ey - 5.6 * u + dy - inc), (ex, ey - 6.5 * u + dy), (ex + 3 * u, ey - 5.6 * u + dy + inc))
     bx, by = cx + ox, cy + 8 * u
+    if p["gafas"]:
+        for l in (-1, 1):
+            d.ellipse((cx + ox + (l * 6 - 4.6) * u, cy - 5.6 * u, cx + ox + (l * 6 + 4.6) * u, cy + 3.6 * u), outline=TINTA, width=f)
+        trazo((cx + ox - 1.5 * u, cy - 1.4 * u), (cx + ox + 1.5 * u, cy - 1.4 * u))
+    if p["sudor"]:
+        for dx, dy in ((-13, -3), (12.4, -6), (13.4, 4)):
+            unir(d, [(curva([(cx + (dx + a) * u, cy + (dy + b) * u) for a, b in ((0, -3), (1.6, 0.6), (0, 2.2), (-1.6, 0.6))]), (150, 190, 205), False)], 0.5 * u, 0)
+    if p["bigote"]:
+        unir(d, [(curva([(bx + a * u, by + b * u) for a, b in ((0, -2.6), (-3.4, -3.2), (-7, -0.4), (-8.6, -1), (-6, 1.6), (-2.6, 0.2), (0, -0.8),
+                                                               (2.6, 0.2), (6, 1.6), (8.6, -1), (7, -0.4), (3.4, -3.2))]), _hex(p["bigote"]), False)], 0.3 * u, 0)
+        by += 2.6 * u
     if p["barba"]:  # claro para que la boca se lea
         d.polygon(ovalo(bx, by + 0.4 * u, 6 * u, 3.6 * u), fill=PERG)
     if p["boca"] == "abierta":
@@ -303,6 +335,30 @@ def _sombrero(pon, s, C, cx, cy, r):
             pon(curva(C((l * 0.12, -1.2), (l * 0.5, -1.5), (l * 0.72, -2.1), (l * 0.32, -1.72), (0, -1.46))), ORO)
         pon(curva(C((-1.22, -0.36), (-0.98, -0.98), (-0.5, -1.32), (0, -1.42), (0.5, -1.32), (0.98, -0.98), (1.22, -0.36), (0.7, -0.6), (0, -0.7), (-0.7, -0.6))), (70, 66, 76), True)
         bola(0, -1.16, 0.13, ORO)
+    elif s in ("turbante", "turbante_pluma"):  # un solo volumen con pliegues
+        pon(curva(C((-0.3, -1.3), (-0.26, -1.86), (0, -2.0), (0.26, -1.86), (0.3, -1.3))), CINA)
+        if s == "turbante_pluma":
+            pon(curva(C((0.3, -1.3), (0.5, -2.0), (0.96, -2.3), (0.86, -1.8), (0.5, -1.2))), BLANCO, True)
+        pon(curva(C((-0.98, -0.42), (-1.26, -0.8), (-1.14, -1.3), (-0.66, -1.6), (0, -1.68), (0.66, -1.6), (1.14, -1.3), (1.26, -0.8), (0.98, -0.42),
+                    (0.5, -0.6), (0, -0.66), (-0.5, -0.6))), BLANCO, True)
+        for x0, y0, x1, y1, x2, y2 in ((-1.1, -0.84, -0.3, -1.1, 0.5, -1.56), (-0.7, -0.62, 0.2, -0.86, 1.02, -1.3)):
+            pon(miembro(*C((x0, y0), (x1, y1), (x2, y2)), 0.012 * r, 0.03 * r, 0.012 * r), (196, 188, 172))
+        if s == "turbante_pluma":
+            bola(0.42, -1.12, 0.12, CINA)
+    elif s == "boina":  # gorra blanda del siglo XV
+        pon(curva(C((-0.96, -0.52), (-1.2, -0.86), (-0.96, -1.24), (-0.2, -1.36), (0.7, -1.3), (1.2, -1.02), (1.1, -0.66), (0.96, -0.52), (0, -0.7))), (58, 50, 56), True)
+    elif s == "gorro":  # de marinero
+        pon(curva(C((-0.97, -0.46), (-0.94, -1.0), (-0.5, -1.4), (0.2, -1.5), (0.9, -1.32), (1.3, -0.94), (1.16, -0.8), (0.96, -0.9), (0.97, -0.46), (0, -0.66))), CINA, True)
+        banda(0.99, -0.62, -0.42, (120, 32, 28))
+    elif s == "fieltro":
+        pon(curva(C((-0.8, -0.66), (-0.78, -1.2), (-0.56, -1.56), (0, -1.46), (0.56, -1.56), (0.78, -1.2), (0.8, -0.66), (0, -0.8))), (124, 108, 84), True)
+        banda(0.82, -0.86, -0.64, TINTA)
+        pon(curva(C((-1.44, -0.62), (-0.8, -0.74), (0, -0.82), (0.8, -0.74), (1.44, -0.62), (0.8, -0.5), (0, -0.58), (-0.8, -0.5))), (124, 108, 84), True)
+    elif s == "capitan":
+        pon(curva(C((-0.9, -0.7), (-1.16, -1.1), (-0.7, -1.42), (0, -1.5), (0.7, -1.42), (1.16, -1.1), (0.9, -0.7), (0, -0.86))), BLANCO, True)
+        banda(0.94, -0.78, -0.56, (52, 60, 84))
+        pon(curva(C((-0.7, -0.6), (0, -0.7), (0.7, -0.6), (0.5, -0.38), (0, -0.32), (-0.5, -0.38))), TINTA)
+        bola(0, -1.04, 0.13, ORO)
     elif s == "laurel":
         banda(0.95, -0.66, -0.54, (72, 90, 62))
         for l in (-1, 1):

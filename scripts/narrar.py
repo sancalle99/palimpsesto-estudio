@@ -51,6 +51,12 @@ PRONUNCIACION = [
     (r"\bDavid Whitford\b", "Déivid Uítford"), (r"\bReginald Pecock\b", "Réyinald Pícoc"),
     (r"\bUlrich von Hutten\b", "Úlrij fon Júten"), (r"\bHutten\b", "Júten"), (r"\bWittenberg\b", "Vítenberg"),
     (r"\bSpalatin\b", "Espalatín"), (r"\bRojas Donat\b", "Rojas Donát"),
+    # PAL-2026-003
+    (r"\bReis\b", "Réis"), (r"\bTopkapı\b", "Topkapí"), (r"\bPaul Kahle\b", "Pol Kále"), (r"\bKahle\b", "Kále"),
+    (r"\bLeiden\b", "Láiden"), (r"\bAlmagià\b", "Almayá"), (r"\bCharles Hapgood\b", "Charls Jápgud"), (r"\bHapgood\b", "Jápgud"),
+    (r"\bMallery\b", "Málery"), (r"\bPaul Heinrich\b", "Pol Jáinrij"), (r"\bmuharram\b", "mujárram"),
+    (r"\bKav Friyo\b", "Kaf Fríyo"), (r"\bSano Saneyro\b", "Sano Sanéyro"), (r"\bOvo sano\b", "Ovo sáno"),
+    (r"\byaferíes\b", "yaferíes"), (r"\bGuedes\b", "Guédes"),
 ]
 ORDINALES = ["", "primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo"]
 UNIDADES = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete "

@@ -1,0 +1,157 @@
+{
+"produccion": "PAL-2026-003",
+"motor": "scripts/animado.py",
+"miniaturas": [
+{
+"id": "A",
+"texto": "¿Serpientes aquí?",
+"capas": [
+{
+"t": "img",
+"img": "recursos/archivo/mapa_piri_reis.jpg",
+"recorte": [
+0.7867,
+0.9,
+0.9967,
+0.995
+],
+"x": 0.66,
+"y": 0.62,
+"w": 0.72,
+"h": 0.72,
+"rot": 2
+},
+{
+"t": "obj",
+"o": "serpiente",
+"x": 0.72,
+"y": 0.74,
+"h": 0.42
+},
+{
+"t": "fig",
+"quien": "cronista",
+"x": 0.16,
+"h": 0.68,
+"pose": {
+"sudor": true,
+"cejas": "arriba",
+"boca": "abierta",
+"mira": 1,
+"brazo": 40
+},
+"gesto": "quieto",
+"y": 0.99
+},
+{
+"t": "txt",
+"texto": "¿Serpientes",
+"x": 0.42,
+"y": 0.12,
+"tam": 190
+},
+{
+"t": "txt",
+"texto": "aquí?",
+"x": 0.8,
+"y": 0.12,
+"tam": 200,
+"color": "#9E2B25"
+}
+]
+},
+{
+"id": "B",
+"texto": "El mapa imposible",
+"capas": [
+{
+"t": "img",
+"img": "recursos/archivo/mapa_piri_reis.jpg",
+"recorte": [
+0.0,
+0.0,
+1.0,
+1.0
+],
+"x": 0.74,
+"y": 0.52,
+"w": 0.5,
+"h": 0.92,
+"rot": 3
+},
+{
+"t": "fig",
+"quien": "piri",
+"x": 0.2,
+"h": 0.5,
+"pose": {
+"cejas": "ceño",
+"brazo": 25,
+"mira": 1
+},
+"gesto": "quieto",
+"y": 0.99
+},
+{
+"t": "txt",
+"texto": "El mapa",
+"x": 0.3,
+"y": 0.12,
+"tam": 170
+},
+{
+"t": "txt",
+"texto": "imposible",
+"x": 0.3,
+"y": 0.3,
+"tam": 200,
+"color": "#9E2B25"
+}
+]
+},
+{
+"id": "C",
+"texto": "¿Calor en la Antártida?",
+"capas": [
+{
+"t": "obj",
+"o": "pinguino",
+"x": 0.74,
+"y": 0.56,
+"h": 0.84,
+"op": {
+"sudor": true
+}
+},
+{
+"t": "fig",
+"quien": "piri",
+"x": 0.2,
+"h": 0.5,
+"pose": {
+"cejas": "arriba",
+"brazo": 30,
+"mira": 1
+},
+"gesto": "quieto",
+"y": 0.99
+},
+{
+"t": "txt",
+"texto": "¿Calor en la",
+"x": 0.33,
+"y": 0.12,
+"tam": 150
+},
+{
+"t": "txt",
+"texto": "Antártida?",
+"x": 0.33,
+"y": 0.29,
+"tam": 180,
+"color": "#9E2B25"
+}
+]
+}
+]
+}

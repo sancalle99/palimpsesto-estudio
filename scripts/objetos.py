@@ -241,7 +241,247 @@ def _pecera(op):
     return (lambda h: L(120, h)), f
 
 
-OBJ = {"mesa": _mesa, "pergamino": _pergamino, "moneda": _moneda, "balanza": _balanza, "imprenta": _imprenta, "cabra": _cabra,
+# ---- PAL-2026-003: mar, mapas y animales, cada uno en una sola silueta
+def _barco(op):
+    col = op.get("vela", "#FAF6EC")
+    col = tuple(int(col[i:i + 2], 16) for i in (1, 3, 5))
+    def f(c):
+        c.unir([
+            (miembro((40, 12), (40, 44), (40, 76), 1.2, 1.3, 1.5), MADERA, False), (miembro((74, 4), (74, 40), (74, 76), 1.3, 1.5, 1.7), MADERA, False),
+            (miembro((104, 22), (105, 48), (106, 74), 1, 1.1, 1.3), MADERA, False),
+            (curva([(74, 3), (86, 0), (93, 4), (86, 6), (74, 7)]), CINA, False),
+            (curva([(28, 18), (42, 20), (54, 18), (59, 36), (55, 54), (40, 51), (26, 54), (30, 36)]), col, True),
+            (curva([(58, 11), (76, 13), (94, 11), (100, 34), (95, 58), (76, 54), (57, 58), (62, 34)]), col, True),
+            (curva([(105, 26), (120, 48), (127, 63), (114, 60), (104, 62)]), col, True),
+            (curva([(8, 60), (22, 64), (24, 72), (60, 76), (104, 73), (112, 62), (136, 56), (132, 72), (122, 90), (98, 96), (50, 96), (26, 90), (14, 76)]), MADERA, True),
+        ])
+        c.lin(curva([(18, 79), (60, 85), (124, 78), (60, 85)])[:15], oscuro(MADERA, 0.6), 1)
+        if op.get("cruz"):
+            c.lin([(77, 22), (77, 48)], CINA, 2.4); c.lin([(66, 34), (88, 34)], CINA, 2.4)
+        if op.get("luna"):
+            c.unir([(curva([(82, 24), (70, 25), (66, 35), (71, 45), (83, 45), (76, 41), (73.5, 35), (76, 28)]), CINA, False)])
+    return (lambda h: L(142, h)), f
+
+
+def _pez(op):
+    def f(c):
+        piel, panza = (92, 104, 112), (190, 196, 190)
+        c.unir([
+            (curva([(150, 62), (166, 46), (182, 40), (176, 60), (184, 80), (166, 76)]), piel, False),
+            (curva([(84, 40), (98, 28), (112, 42)]), oscuro(piel, 0.85), False),
+            (curva([(6, 68), (12, 50), (32, 40), (64, 37), (100, 41), (134, 52), (158, 60), (158, 70), (132, 82), (96, 92), (54, 94), (22, 86)]), piel, True),
+            (curva([(10, 76), (40, 80), (80, 84), (130, 78), (100, 89), (54, 92), (24, 85)]), panza, False),
+            (curva([(66, 74), (84, 78), (92, 90), (76, 88)]), oscuro(piel, 0.85), True),
+        ])
+        c.lin(curva([(6, 70), (20, 74), (36, 70), (20, 74)])[:15], TINTA, 1.4)
+        c.d.ellipse(c.e(27, 52, 37, 63), fill=BLANCO, outline=TINTA, width=c.g); c.d.ellipse(c.e(30, 55, 35, 61), fill=TINTA)
+        c.lin([(25, 49), (38, 46)], TINTA, 1.4)
+        if op.get("fuego"):
+            c.unir([(miembro((62, 36), (72, 34), (84, 37), 2, 2.2, 2), MADERA, False), (miembro((64, 33), (74, 36), (84, 34), 2, 2.2, 2), MADERA, False),
+                    (curva([(64, 34), (62, 22), (69, 16), (72, 3), (79, 15), (85, 22), (83, 34), (74, 37)]), (214, 106, 46), True),
+                    (curva([(69, 34), (68, 26), (73, 17), (78, 26), (78, 34)]), (240, 190, 92), False)])
+    return (lambda h: L(188, h)), f
+
+
+def _loro(op):
+    def f(c):
+        v, rojo, azul = (78, 122, 82), CINA, (62, 92, 120)
+        c.unir([
+            (curva([(38, 66), (46, 68), (50, 98), (42, 99), (34, 82)]), rojo, False),
+            (curva([(30, 64), (40, 68), (39, 95), (31, 92), (27, 78)]), azul, False),
+            (curva([(16, 20), (22, 8), (36, 4), (48, 11), (53, 28), (56, 48), (50, 66), (38, 74), (26, 66), (21, 50), (21, 36)]), v, True),
+            (curva([(24, 18), (16, 16), (8, 22), (8, 32), (12, 34), (14, 28), (23, 30)]), ORO, True),
+            (curva([(34, 34), (50, 32), (57, 48), (52, 70), (42, 66), (35, 50)]), azul, True),
+            (curva([(37, 34), (50, 33), (54, 42), (38, 43)]), rojo, False),
+        ])
+        c.d.ellipse(c.e(25, 14, 35, 24), fill=BLANCO); c.d.ellipse(c.e(27, 16, 32.5, 22), fill=TINTA)
+        c.lin([(4, 75), (62, 75)], MADERA, 2.6); c.lin([(31, 70), (30, 77)], TINTA, 1.4); c.lin([(38, 72), (38, 78)], TINTA, 1.4)
+    return (lambda h: L(66, h)), f
+
+
+def _tocado(op):
+    def f(c):
+        cols = [(78, 122, 82), CINA, (62, 92, 120), ORO, CINA, ORO, (62, 92, 120), CINA, (78, 122, 82)]
+        fs = []
+        for k, col in enumerate(cols):
+            a = math.radians(170 - k * 20)
+            x, y = 70 + 62 * math.cos(a), 78 - 70 * math.sin(a)
+            ux, uy, bx, by = math.cos(a), -math.sin(a), 70 + 20 * math.cos(a), 82 - 14 * math.sin(a)
+            q = lambda t, l: (bx + (x - bx) * t - uy * l, by + (y - by) * t + ux * l)
+            fs.append((curva([q(0, 0), q(0.25, 4), q(0.6, 7.5), q(0.88, 5.5), q(1, 0), q(0.88, -5.5), q(0.6, -7.5), q(0.25, -4)]), col, True))
+        c.unir(fs + [(curva([(36, 74), (70, 66), (104, 74), (106, 90), (70, 82), (34, 90)]), (150, 104, 62), True)])
+    return (lambda h: L(140, h)), f
+
+
+def _piedra(op):
+    def f(c):
+        c.unir([(curva([(14, 44), (24, 20), (56, 10), (92, 18), (108, 44), (100, 74), (66, 88), (30, 80)]), (56, 56, 66), False),
+                (curva([(28, 42), (38, 26), (58, 20), (76, 24), (56, 32), (40, 46)]), (104, 104, 116), False)])
+    return (lambda h: L(122, h)), f
+
+
+def _serpiente(op):
+    def f(c):
+        v, o = (106, 122, 70), (74, 88, 50)
+        borde = [(18, 26), (26, 42), (44, 46), (62, 40), (76, 54), (66, 70), (44, 72), (34, 84), (56, 92), (92, 88), (124, 90), (146, 80)]
+        izq, der = [], []
+        for i, (x, y) in enumerate(borde):  # cuerpo de grosor variable, un solo trazo
+            (x0, y0), (x1, y1) = borde[max(0, i - 1)], borde[min(len(borde) - 1, i + 1)]
+            m = math.hypot(x1 - x0, y1 - y0); g = 6.2 * (1 - 0.8 * max(0, i - 7) / 4)
+            izq.append((x - (y1 - y0) / m * g, y + (x1 - x0) / m * g)); der.append((x + (y1 - y0) / m * g, y - (x1 - x0) / m * g))
+        c.unir([(miembro((8, 23), (2, 26), (-1, 22), 0.6, 0.5, 0.4), CINA, False), (curva(izq + der[::-1]), v, False),
+                (curva([(6, 22), (12, 12), (26, 12), (32, 22), (26, 32), (14, 31)]), v, False)])
+        for x, y in borde[2:11]:
+            c.d.ellipse(c.e(x - 2.4, y - 2, x + 2.4, y + 2), fill=o)
+        c.d.ellipse(c.e(13, 16, 20, 23), fill=BLANCO); c.d.ellipse(c.e(14, 17.4, 18, 22), fill=TINTA)
+    return (lambda h: L(152, h)), f
+
+
+def _sol(op):
+    def f(c):
+        rayos = [(50 + (47 if k % 2 == 0 else 33) * math.cos(math.pi * k / 12), 50 + (47 if k % 2 == 0 else 33) * math.sin(math.pi * k / 12)) for k in range(24)]
+        c.unir([(rayos, (226, 152, 62), False), (curva([(50 + 26 * math.cos(math.pi * k / 6), 50 + 26 * math.sin(math.pi * k / 6)) for k in range(12)]), (240, 190, 92), False)])
+        for x in (41, 59):
+            c.d.ellipse(c.e(x - 2.6, 43, x + 2.6, 49), fill=TINTA)
+        c.lin(curva([(40, 56), (50, 62), (60, 56), (50, 62)])[:15], TINTA, 1.2)
+    return (lambda h: L(100, h)), f
+
+
+def _pinguino(op):
+    def f(c):
+        n, b = (52, 54, 68), BLANCO
+        c.unir([
+            (curva([(24, 92), (36, 90), (38, 97), (18, 98)]), ORO, False), (curva([(46, 90), (58, 92), (64, 98), (44, 97)]), ORO, False),
+            (curva([(16, 42), (4, 58), (2, 74), (12, 70), (20, 58)]), n, False), (curva([(66, 42), (80, 46), (90, 40), (82, 58), (64, 58)]), n, False),
+            (curva([(41, 3), (28, 8), (24, 22), (22, 34), (14, 50), (13, 74), (24, 91), (41, 94), (58, 91), (69, 74), (68, 50), (60, 34), (58, 22), (54, 8)]), n, True),
+            (curva([(41, 40), (28, 46), (22, 62), (25, 80), (41, 89), (57, 80), (60, 62), (54, 46)]), b, False),
+            (curva([(41, 17), (32, 12), (27, 20), (31, 32), (41, 36), (51, 32), (55, 20), (50, 12)]), b, False),
+            (curva([(36, 26), (46, 26), (41, 34)]), ORO, True),
+        ])
+        for x in (35, 47):
+            c.d.ellipse(c.e(x - 2, 18, x + 2, 23.4), fill=TINTA)
+        if op.get("sudor"):
+            for x, y in ((20, 10), (63, 8), (67, 22)):
+                c.unir([(curva([(x, y - 4), (x + 2.4, y + 1), (x, y + 3.4), (x - 2.4, y + 1)]), (150, 190, 205), False)])
+            c.unir([(curva([(80, 44), (74, 22), (88, 12), (104, 20), (104, 34)]), CINA, False)])  # abanico
+            for x, y in ((80, 19), (89, 15), (99, 20)):
+                c.lin([(83, 42), (x, y)], PERG, 0.6)
+    return (lambda h: L(110, h)), f
+
+
+def _huevo(op):
+    def f(c):
+        c.unir([(curva([(40, 4), (20, 20), (8, 52), (14, 80), (40, 95), (66, 80), (72, 52), (60, 20)]), BLANCO, False),
+                (curva([(9, 58), (24, 52), (40, 60), (56, 52), (71, 58), (66, 80), (40, 94), (14, 80)]), (120, 158, 178), True)])
+        for x, y in ((24, 70), (48, 74), (36, 84)):
+            c.lin(curva([(x, y), (x + 5, y - 3), (x + 10, y), (x + 5, y - 3)])[:15], BLANCO, 0.9)
+    return (lambda h: L(80, h)), f
+
+
+def _monstruo(op):
+    def f(c):
+        p, q = (150, 120, 92), (124, 98, 76)
+        c.unir([
+            (miembro((36, 78), (33, 88), (30, 95), 8, 6, 5), q, False), (miembro((74, 78), (77, 88), (80, 95), 8, 6, 5), q, False),
+            (miembro((20, 40), (6, 50), (8, 66), 7, 5, 4), p, False), (miembro((90, 40), (106, 34), (106, 16), 7, 5, 4), p, False),
+            (curva([(30, 14), (22, 4), (18, 14), (24, 24)]), q, False), (curva([(80, 14), (88, 4), (92, 14), (86, 24)]), q, False),
+            (curva([(55, 8), (28, 12), (16, 34), (16, 62), (28, 82), (55, 87), (82, 82), (94, 62), (94, 34), (82, 12)]), p, True),
+            (curva([(55, 52), (34, 56), (30, 70), (55, 80), (80, 70), (76, 56)]), (190, 164, 132), False),
+        ])
+        for x in (28, 82):  # un palmo entre los ojos
+            c.d.ellipse(c.e(x - 7, 26, x + 7, 41), fill=BLANCO, outline=TINTA, width=c.g); c.d.ellipse(c.e(x - 3, 31, x + 3, 38), fill=TINTA)
+        c.lin(curva([(38, 58), (55, 68), (72, 58), (55, 68)])[:15], TINTA, 1.6)
+    return (lambda h: L(112, h)), f
+
+
+def _ovni(op):
+    def f(c):
+        c.d.polygon([(x * c.u, y * c.u) for x, y in ((56, 60), (104, 60), (134, 100), (26, 100))], fill=(240, 226, 150, 120))
+        c.unir([(curva([(50, 40), (54, 18), (80, 8), (106, 18), (110, 40)]), (160, 196, 204), False),
+                (curva([(6, 50), (40, 36), (80, 32), (120, 36), (154, 50), (120, 62), (80, 66), (40, 62)]), (150, 146, 156), True)])
+        for x in (36, 62, 98, 124):
+            c.d.ellipse(c.e(x - 4, 46, x + 4, 54), fill=CINA, outline=TINTA, width=c.g // 2)
+    return (lambda h: L(160, h)), f
+
+
+def _radio(op):
+    def f(c):
+        c.unir([(curva([(8, 96), (8, 44), (24, 14), (60, 6), (96, 14), (112, 44), (112, 96), (60, 97)]), MADERA, False)])
+        c.unir([(curva([(28, 60), (34, 32), (60, 22), (86, 32), (92, 60), (60, 64)]), PERG, False)])
+        for x in (44, 54, 66, 76):
+            c.lin([(x, 30), (x, 60)], (150, 130, 100), 1.2)
+        for x in (36, 84):
+            c.elip(x - 7, 74, x + 7, 88, ORO)
+        c.txt(60, 81, op.get("texto", "1956"), 11, PERG)
+    return (lambda h: L(120, h)), f
+
+
+def _olla(op):
+    def f(c):
+        c.lin([(60, 92), (44, 99)], TINTA, 2); c.lin([(100, 92), (116, 99)], TINTA, 2)
+        for k, t in enumerate(op.get("mapas", ["", "", ""])):
+            x = 42 + k * 38
+            c.rect(x - 16, 6 + (k % 2) * 8, x + 16, 50, PERG, 1); c.txt(x, 24 + (k % 2) * 6, t, 6.4, CINA)
+        c.unir([(miembro((16, 52), (4, 58), (14, 68), 2.4, 2.4, 2.4), (70, 68, 80), False), (miembro((144, 52), (156, 58), (146, 68), 2.4, 2.4, 2.4), (70, 68, 80), False),
+                (curva([(12, 42), (80, 47), (148, 42), (146, 70), (124, 92), (80, 96), (36, 92), (14, 70)]), (84, 82, 96), False)])
+        c.lin(curva([(14, 48), (80, 54), (146, 48), (80, 54)])[:15], TINTA, 1.2)
+    return (lambda h: L(160, h)), f
+
+
+def _hielo(op):
+    """Corte esquemático: roca hundida bajo el hielo (`sin`: sin hielo, la roca sube)."""
+    sin = op.get("sin")
+    def f(c):
+        c.d.rectangle(c.e(2, 56, 178, 98), fill=(120, 158, 178))
+        s = -14 if sin else 0
+        roca = [(20, 98), (34, 66), (52, 62 + s * 0.4), (76, 72 + s), (102, 74 + s), (128, 68 + s * 0.8), (146, 64), (160, 98)]
+        fs = [] if sin else [(curva([(30, 62), (44, 34), (78, 16), (112, 18), (140, 38), (152, 62), (128, 72), (76, 76)]), (232, 240, 242), False)]
+        c.unir(fs + [(roca, (140, 118, 94), True)])
+        c.lin([(2, 56), (30, 56)], TINTA, 0.8); c.lin([(152, 56), (178, 56)], TINTA, 0.8)
+        if not sin:
+            c.txt(92, 44, "hielo", 11)
+        c.txt(92, 88, "roca", 11, PERG)
+    return (lambda h: L(180, h)), f
+
+
+def _tierras():
+    return json.loads((RAIZ / "canales/palimpsesto/datos/mundo.json").read_text(encoding="utf-8"))["poligonos"]
+
+
+def _antartida(op):
+    """Costa actual (Natural Earth), proyección polar."""
+    def f(c):
+        for t in _tierras():
+            if t["hueco"] or min(y for _, y in t["p"]) > -62 or max(y for _, y in t["p"]) > -58:
+                continue
+            pts = []
+            for lo, la in t["p"]:
+                if la < -89 or abs(lo) > 179.95 and la < -84.9:
+                    continue
+                q = math.tan(math.radians((90 + la) / 2)) * 222
+                pts.append((50 + q * math.sin(math.radians(lo)), 50 - q * math.cos(math.radians(lo))))
+            if len(pts) > 3:
+                c.unir([(pts, (232, 240, 242), False)])
+        if op.get("texto"):
+            c.txt(52, 50, op["texto"], op.get("tam", 9), CINA)
+    return (lambda h: L(100, h)), f
+
+
+def _espanola(op):
+    """La Española real (Natural Earth); `gira` = grados."""
+    def f(c):
+        t = next(t for t in _tierras() if not t["hueco"] and any(-71 < x < -70 and 18 < y < 20 for x, y in t["p"]) and all(-75 < x < -68 for x, _ in t["p"]))
+        a, pts = math.radians(op.get("gira", 0)), []
+        for x, y in t["p"]:
+            x, y = (x + 71.3) * 0.945 * 17, -(y - 18.9) * 17
+            pts.append((50 + x * math.cos(a) - y * math.sin(a), 50 + x * math.sin(a) + y * math.cos(a)))
+        c.unir([(pts, (214, 128, 92) if op.get("rojo") else PERG, False)])
+    return (lambda h: L(100, h)), f
+
+
+OBJ = {"barco": _barco, "pez": _pez, "loro": _loro, "tocado": _tocado, "piedra": _piedra, "serpiente": _serpiente, "sol": _sol, "pinguino": _pinguino,
+       "huevo": _huevo, "monstruo": _monstruo, "ovni": _ovni, "radio": _radio, "olla": _olla, "hielo": _hielo, "antartida": _antartida, "espanola": _espanola,
+       "mesa": _mesa, "pergamino": _pergamino, "moneda": _moneda, "balanza": _balanza, "imprenta": _imprenta, "cabra": _cabra,
        "libro": _libro, "carta": _carta, "palacio": _palacio, "caballo": _caballo, "carpeta": _carpeta, "no": _cruz_no,
        "ventana": _ventana, "nube": _nube, "signo": _pregunta, "pila": _pecera}
 
@@ -258,7 +498,7 @@ def objeto(nombre, alto, **op):
     return _objeto(nombre, int(alto), json.dumps(op, sort_keys=True))
 
 
-def mapa(ancho, alto, bbox):
+def mapa(ancho, alto, bbox, datos="mediterraneo"):
     """Costa real (Natural Earth, dominio público) en trazo de tinta. Devuelve (sprite, proyectar(lon, lat))."""
     lon0, lat0, lon1, lat1 = bbox
     k = 2
@@ -268,7 +508,7 @@ def mapa(ancho, alto, bbox):
     pr = lambda lo, la: ((lo - lon0) * cos * esc, (lat1 - la) * esc)
     im = Image.new("RGBA", (w * k, h * k), (203, 211, 206, 255))
     d = ImageDraw.Draw(im)
-    for p in json.loads((RAIZ / "canales/palimpsesto/datos/mediterraneo.json").read_text(encoding="utf-8"))["poligonos"]:
+    for p in json.loads((RAIZ / f"canales/palimpsesto/datos/{datos}.json").read_text(encoding="utf-8"))["poligonos"]:
         pts = [(x * k, y * k) for x, y in (pr(*q) for q in p["p"])]
         d.polygon(pts, fill=(203, 211, 206) if p["hueco"] else PERG, outline=TINTA, width=5)
     d.rectangle((0, 0, w * k - 1, h * k - 1), outline=TINTA, width=8)

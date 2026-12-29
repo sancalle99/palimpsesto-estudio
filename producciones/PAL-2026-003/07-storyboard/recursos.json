@@ -1,0 +1,5 @@
+{"produccion": "PAL-2026-003", "carpeta": "recursos/archivo", "recursos": [
+{"archivo": "mapa_piri_reis.jpg", "origen": "dominio_publico", "licencia": "Dominio público (obra de 1513)", "proveedor": "Wikimedia Commons", "pagina": "https://commons.wikimedia.org/wiki/File:Piri_reis_world_map_01.jpg", "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Piri_reis_world_map_01.jpg"},
+{"archivo": "fine_1531.jpg", "origen": "dominio_publico", "licencia": "Sin restricciones conocidas (Library of Congress; obra de 1531)", "proveedor": "Library of Congress", "pagina": "https://www.loc.gov/item/2005630228/", "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3200:g3200:ct001393/full/pct:50/0/default.jpg"},
+{"archivo": "waldseemuller_1507.jpg", "origen": "dominio_publico", "licencia": "Dominio público (obra de 1507)", "proveedor": "Library of Congress", "pagina": "https://www.loc.gov/item/2003626426/", "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3200:g3200:ct000725C/full/pct:25/0/default.jpg"}
+]}
