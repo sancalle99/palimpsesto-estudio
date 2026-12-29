@@ -48,7 +48,7 @@ En 1501, frente a Valencia, la flota del tío capturó siete naves españolas. Y
 
 ## 3. La receta del mapa
 
-Vamos a la letra pequeña. A la izquierda, junto a Sudamérica, hay un bloque de texto que casi nadie enseña en los videos de misterio. Es la **receta**. Piri Reis explica cómo hizo el mapa, ingrediente por ingrediente. `[GRADO: H]`
+Vamos a la letra pequeña. A la izquierda, junto a Sudamérica, hay un bloque de texto que merece leerse entero. Es la **receta**. Piri Reis explica cómo hizo el mapa, ingrediente por ingrediente. `[GRADO: H]`
 > [AF-014]
 
 Empieza con modestia. Dice: "En este siglo no hay un mapa como este en manos de nadie". Bueno. Con modestia no empieza. `[GRADO: H]` `[RÓTULO: trad. propia de la versión inglesa de Akçura, 1935]`
@@ -66,7 +66,7 @@ Después, dice, los redujo todos a una sola **escala**. Eso es este mapa: no un 
 Es la mejor carta del mito. Pero los estudiosos la explican sin civilizaciones perdidas. Puede ser una confusión con Ptolomeo, que trabajó en **Alejandría**. O la costumbre de colgarle a Alejandro cualquier cosa antigua. Y aunque fuera literal, Alejandro no nos lleva a la Antártida. Nos lleva a la geografía griega. `[GRADO: I]`
 > [AF-018, AF-016]
 
-Además, los nombres delatan el origen. En la costa de Brasil, en letras árabes, Piri Reis escribió Kav Friyo. Cabo **Frío**. Escribió Sano Saneyro. Río de **Janeiro**. Es portugués, copiado de oído por un turco. Una civilización perdida que hablaba portugués sería, eso sí, un gran video. `[GRADO: H; I para "de oído"]`
+Además, los nombres delatan el origen. En la costa de Brasil, Piri Reis escribió Kav Friyo. Cabo **Frío**. Escribió Sano Saneyro. Río de **Janeiro**. Es portugués, escrito en letras árabes. Una civilización perdida que hablaba portugués sería, eso sí, un gran video. `[GRADO: H]`
 > [AF-019]
 
 ---
@@ -94,7 +94,7 @@ Kahle decía que sí: una copia fiel. Muy pronto, el geógrafo italiano **Robert
 Pero hay una pista preciosa. Mira esta isla enorme, de pie, alargada de norte a sur. Para la mayoría de los estudiosos es **La Española**, la isla de Haití y la República Dominicana. Solo que la isla real está **acostada**. ¿Por qué ponerla de pie? `[GRADO: H para la forma; I para la identificación]`
 > [AF-031, AF-032]
 
-Porque Colón no creía estar en América. Creía estar llegando a Asia, y que aquella isla era **Cipango**. Japón. Y en los mapas de su época, Japón se dibujaba así: alargado de norte a sur. No es un error de Piri Reis. Es la equivocación de Colón, conservada en tinta. `[GRADO: I]`
+Porque Colón no creía estar en América. Creía estar llegando a Asia, y que aquella isla era **Cipango**. Japón. Y en los mapas de su época, Japón se dibujaba así: alargado de norte a sur. Según esta explicación, no es un error de Piri Reis. Es la equivocación de Colón, conservada en tinta. `[GRADO: I]`
 > [AF-032]
 
 Y hay otra. ¿Dónde está **Cuba**? Pegada al continente. En junio de 1494, Colón hizo jurar a sus hombres, ante notario, que Cuba era tierra firme. A quien dijera lo contrario le esperaba una multa de diez mil maravedís, y le cortarían la lengua. Discutir de geografía, en aquel barco, salía caro. `[GRADO: H]`
@@ -110,7 +110,7 @@ Antes de ir al sur, una parada. Porque este mapa también tiene **monstruos**. Y
 Arriba, cerca del borde, hay un barco junto a un pez gigantesco. Y encima del pez, dos personas con una **hoguera**. Es la historia de san Brandán, un monje irlandés que según la leyenda, confundió un pez con una isla y se puso a hacer fuego. Cuando el lomo empezó a quemarle, el pez se hundió. Con toda la razón. `[GRADO: L — leyenda que la nota recoge]` `[RÓTULO: Nota XIV]`
 > [AF-021]
 
-Pero lee cómo termina la nota. "Esto no lo cuentan los portugueses. Está tomado de los antiguos **mapamundis**". Fíjate en lo que hace: separa lo que viene de marinos de su tiempo de lo que viene de leyendas viejas. Y lo deja por escrito. `[GRADO: H]`
+Pero lee cómo termina la nota. "Esto no lo cuentan los infieles portugueses. Está tomado de los antiguos **mapamundis**". Fíjate en lo que hace: separa lo que viene de marinos de su tiempo de lo que viene de leyendas viejas. Y lo deja por escrito. `[GRADO: H]`
 > [AF-021]
 
 No siempre acierta. A la palabra "océano" le inventa un origen maravilloso: dice que viene de "Ovo sano". **Huevo sano**. En realidad viene del griego. Pero reconozcamos que "el huevo Atlántico" tiene encanto. `[GRADO: H para la nota; el chiste es nuestro]` `[RÓTULO: Nota XXII]`
@@ -141,7 +141,7 @@ Y el cuarto lo escribió el propio autor. Escucha la nota completa: "Este país 
 Y mira lo que hay justo al lado de la nota. Está muy borrado, pero es un dibujo. Y parece, precisamente, una **serpiente**. `[GRADO: I — observación nuestra sobre la imagen]`
 > [AF-050]
 
-"Infieles" era la fórmula de la época; en el otro bando decían lo mismo de ellos. Lo importante es de dónde sale el dato. No de sabios milenarios: de **marineros portugueses** que pasaron cerca, tuvieron calor y decidieron no bajar. `[GRADO: H para la nota; I para la lectura]`
+"Infieles" era la fórmula de la época; en el otro bando decían lo mismo de ellos. Lo importante es de dónde sale el dato. No de sabios milenarios: de **marineros portugueses** que oyeron hablar de serpientes y calor, y no bajaron. `[GRADO: H para la nota; I para la lectura]`
 > [AF-036, AF-014]
 
 ¿Y cómo encajaba eso Hapgood? Le parecía que Piri Reis era un ignorante sobre su propio mapa. Es decir: para que el mito funcione, el único que no entiende el mapa tiene que ser **el que lo dibujó**. `[GRADO: H para la opinión, en paráfrasis; la conclusión es nuestra]`
@@ -169,10 +169,10 @@ De Piri Reis sí sabemos algo más. Siguió corrigiéndose. En **1528** dibujó 
 El mito le quita su mapa para dárselo a unos sabios que nadie ha visto. El mapa cuenta otra cosa. Cuenta que en 1513 un marino otomano juntó a Ptolomeo, a los árabes, a los portugueses, a Colón y la memoria de un **esclavo sin nombre** en un solo pergamino. Y que tuvo la decencia de decir de dónde sacó cada cosa. `[GRADO: H para la receta; la valoración es nuestra]`
 > [AF-001, AF-014, AF-016, AF-025, AF-026]
 
-El misterio no estaba en el hielo. Estaba en la **letra pequeña**. Y llevaba cinco siglos esperando a que alguien la leyera. `[VISUAL: transición "palimpsesto" del canal]`
+El misterio no estaba en el hielo. Estaba en la **letra pequeña**. Y lleva cinco siglos ahí, para quien quiera leerla. `[VISUAL: transición "palimpsesto" del canal]`
 > [AF-036]
 
-`[CTA]` Las fuentes de este episodio, con el grado de evidencia de cada afirmación, están en la descripción. Si crees que algo está mal contado, dínoslo en los comentarios con tu fuente: lo revisaremos. Y si te gustan los documentos que se explican solos, suscríbete a Palimpsesto.
+`[CTA]` Las fuentes de este episodio, con el grado de evidencia de las afirmaciones principales, están en la descripción. Si crees que algo está mal contado, dínoslo en los comentarios con tu fuente: lo revisaremos. Y si te gustan los documentos que se explican solos, suscríbete a Palimpsesto.
 > [—]
 
 ---

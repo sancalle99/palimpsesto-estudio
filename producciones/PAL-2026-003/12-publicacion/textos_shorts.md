@@ -4,7 +4,7 @@
 
 Dicen que este mapa de 1513 muestra la Antártida. Su autor escribió otra cosa: serpientes y mucho calor.
 
-Fuente: mapa de Piri Reis, nota X. Traducción propia de la versión inglesa de Y. Akçura (1935).
+Fuente: mapa de Piri Reis, nota X. Traducción propia; "desolado" sigue la versión de Aramco World (1980). Y. Akçura (1935) traduce "in ruin".
 Las escenas animadas son ilustraciones. Narración con voz sintética, sin imitar a ninguna persona real.
 Episodio completo en el canal.
 

@@ -1,6 +1,6 @@
 # Preauditoría automática — PAL-2026-003 · etapa 10
 
-Generada 2026-12-29T16:44:58+00:00 por `scripts/preauditoria.py`. **0 fallas · 2 avisos · 32 correctas.**
+Generada 2026-12-29T17:06:16+00:00 por `scripts/preauditoria.py`. **0 fallas · 2 avisos · 32 correctas.**
 
 Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa de lo que exige criterio (ver «Para el auditor», al final).
 
@@ -23,7 +23,7 @@ Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa
 | ✔ | Montaje | Imágenes usadas sin registrar con `recurso`: ninguna |
 | ✔ | Montaje | Planos de imagen sin crédito en pantalla: ninguno |
 | ✔ | IA | No hay recursos ni planos generados con IA |
-| ✔ | Render | master.mp4: 660.3 s (11:00) |
+| ✔ | Render | master.mp4: 661.3 s (11:01) |
 | ✔ | Audio | Sonoridad -16.2 LUFS (objetivo −16 ± 2) |
 | ✔ | Audio | Pico -1.4 dBFS (máx. −1) |
 | ✔ | Subtítulos | 218 subtítulos; líneas > 42 car.: 0; < 1 s: 0; de 3 líneas: 0; solapados: 0; fuera del vídeo: 0 |
@@ -35,9 +35,9 @@ Lo que este informe da por comprobado, el auditor **no lo repite**. Él se ocupa
 | ✔ | Shorts | PAL-2026-003-S4.mp4: 35.5 s, 1080×1920 (20–60 s, 1080×1920) |
 | ✔ | Miniaturas | miniatura_A.jpg: 204 KB (máx. 2 MB) |
 | ✔ | Miniaturas | miniatura_B.jpg: 237 KB (máx. 2 MB) |
-| ✔ | Miniaturas | miniatura_C.jpg: 133 KB (máx. 2 MB) |
+| ✔ | Miniaturas | miniatura_C.jpg: 132 KB (máx. 2 MB) |
 | ✔ | Metadatos | Título: 62 caracteres (máx. 100; ideal ≤ 70) |
-| ✔ | Metadatos | Descripción: 3427 caracteres (máx. 5000) |
+| ✔ | Metadatos | Descripción: 4194 caracteres (máx. 5000) |
 | ✔ | Metadatos | Descripción sin < ni > (YouTube los rechaza) |
 | ✔ | Metadatos | Etiquetas: 168 caracteres (máx. 500) |
 

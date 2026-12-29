@@ -3,7 +3,7 @@
 | # | Título | Dónde se cumple |
 |---|---|---|
 | T1 | El mapa «imposible» de 1513 dice que en la Antártida hay serpientes | §1 y §6 (nota X) |
-| T2 | La letra pequeña del mapa de Piri Reis que casi nadie lee | §3 a §6 |
+| T2 | La letra pequeña del mapa de Piri Reis | §3 a §6 |
 | T3 | El mapa de Piri Reis: lo que escribió el hombre que lo dibujó | Todo el episodio |
 | T4 | Un almirante otomano, un mapa de Colón y una isla puesta de pie | §2 y §4 |
 | T5 | ¿La Antártida en un mapa de 1513? Las notas del mapa responden | §1, §6 y §7 |
