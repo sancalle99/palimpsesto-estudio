@@ -138,7 +138,7 @@ Tercer problema: las fechas. El gran hielo de la Antártida empezó a formarse h
 Y el cuarto lo escribió el propio autor. Escucha la nota completa: "Este país es un yermo. Todo está desolado, y se dice que hay grandes **serpientes**. Por eso los infieles portugueses no desembarcaron en estas costas. Y también se dice que son muy **calurosas**". `[GRADO: H]` `[RÓTULO: Nota X · trad. propia de Akçura 1935 e İnan 1954]`
 > [AF-036]
 
-Y mira lo que hay justo al lado de la nota. Está muy borrado, pero es un dibujo. Y parece, precisamente, una **serpiente**. `[GRADO: I — observación nuestra sobre la imagen]`
+Y mira lo que hay justo al lado de la nota. Está muy borrado, pero es un dibujo. Y parece, precisamente, una **serpiente**. `[GRADO: Hp — observación nuestra sobre la imagen]`
 > [AF-050]
 
 "Infieles" era la fórmula de la época; en el otro bando decían lo mismo de ellos. Lo importante es de dónde sale el dato. No de sabios milenarios: de **marineros portugueses** que oyeron hablar de serpientes y calor, y no bajaron. `[GRADO: H para la nota; I para la lectura]`

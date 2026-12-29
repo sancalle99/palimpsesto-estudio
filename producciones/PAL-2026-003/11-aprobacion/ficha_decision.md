@@ -1,6 +1,6 @@
 # Ficha de decisión 🔒 · PAL-2026-003 · Etapa 11: aprobación del video, los Shorts y el título
 
-**CEO · 29-dic-2026** · Auditoría de la etapa 10: {{AUDITORIA}}
+**CEO · 29-dic-2026** · Auditoría de la etapa 10: **APROBADO** en la segunda revisión (`10-auditoria/auditoria_v2.md`). La primera pidió 13 correcciones, todas hechas.
 
 | | Propuesta |
 |---|---|
