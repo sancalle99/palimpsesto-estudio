@@ -167,7 +167,7 @@ De Piri Reis sí sabemos algo más. Siguió corrigiéndose. En **1528** dibujó 
 > [AF-011, AF-012, AF-013]
 
 El mito le quita su mapa para dárselo a unos sabios que nadie ha visto. El mapa cuenta otra cosa. Cuenta que en 1513 un marino otomano juntó a Ptolomeo, a los árabes, a los portugueses, a Colón y la memoria de un **esclavo sin nombre** en un solo pergamino. Y que tuvo la decencia de decir de dónde sacó cada cosa. `[GRADO: H para la receta; la valoración es nuestra]`
-> [AF-014, AF-016, AF-025, AF-026]
+> [AF-001, AF-014, AF-016, AF-025, AF-026]
 
 El misterio no estaba en el hielo. Estaba en la **letra pequeña**. Y llevaba cinco siglos esperando a que alguien la leyera. `[VISUAL: transición "palimpsesto" del canal]`
 > [AF-036]

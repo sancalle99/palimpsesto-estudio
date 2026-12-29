@@ -383,7 +383,8 @@ def _monstruo(op):
         p, q = (150, 120, 92), (124, 98, 76)
         c.unir([
             (miembro((36, 78), (33, 88), (30, 95), 8, 6, 5), q, False), (miembro((74, 78), (77, 88), (80, 95), 8, 6, 5), q, False),
-            (miembro((20, 40), (6, 50), (8, 66), 7, 5, 4), p, False), (miembro((90, 40), (106, 34), (106, 16), 7, 5, 4), p, False),
+            (miembro((22, 40), (10, 50), (11, 66), 7, 5, 4), p, False), (miembro((90, 40), (106, 34), (106, 16), 7, 5, 4), p, False),
+            *[(curva([(x - q_, y), (x, y - q_), (x + q_, y), (x, y + q_)]), k, False) for x, y, q_, k in ((11, 65, 5, p), (105, 17, 5, p), (30, 93, 5, q), (80, 93, 5, q))],
             (curva([(30, 14), (22, 4), (18, 14), (24, 24)]), q, False), (curva([(80, 14), (88, 4), (92, 14), (86, 24)]), q, False),
             (curva([(55, 8), (28, 12), (16, 34), (16, 62), (28, 82), (55, 87), (82, 82), (94, 62), (94, 34), (82, 12)]), p, True),
             (curva([(55, 52), (34, 56), (30, 70), (55, 80), (80, 70), (76, 56)]), (190, 164, 132), False),
@@ -391,7 +392,7 @@ def _monstruo(op):
         for x in (28, 82):  # un palmo entre los ojos
             c.d.ellipse(c.e(x - 7, 26, x + 7, 41), fill=BLANCO, outline=TINTA, width=c.g); c.d.ellipse(c.e(x - 3, 31, x + 3, 38), fill=TINTA)
         c.lin(curva([(38, 58), (55, 68), (72, 58), (55, 68)])[:15], TINTA, 1.6)
-    return (lambda h: L(112, h)), f
+    return (lambda h: L(116, h)), f
 
 
 def _ovni(op):
