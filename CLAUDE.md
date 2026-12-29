@@ -52,12 +52,12 @@ Especificación completa en `docs/estilo_v2/propuesta.md` y en las biblias del c
 - **Voz del narrador: Chatterbox multilingüe "sobria"** (Resemble AI, licencia MIT; voz por defecto del modelo, `exaggeration=0.4`, `cfg_weight=0.5`, semilla fija), elegida por el Director (DIR-GENERAL-PAL-02). Sustituye a Kokoro em_alex (DEC-0009), que queda como alternativa. Gratis y local. Se instala con `scripts/instalar_voces.sh`. Ninguna voz imita a una persona real.
 - **El "costo del vídeo" que interesa al Director es cuánto del plan Claude Pro consume cada producción.** Al cerrar cada bloque de trabajo de una producción: `python3 -m estudio consumo-importar palimpsesto --pid <ID> --desde <inicio del bloque>`. Informe: `python3 -m estudio consumo-plan palimpsesto <AAAA-MM> --cuota 20`.
 
-## Panel del estudio (anclado en la barra lateral del Director)
+## Panel del estudio (uno solo)
 
-- Artefacto: **https://claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u** ("Estudio Documental Histórico").
+- Artefacto: **https://claude.ai/artifact/5TZ1tvyEnFN4rPXkyuVjjf** ("Estudio Documental Histórico").
 - **Al cerrar cada bloque de trabajo:** `python3 -m estudio panel` y publicar `docs/panel.html` en ese enlace (herramienta Artifact, acción publish, pasando ese `url`). La plantilla es `docs/organigrama.html`; no se edita `docs/panel.html` a mano.
 - El panel muestra el estado al momento de generarse; no es en tiempo real.
-- **Panel nuevo con el cuadro «Pedir al CEO» (13-dic):** https://claude.ai/artifact/5TZ1tvyEnFN4rPXkyuVjjf (archivo `docs/centro_de_mando.html`, copia de `docs/panel.html`, con la capacidad `db`). Las peticiones del Director van a la colección `solicitudes` y el CEO las atiende con `/bandeja`. Hasta que el Director decida cuál queda anclado, se publican los dos.
+- **Un solo panel** (pedido del Director, 29-dic-2026): no se publica ninguna otra copia. Incluye el cuadro «Pedir al CEO» (capacidad `db`): las peticiones del Director van a la colección `solicitudes` y el CEO las atiende con `/bandeja`.
 - **Preauditoría:** antes de lanzar al auditor (etapas 5 y 10), `python3 scripts/preauditoria.py <ID> --etapa <N>` (ver `.claude/commands/avanzar.md`).
 
 ## Persistencia (la sesión en la nube es efímera)

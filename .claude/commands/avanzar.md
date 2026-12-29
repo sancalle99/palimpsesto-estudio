@@ -38,7 +38,7 @@ Repite este ciclo **una etapa cada vez** hasta llegar a una parada:
    - Importa el consumo del bloque:
      `python3 -m estudio consumo-importar palimpsesto --pid <ID> --desde <hora de inicio de la etapa>`
    - Genera el panel: `python3 -m estudio panel`.
-   - Publica `docs/panel.html` con la herramienta Artifact (acción publish, `url` = https://claude.ai/artifact/6UAdRM3DuJbhu2CGkaaQ8u).
+   - Publica `docs/panel.html` con la herramienta Artifact (acción publish, `url` = https://claude.ai/artifact/5TZ1tvyEnFN4rPXkyuVjjf).
    - Guarda en git: `git add -A && git commit -m "<ID>: etapa N cerrada" && git pull --rebase && git push`.
 6. Escribe al Director una sola línea: «✔ Etapa N cerrada · entregable · siguiente: N+1». Vuelve al paso 1.
 
